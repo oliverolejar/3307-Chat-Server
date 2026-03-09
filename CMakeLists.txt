@@ -11,6 +11,9 @@ add_library(user_login_lib STATIC
 target_include_directories(user_login_lib PUBLIC
     ${CMAKE_SOURCE_DIR}/src
 )
+target_link_libraries(user_login_lib PUBLIC
+    nlohmann_json::nlohmann_json
+)
 
 # Enable testing
 enable_testing()
@@ -23,6 +26,13 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(googletest)
 
+# Fetch nlohmann/json for ChatMessage toJson/fromJson support
+FetchContent_Declare(
+    nlohmann_json
+    URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+)
+FetchContent_MakeAvailable(nlohmann_json)
+
 # Test executable for User Story #2
 add_executable(test_user_login
     tests/test_user_login.cpp
@@ -33,6 +43,7 @@ target_include_directories(test_user_login PRIVATE
 target_link_libraries(test_user_login PRIVATE
     user_login_lib
     GTest::gtest_main
+    nlohmann_json::nlohmann_json
 )
 
 include(GoogleTest)

@@ -1,7 +1,7 @@
 /**
  * Test File: test_user_login.cpp
  *
- * User Story #2: User Login / Identity
+ * User Login / Identity
  *
  * As a user, I can choose a username when connecting so that my messages
  * are identifiable.
@@ -16,17 +16,12 @@
 #include "UserManager.h"
 #include "ChatMessage.h"
 
-// ============================================================================
-// Test Fixture
-// ============================================================================
 class UserLoginTest : public ::testing::Test {
 protected:
     UserManager userManager;
 };
 
-// ============================================================================
 // Acceptance Test 1: Username Required Before Joining
-// ============================================================================
 
 TEST_F(UserLoginTest, EmptyUsername_IsRejected) {
     auto result = userManager.registerUser("");
@@ -88,10 +83,7 @@ TEST_F(UserLoginTest, ValidateUsername_ValidPasses) {
 
     EXPECT_TRUE(result.success);
 }
-
-// ============================================================================
 // Acceptance Test 2: Duplicate Usernames Rejected
-// ============================================================================
 
 TEST_F(UserLoginTest, FirstUser_IsAccepted) {
     auto result = userManager.registerUser("Bob");
@@ -153,9 +145,7 @@ TEST_F(UserLoginTest, RemoveUser_DecreasesCount) {
     EXPECT_EQ(userManager.getUserCount(), 1);
 }
 
-// ============================================================================
 // Acceptance Test 3: Username Shown Beside Messages
-// ============================================================================
 
 TEST_F(UserLoginTest, Message_ContainsSender) {
     ChatMessage msg("Alice", "Hello!");
@@ -217,9 +207,6 @@ TEST_F(UserLoginTest, Message_CustomTimestamp) {
     EXPECT_EQ(msg.timestamp, "2024-12-25 15:30:00");
 }
 
-// ============================================================================
-// Main
-// ============================================================================
 int main(int argc, char** argv) {
     testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();

@@ -6,33 +6,50 @@
 #include <ctime>
 #include <iomanip>
 #include <sstream>
+#include <nlohmann/json.hpp>
 
 /**
- * User Story #2: User Login / Identity
+ * User Login / Identity
  *
  * ChatMessage represents a message with sender identification.
  * Ensures username is shown beside messages.
+ *
  */
 class ChatMessage {
 public:
     std::string sender;
+    std::string roomID;
     std::string content;
     std::string timestamp;
 
+    // -------------------------------------------------------------------------
+    // Constructors
+    // -------------------------------------------------------------------------
+
     ChatMessage() = default;
 
+    // Original 2-arg constructor (no roomID) — preserved for existing tests
     ChatMessage(const std::string& sender, const std::string& content)
-        : sender(sender), content(content), timestamp(getCurrentTimestamp()) {}
+        : sender(sender), roomID(""), content(content),
+          timestamp(getCurrentTimestamp()) {}
 
-    ChatMessage(const std::string& sender, const std::string& content, const std::string& timestamp)
-        : sender(sender), content(content), timestamp(timestamp) {}
+    // Original 3-arg constructor (no roomID) — preserved for existing tests
+    ChatMessage(const std::string& sender, const std::string& content,
+                const std::string& timestamp)
+        : sender(sender), roomID(""), content(content), timestamp(timestamp) {}
+
+    // Full 4-arg constructor 
+    ChatMessage(const std::string& sender, const std::string& roomID,
+                const std::string& content, const std::string& timestamp)
+        : sender(sender), roomID(roomID), content(content),
+          timestamp(timestamp) {}
 
     // Format message for display: [timestamp] sender: content
     std::string format() const {
         return "[" + timestamp + "] " + sender + ": " + content;
     }
 
-    // Check if message has a valid sender
+    // Check if message has a valid (non-empty) sender
     bool hasValidSender() const {
         return !sender.empty();
     }
@@ -46,6 +63,27 @@ public:
         std::ostringstream oss;
         oss << std::put_time(tm, "%Y-%m-%d %H:%M:%S");
         return oss.str();
+    }
+
+
+    // Serialize this ChatMessage to a JSON object
+    nlohmann::json toJson() const {
+        return nlohmann::json{
+            {"sender",    sender},
+            {"roomID",    roomID},
+            {"content",   content},
+            {"timestamp", timestamp}
+        };
+    }
+
+    // Deserialize a ChatMessage from a JSON object
+    static ChatMessage fromJson(const nlohmann::json& j) {
+        return ChatMessage(
+            j.value("sender",    ""),
+            j.value("roomID",    ""),
+            j.value("content",   ""),
+            j.value("timestamp", "")
+        );
     }
 };
 
