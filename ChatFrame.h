@@ -6,6 +6,7 @@
 #include <vector>
 #include <string>
 #include "ChatMessage.h"
+#include "src/ClientCore.h"
 
 class ChatFrame : public wxFrame {
 public:
@@ -22,11 +23,11 @@ private:
     wxListBox* onlineUsersList;
     wxTextCtrl* inputBox;
     wxButton* sendButton;
+    ClientCore* clientCore;
 
     void OnSend(wxCommandEvent& event);
     void OnInputChanged(wxCommandEvent& event);
     
-
     wxDECLARE_EVENT_TABLE();
 };
 

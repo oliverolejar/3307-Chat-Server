@@ -63,17 +63,30 @@ ChatFrame::ChatFrame(const wxString& title)
 
     SetRoom("default");
 
+    clientCore = new ClientCore();
+    clientCore.connect();
+    EventQueue eventQueue = clientCore.getEventQueue();
+
     std::vector<std::string> users;
-    users.push_back("Alice");
-    users.push_back("Bob");
-    users.push_back("You");
-    UpdateOnlineUsers(users);
+    std::string type = "";
 
-    ChatMessage msg1("Alice", "default", "Hello everyone", "2026-03-09 18:30:00");
-    ChatMessage msg2("Bob", "default", "Hi Alice", "2026-03-09 18:30:10");
+    do {
+        ClientEvent clientEvent = eventQueue.tryPop();
+        type = clientEvent.type;
+        nlohmann::json data = clientEvent.data;
 
-    AppendMessage(msg1);
-    AppendMessage(msg2);
+        std::string username = data.payload.value("senderID", "");
+        std::string room = data.payload.value("roomID", "");
+        std::string content = packet.payload.value("content", "");
+        std::string timestamp = packet.payload.value("timestamp", "");
+        if (username.length() > 0) {
+            users.push_back(username);
+            UpdateOnlineUsers();
+            
+            ChatMessage msg(username, room, content, timestamp);
+            AppendMessage(msg);
+        }
+    } while (type.length() > 0);
 }
 
 void ChatFrame::OnSend(wxCommandEvent& event)
