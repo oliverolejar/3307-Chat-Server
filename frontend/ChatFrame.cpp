@@ -4,10 +4,12 @@ wxBEGIN_EVENT_TABLE(ChatFrame, wxFrame)
     EVT_BUTTON(ID_SEND_BUTTON, ChatFrame::OnSend)
     EVT_TEXT_ENTER(ID_INPUT_BOX, ChatFrame::OnSend)
     EVT_TEXT(ID_INPUT_BOX, ChatFrame::OnInputChanged)
+    EVT_TIMER(ID_POLL_TIMER, ChatFrame::OnTimer)
 wxEND_EVENT_TABLE()
 
-ChatFrame::ChatFrame(const wxString& title)
-    : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(800, 600))
+ChatFrame::ChatFrame(const wxString& title, ClientCore* core)
+    : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(800, 600)),
+      clientCore(core)
 {
     wxPanel* panel = new wxPanel(this);
 
@@ -42,7 +44,7 @@ ChatFrame::ChatFrame(const wxString& title)
 
     wxBoxSizer* bottomSizer = new wxBoxSizer(wxHORIZONTAL);
 
-    inputBox = new wxTextCtrl(
+    messageInput = new wxTextCtrl(
         panel,
         ID_INPUT_BOX,
         "",
@@ -54,7 +56,7 @@ ChatFrame::ChatFrame(const wxString& title)
     sendButton = new wxButton(panel, ID_SEND_BUTTON, "Send");
     sendButton->Disable();
 
-    bottomSizer->Add(inputBox, 1, wxALL | wxEXPAND, 10);
+    bottomSizer->Add(messageInput, 1, wxALL | wxEXPAND, 10);
     bottomSizer->Add(sendButton, 0, wxALL, 10);
 
     mainSizer->Add(bottomSizer, 0, wxEXPAND);
@@ -63,61 +65,63 @@ ChatFrame::ChatFrame(const wxString& title)
 
     SetRoom("default");
 
-    clientCore = new ClientCore();
-    clientCore.connect();
-    EventQueue eventQueue = clientCore.getEventQueue();
-
-    std::vector<std::string> users;
-    std::string type = "";
-
-    do {
-        ClientEvent clientEvent = eventQueue.tryPop();
-        type = clientEvent.type;
-        nlohmann::json data = clientEvent.data;
-
-        std::string username = data.payload.value("senderID", "");
-        std::string room = data.payload.value("roomID", "");
-        std::string content = packet.payload.value("content", "");
-        std::string timestamp = packet.payload.value("timestamp", "");
-        if (username.length() > 0) {
-            users.push_back(username);
-            UpdateOnlineUsers();
-            
-            ChatMessage msg(username, room, content, timestamp);
-            AppendMessage(msg);
-        }
-    } while (type.length() > 0);
+    pollTimer = new wxTimer(this, ID_POLL_TIMER);
+    pollTimer->Start(100);
 }
 
 void ChatFrame::OnSend(wxCommandEvent& event)
 {
-    wxString text = inputBox->GetValue().Trim().Trim(false);
+    wxString text = messageInput->GetValue().Trim().Trim(false);
 
     if (text.IsEmpty()) {
         return;
     }
 
-    ChatMessage msg(
-        "You",
-        "default",
-        std::string(text.mb_str()),
-        ChatMessage::getCurrentTimestamp()
-    );
+    if (clientCore != nullptr) {
+        clientCore->sendMessage(std::string(text.mb_str()), "default");
+    }
 
-    AppendMessage(msg);
-    inputBox->Clear();
+    messageInput->Clear();
     sendButton->Disable();
-    inputBox->SetFocus();
+    messageInput->SetFocus();
 }
 
 void ChatFrame::OnInputChanged(wxCommandEvent& event)
 {
-    wxString text = inputBox->GetValue().Trim().Trim(false);
+    wxString text = messageInput->GetValue().Trim().Trim(false);
 
     if (text.IsEmpty()) {
         sendButton->Disable();
     } else {
         sendButton->Enable();
+    }
+}
+
+void ChatFrame::OnTimer(wxTimerEvent& event)
+{
+    ProcessEvents();
+}
+
+void ChatFrame::ProcessEvents()
+{
+    if (clientCore == nullptr) {
+        return;
+    }
+
+    EventQueue& queue = clientCore->getEventQueue();
+
+    while (!queue.empty()) {
+        ClientEvent ev = queue.tryPop();
+
+        if (ev.type == "message") {
+            std::string sender = ev.data.value("senderID", "");
+            std::string room = ev.data.value("roomID", "");
+            std::string content = ev.data.value("content", "");
+            std::string timestamp = ev.data.value("timestamp", "");
+
+            ChatMessage msg(sender, room, content, timestamp);
+            AppendMessage(msg);
+        }
     }
 }
 
