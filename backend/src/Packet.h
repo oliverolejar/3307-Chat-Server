@@ -9,14 +9,12 @@ public:
     std::string type;
     nlohmann::json payload;
 
-    Packet();
+    Packet() = default;
 
-    Packet(const std::string& t, const nlohmann::json& p) {
-        type = t;
-        payload = p;
-    };
+    Packet(const std::string& t, const nlohmann::json& p)
+        : type(t), payload(p) {}
 
-    ~Packet();
+    ~Packet() = default;
 
     std::string serialize() {
         nlohmann::json j = nlohmann::json{

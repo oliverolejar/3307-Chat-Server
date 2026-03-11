@@ -15,15 +15,15 @@ public:
     bool authenticated = false;
     int socket_fd;
 
-    ClientConnection(int fd) {
-        socket_fd = fd;
-    }
-    ~ClientConnection();
+    ClientConnection(int fd) : socket_fd(fd) {}
+    virtual ~ClientConnection();
 
     bool readPacket(std::string& out);
-    void sendPacket(Packet& packet) {};
-    void disconnect() {
-        close(socket_fd);
+    virtual void sendPacket(Packet& packet);
+    virtual void disconnect() {
+        if (socket_fd >= 0) {
+            close(socket_fd);
+        }
     }
 };
 
