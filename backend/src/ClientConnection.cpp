@@ -1,5 +1,11 @@
 #include "ClientConnection.h"
 
+ClientConnection::~ClientConnection() {
+    if (socket_fd >= 0) {
+        close(socket_fd);
+    }
+}
+
 bool ClientConnection::readPacket(std::string& out) {
     char buffer[4096];
     ssize_t bytes = read(socket_fd, buffer, sizeof(buffer) - 1);
