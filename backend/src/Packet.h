@@ -32,4 +32,4 @@ public:
     }
 };
 
-#endif // PACKET_H
+#endif

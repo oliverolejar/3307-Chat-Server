@@ -27,4 +27,4 @@ public:
     }
 };
 
-#endif // CLIENT_CONNECTION_H
+#endif

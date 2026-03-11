@@ -33,4 +33,4 @@ private:
     UserManager userManager_;
 };
 
-#endif // SERVER_STATE_H
+#endif

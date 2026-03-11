@@ -1,17 +1,3 @@
-/**
- * Test File: test_user_login.cpp
- *
- * User Login / Identity
- *
- * As a user, I can choose a username when connecting so that my messages
- * are identifiable.
- *
- * Acceptance Tests:
- * 1. Username required before joining
- * 2. Duplicate usernames rejected
- * 3. Username shown beside messages
- */
-
 #include <gtest/gtest.h>
 #include "UserManager.h"
 #include "ChatMessage.h"
@@ -20,8 +6,6 @@ class UserLoginTest : public ::testing::Test {
 protected:
     UserManager userManager;
 };
-
-// Acceptance Test 1: Username Required Before Joining
 
 TEST_F(UserLoginTest, EmptyUsername_IsRejected) {
     auto result = userManager.registerUser("");
@@ -83,7 +67,6 @@ TEST_F(UserLoginTest, ValidateUsername_ValidPasses) {
 
     EXPECT_TRUE(result.success);
 }
-// Acceptance Test 2: Duplicate Usernames Rejected
 
 TEST_F(UserLoginTest, FirstUser_IsAccepted) {
     auto result = userManager.registerUser("Bob");
@@ -131,7 +114,6 @@ TEST_F(UserLoginTest, CaseSensitive_DifferentUsers) {
     userManager.registerUser("alice");
     auto result = userManager.registerUser("Alice");
 
-    // Usernames are case-sensitive
     EXPECT_TRUE(result.success);
     EXPECT_EQ(userManager.getUserCount(), 2);
 }
@@ -144,8 +126,6 @@ TEST_F(UserLoginTest, RemoveUser_DecreasesCount) {
     userManager.removeUser("Frank");
     EXPECT_EQ(userManager.getUserCount(), 1);
 }
-
-// Acceptance Test 3: Username Shown Beside Messages
 
 TEST_F(UserLoginTest, Message_ContainsSender) {
     ChatMessage msg("Alice", "Hello!");

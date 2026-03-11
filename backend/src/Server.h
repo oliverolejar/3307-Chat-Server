@@ -33,4 +33,4 @@ private:
     void handleClient(std::shared_ptr<ClientConnection> client);
 };
 
-#endif // SERVER_H
+#endif
