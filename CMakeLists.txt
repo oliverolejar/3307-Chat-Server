@@ -4,13 +4,10 @@ project(chat_app VERSION 1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-include(FetchContent)
+# Set policy for FetchContent timestamp behavior
+cmake_policy(SET CMP0135 NEW)
 
-FetchContent_Declare(
-    googletest
-    URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip
-)
-FetchContent_MakeAvailable(googletest)
+include(FetchContent)
 
 FetchContent_Declare(
     nlohmann_json
@@ -29,14 +26,18 @@ find_package(Threads REQUIRED)
 find_package(wxWidgets REQUIRED COMPONENTS core base)
 include(${wxWidgets_USE_FILE})
 
-add_library(user_login_lib STATIC
+# Backend library for server components and tests
+add_library(backend_lib STATIC
+    backend/src/ServerState.cpp
     backend/src/UserManager.cpp
+    backend/src/ClientConnection.cpp
 )
-target_include_directories(user_login_lib PUBLIC
+target_include_directories(backend_lib PUBLIC
     ${CMAKE_SOURCE_DIR}/backend/src
 )
-target_link_libraries(user_login_lib PUBLIC
+target_link_libraries(backend_lib PUBLIC
     nlohmann_json::nlohmann_json
+    Threads::Threads
 )
 
 add_executable(chat_client
@@ -73,17 +74,38 @@ target_link_libraries(chat_server PRIVATE
 
 enable_testing()
 
-add_executable(test_user_login
-    tests/test_user_login.cpp
+# Test: Multi-client server
+add_executable(test_multi_client_server
+    tests/test_multi_client_server.cpp
 )
-target_include_directories(test_user_login PRIVATE
+target_include_directories(test_multi_client_server PRIVATE
     ${CMAKE_SOURCE_DIR}/backend/src
 )
-target_link_libraries(test_user_login PRIVATE
-    user_login_lib
-    GTest::gtest_main
-    nlohmann_json::nlohmann_json
+target_link_libraries(test_multi_client_server PRIVATE
+    backend_lib
 )
+add_test(NAME test_multi_client_server COMMAND test_multi_client_server)
 
-include(GoogleTest)
-gtest_discover_tests(test_user_login)
+# Test: User identity
+add_executable(test_user_identity
+    tests/test_user_identity.cpp
+)
+target_include_directories(test_user_identity PRIVATE
+    ${CMAKE_SOURCE_DIR}/backend/src
+)
+target_link_libraries(test_user_identity PRIVATE
+    backend_lib
+)
+add_test(NAME test_user_identity COMMAND test_user_identity)
+
+# Test: Default room chat
+add_executable(test_default_room_chat
+    tests/test_default_room_chat.cpp
+)
+target_include_directories(test_default_room_chat PRIVATE
+    ${CMAKE_SOURCE_DIR}/backend/src
+)
+target_link_libraries(test_default_room_chat PRIVATE
+    backend_lib
+)
+add_test(NAME test_default_room_chat COMMAND test_default_room_chat)

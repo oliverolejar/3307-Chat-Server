@@ -21,6 +21,8 @@ public:
     void stop();
 
 private:
+    void readLoop();
+
     asio::io_context ioContext;
     asio::ip::tcp::socket socket;
     std::thread networkThread;
