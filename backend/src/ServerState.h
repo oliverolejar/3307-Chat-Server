@@ -21,7 +21,7 @@ public:
 
     void removeClient(const std::string& username);
 
-    void broadcast(const Packet& packet);
+    void broadcast(const Packet& packet, std::string roomID);
 
     std::shared_ptr<ClientConnection> getClient(const std::string& username) const;
 

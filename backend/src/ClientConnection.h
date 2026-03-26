@@ -13,6 +13,7 @@ class ClientConnection {
 public:
     std::string username;
     bool authenticated = false;
+    std::string currentRoom = "";
     int socket_fd;
 
     ClientConnection(int fd) : socket_fd(fd) {}

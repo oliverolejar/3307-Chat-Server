@@ -128,7 +128,14 @@ void Server::handleClient(std::shared_ptr<ClientConnection> client) {
                 );
 
                 Packet outgoing("message", msg.toJson());
-                serverState_.broadcast(outgoing);
+                serverState_.broadcast(outgoing, roomID);
+            }
+            else if (packet.type == "join_room") {
+                std::string roomID = packet.payload.value("roomID", "");
+                client->currentRoom = roomID;
+            }
+            else if (packet.type == "leave_room") {
+                client->currentRoom = "";
             }
             else if (packet.type == "disconnect") {
                 break;
