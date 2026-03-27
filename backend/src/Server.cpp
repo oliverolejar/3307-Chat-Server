@@ -117,14 +117,16 @@ void Server::handleClient(std::shared_ptr<ClientConnection> client) {
                     continue;
                 }
 
-                std::string content = packet.payload.value("content", "");
-                std::string roomID = packet.payload.value("roomID", "");
+                // Parse the incoming message
+                ChatMessage incomingMsg = ChatMessage::fromJson(packet.payload);
 
+                // Construct outgoing message with authenticated sender and server timestamp
+                // This ensures sender identity is verified and timestamp is consistent
                 ChatMessage msg(
-                    client->username,
-                    roomID,
-                    content,
-                    ChatMessage::getCurrentTimestamp()
+                    client->username,           // Use authenticated username (security)
+                    incomingMsg.roomID,         // Preserve room from client
+                    incomingMsg.content,        // Preserve content from client
+                    ChatMessage::getCurrentTimestamp()  // Server-authoritative timestamp
                 );
 
                 Packet outgoing("message", msg.toJson());

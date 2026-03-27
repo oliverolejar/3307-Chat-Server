@@ -47,7 +47,7 @@ void ClientCore::sendMessage(std::string content, std::string roomID) {
     Packet packet;
     packet.type = "message";
     packet.payload = {
-        {"senderID",  username},
+        {"sender",    username},
         {"roomID",    roomID},
         {"content",   content},
         {"timestamp", oss.str()}
@@ -81,13 +81,14 @@ void ClientCore::readLoop() {
 
                 std::getline(stream, line);
 
-                Packet packet = Packet::deserialize(line);
+                auto packetOpt = Packet::tryDeserialize(line);
+                if (packetOpt) {
+                    ClientEvent event;
+                    event.type = packetOpt->type;
+                    event.data = packetOpt->payload;
+                    eventQueue.push(event);
+                }
 
-                ClientEvent event;
-                event.type = packet.type;
-                event.data = packet.payload;
-
-                eventQueue.push(event);
                 readLoop();
             }
         }

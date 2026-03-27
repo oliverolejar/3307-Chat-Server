@@ -7,6 +7,15 @@ ClientConnection::~ClientConnection() {
 }
 
 bool ClientConnection::readPacket(std::string& out) {
+    // Check if we already have a complete message in the buffer
+    size_t newlinePos = readBuffer_.find('\n');
+    if (newlinePos != std::string::npos) {
+        out = readBuffer_.substr(0, newlinePos);
+        readBuffer_.erase(0, newlinePos + 1);
+        return true;
+    }
+
+    // Read more data from socket
     char buffer[4096];
     ssize_t bytes = read(socket_fd, buffer, sizeof(buffer) - 1);
     if (bytes <= 0) {
@@ -15,8 +24,18 @@ bool ClientConnection::readPacket(std::string& out) {
     }
 
     buffer[bytes] = '\0';
-    out = buffer;
-    return true;
+    readBuffer_ += buffer;
+
+    // Try to extract a complete message
+    newlinePos = readBuffer_.find('\n');
+    if (newlinePos != std::string::npos) {
+        out = readBuffer_.substr(0, newlinePos);
+        readBuffer_.erase(0, newlinePos + 1);
+        return true;
+    }
+
+    // No complete message yet, need to read more
+    return readPacket(out);
 }
 
 void ClientConnection::sendPacket(Packet& packet) {

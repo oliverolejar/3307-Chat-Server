@@ -25,6 +25,9 @@ public:
             close(socket_fd);
         }
     }
+
+private:
+    std::string readBuffer_;
 };
 
 #endif
