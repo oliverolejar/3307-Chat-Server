@@ -21,6 +21,10 @@ void ClientCore::connect(std::string address, int port, std::string username) {
     this->username = username;
     connected = true;
 
+    Packet login("login", { {"username", username} });
+    std::string data = login.serialize() + "\n";
+    asio::write(socket, asio::buffer(data));
+
     start();
 }
 

@@ -23,6 +23,8 @@ UserManager::ValidationResult ServerState::addClient(
     conn->username = username;
     conn->authenticated = true;
 
+    broadcastOnlineUsers();
+
     return {true, ""};
 }
 
@@ -33,6 +35,7 @@ void ServerState::removeClient(const std::string& username) {
     }
 
     userManager_.removeUser(username);
+    broadcastOnlineUsers();
 }
 
 void ServerState::broadcast(const Packet& packet) {
@@ -53,6 +56,20 @@ void ServerState::broadcast(const Packet& packet) {
         Packet copy = packet;  
         client->sendPacket(copy);
     }
+}
+
+void ServerState::broadcastOnlineUsers() {
+    std::vector<std::string> users;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        users.reserve(clients_.size());
+        for (const auto& pair : clients_) {
+            users.push_back(pair.first);
+        }
+    }
+
+    Packet p("online users", { {"users", users} });
+    broadcast(p);
 }
 
 std::shared_ptr<ClientConnection> ServerState::getClient(const std::string& username) const {

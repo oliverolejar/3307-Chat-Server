@@ -121,6 +121,12 @@ void ChatFrame::ProcessEvents()
 
             ChatMessage msg(sender, room, content, timestamp);
             AppendMessage(msg);
+        } else if (ev.type == "online users") {
+            if (ev.data.contains("users")) {
+                std::vector<std::string> users = 
+                    ev.data["users"].get<std::vector<std::string>>();
+                UpdateOnlineUsers(users);
+            }
         }
     }
 }
