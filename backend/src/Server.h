@@ -5,9 +5,11 @@
 #include <memory>
 #include <thread>
 #include <string>
+#include <cstdlib>
 
 #include <unistd.h>
 #include <cstring>
+#include <cerrno>
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
@@ -31,6 +33,7 @@ private:
     ServerState serverState_;
 
     void handleClient(std::shared_ptr<ClientConnection> client);
+    void sendError(const std::shared_ptr<ClientConnection>& client, const std::string& message);
 };
 
 #endif

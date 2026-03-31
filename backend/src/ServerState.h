@@ -20,13 +20,10 @@ public:
     );
 
     void removeClient(const std::string& username);
-
     void broadcast(const Packet& packet);
-
     void broadcastOnlineUsers();
 
     std::shared_ptr<ClientConnection> getClient(const std::string& username) const;
-
     size_t getClientCount() const;
 
 private:

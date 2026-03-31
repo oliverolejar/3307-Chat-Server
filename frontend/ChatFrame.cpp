@@ -67,6 +67,10 @@ ChatFrame::ChatFrame(const wxString& title, ClientCore* core)
 
     pollTimer = new wxTimer(this, ID_POLL_TIMER);
     pollTimer->Start(100);
+
+    if (clientCore == nullptr) {
+        messageView->AppendText("[System] No client connection is attached to this window.\n");
+    }
 }
 
 void ChatFrame::OnSend(wxCommandEvent& event)
@@ -79,6 +83,8 @@ void ChatFrame::OnSend(wxCommandEvent& event)
 
     if (clientCore != nullptr) {
         clientCore->sendMessage(std::string(text.mb_str()), "default");
+    } else {
+        messageView->AppendText("[Error] Cannot send message because the client is not connected.\n");
     }
 
     messageInput->Clear();
@@ -113,6 +119,10 @@ void ChatFrame::ProcessEvents()
     while (!queue.empty()) {
         ClientEvent ev = queue.tryPop();
 
+        if (ev.type.empty()) {
+            continue;
+        }
+
         if (ev.type == "message") {
             std::string sender = ev.data.value("senderID", "");
             std::string room = ev.data.value("roomID", "");
@@ -121,11 +131,36 @@ void ChatFrame::ProcessEvents()
 
             ChatMessage msg(sender, room, content, timestamp);
             AppendMessage(msg);
-        } else if (ev.type == "online users") {
+        }
+        else if (ev.type == "online users") {
             if (ev.data.contains("users")) {
-                std::vector<std::string> users = 
+                std::vector<std::string> users =
                     ev.data["users"].get<std::vector<std::string>>();
                 UpdateOnlineUsers(users);
+            }
+        }
+        else if (ev.type == "error") {
+            std::string message = ev.data.value("message", "Unknown error");
+            messageView->AppendText(wxString("[Error] ") + wxString::FromUTF8(message.c_str()) + "\n");
+        }
+        else if (ev.type == "disconnected") {
+            std::string message = ev.data.value("message", "Disconnected from server");
+            messageView->AppendText(wxString("[Disconnected] ") + wxString::FromUTF8(message.c_str()) + "\n");
+            sendButton->Disable();
+        }
+        else if (ev.type == "system") {
+            std::string message = ev.data.value("message", "");
+            messageView->AppendText(wxString("[System] ") + wxString::FromUTF8(message.c_str()) + "\n");
+        }
+        else if (ev.type == "login_result") {
+            bool success = ev.data.value("success", false);
+            std::string error = ev.data.value("error", "");
+
+            if (success) {
+                messageView->AppendText("[System] Login successful.\n");
+            } else {
+                messageView->AppendText(wxString("[Error] Login failed: ") + wxString::FromUTF8(error.c_str()) + "\n");
+                sendButton->Disable();
             }
         }
     }
@@ -133,7 +168,7 @@ void ChatFrame::ProcessEvents()
 
 void ChatFrame::AppendMessage(const ChatMessage& message)
 {
-    messageView->AppendText(wxString::FromUTF8(message.format()) + "\n");
+    messageView->AppendText(wxString::FromUTF8(message.format().c_str()) + "\n");
 }
 
 void ChatFrame::SetRoom(const wxString& roomName)
@@ -146,6 +181,6 @@ void ChatFrame::UpdateOnlineUsers(const std::vector<std::string>& users)
     onlineUsersList->Clear();
 
     for (size_t i = 0; i < users.size(); ++i) {
-        onlineUsersList->Append(wxString::FromUTF8(users[i]));
+        onlineUsersList->Append(wxString::FromUTF8(users[i].c_str()));
     }
 }
