@@ -1,11 +1,11 @@
 #include <wx/wx.h>
-#include "ChatFrame.h"
+#include "LoginFrame.h"
 
 class MyApp : public wxApp {
 public:
     virtual bool OnInit() {
-        ChatFrame* frame = new ChatFrame("Messaging App");
-        frame->Show(true);
+        LoginFrame* login = new LoginFrame();
+        login->Show(true);
         return true;
     }
 };

@@ -11,15 +11,20 @@ Server::~Server() {
 }
 
 bool Server::start() {
+    if (port_ <= 0 || port_ > 65535) {
+        std::cerr << "Invalid port number. Use a port between 1 and 65535.\n";
+        return false;
+    }
+
     server_fd_ = socket(AF_INET, SOCK_STREAM, 0);
     if (server_fd_ < 0) {
-        std::cerr << "Failed to create server socket\n";
+        std::cerr << "Failed to create server socket: " << std::strerror(errno) << "\n";
         return false;
     }
 
     int opt = 1;
     if (setsockopt(server_fd_, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
-        std::cerr << "setsockopt failed\n";
+        std::cerr << "setsockopt failed: " << std::strerror(errno) << "\n";
         close(server_fd_);
         server_fd_ = -1;
         return false;
@@ -31,14 +36,14 @@ bool Server::start() {
     server_addr.sin_port = htons(port_);
 
     if (bind(server_fd_, reinterpret_cast<sockaddr*>(&server_addr), sizeof(server_addr)) < 0) {
-        std::cerr << "Bind failed\n";
+        std::cerr << "Bind failed: " << std::strerror(errno) << "\n";
         close(server_fd_);
         server_fd_ = -1;
         return false;
     }
 
     if (listen(server_fd_, SOMAXCONN) < 0) {
-        std::cerr << "Listen failed\n";
+        std::cerr << "Listen failed: " << std::strerror(errno) << "\n";
         close(server_fd_);
         server_fd_ = -1;
         return false;
@@ -54,7 +59,7 @@ bool Server::start() {
         int client_fd = accept(server_fd_, reinterpret_cast<sockaddr*>(&client_addr), &client_len);
         if (client_fd < 0) {
             if (running_) {
-                std::cerr << "Accept failed\n";
+                std::cerr << "Accept failed: " << std::strerror(errno) << "\n";
             }
             continue;
         }
@@ -67,14 +72,22 @@ bool Server::start() {
 }
 
 void Server::stop() {
-    if (running_) {
-        running_ = false;
-    }
+    running_ = false;
 
     if (server_fd_ >= 0) {
         close(server_fd_);
         server_fd_ = -1;
     }
+}
+
+void Server::sendError(const std::shared_ptr<ClientConnection>& client, const std::string& message) {
+    if (!client) {
+        return;
+    }
+
+    Packet errorPacket("error", {{"message", message}});
+    std::string ignored;
+    client->trySendPacket(errorPacket, &ignored);
 }
 
 void Server::handleClient(std::shared_ptr<ClientConnection> client) {
@@ -83,8 +96,9 @@ void Server::handleClient(std::shared_ptr<ClientConnection> client) {
     }
 
     std::string rawPacket;
+    std::string readError;
 
-    while (running_ && client->readPacket(rawPacket)) {
+    while (running_ && client->readPacket(rawPacket, &readError)) {
         try {
             Packet packet = Packet::deserialize(rawPacket);
 
@@ -101,7 +115,10 @@ void Server::handleClient(std::shared_ptr<ClientConnection> client) {
                     }
                 );
 
-                client->sendPacket(response);
+                std::string sendFailure;
+                if (!client->trySendPacket(response, &sendFailure)) {
+                    break;
+                }
 
                 if (!result.success) {
                     break;
@@ -109,45 +126,50 @@ void Server::handleClient(std::shared_ptr<ClientConnection> client) {
             }
             else if (packet.type == "message") {
                 if (!client->authenticated) {
-                    Packet errorPacket(
-                        "error",
-                        {{"message", "You must log in first"}}
-                    );
-                    client->sendPacket(errorPacket);
+                    sendError(client, "You must log in first");
                     continue;
                 }
 
-                std::string content = packet.payload.value("content", "");
-                std::string roomID = packet.payload.value("roomID", "");
+                // Parse the incoming message
+                ChatMessage incomingMsg = ChatMessage::fromJson(packet.payload);
 
+                // Construct outgoing message with authenticated sender and server timestamp
+                // This ensures sender identity is verified and timestamp is consistent
                 ChatMessage msg(
-                    client->username,
-                    roomID,
-                    content,
-                    ChatMessage::getCurrentTimestamp()
+                    client->username,           // Use authenticated username (security)
+                    incomingMsg.roomID,         // Preserve room from client
+                    incomingMsg.content,        // Preserve content from client
+                    ChatMessage::getCurrentTimestamp()  // Server-authoritative timestamp
                 );
 
                 Packet outgoing("message", msg.toJson());
-                serverState_.broadcast(outgoing);
+                serverState_.broadcast(outgoing, roomID);
+            }
+            else if (packet.type == "join_room") {
+                std::string roomID = packet.payload.value("roomID", "");
+                client->currentRoom = roomID;
+            }
+            else if (packet.type == "leave_room") {
+                client->currentRoom = "";
             }
             else if (packet.type == "disconnect") {
                 break;
             }
             else {
-                Packet errorPacket(
-                    "error",
-                    {{"message", "Unknown packet type"}}
-                );
-                client->sendPacket(errorPacket);
+                sendError(client, "Unknown packet type");
             }
         }
-        catch (const std::exception&) {
-            Packet errorPacket(
-                "error",
-                {{"message", "Invalid packet format"}}
-            );
-            client->sendPacket(errorPacket);
+        catch (const std::exception& e) {
+            sendError(client, std::string("Invalid packet format: ") + e.what());
         }
+    }
+
+    if (!readError.empty()) {
+        std::cerr << "Client disconnected";
+        if (!client->username.empty()) {
+            std::cerr << " (" << client->username << ")";
+        }
+        std::cerr << ": " << readError << std::endl;
     }
 
     if (client->authenticated) {
@@ -163,9 +185,14 @@ int main(int argc, char* argv[]) {
         port = std::atoi(argv[1]);
     }
 
+    if (port <= 0 || port > 65535) {
+        std::cerr << "Invalid port number. Use a port between 1 and 65535.\n";
+        return 1;
+    }
+
     Server server(port);
     if (!server.start()) {
-        std::cerr << "Failed to start server" << std::endl;
+        std::cerr << "Failed to start server\n";
         return 1;
     }
 

@@ -4,24 +4,28 @@
 #include <asio.hpp>
 #include <thread>
 #include <string>
+#include <nlohmann/json.hpp>
 #include "EventQueue.h"
 #include "Packet.h"
 
 class ClientCore {
-    
 public:
     ClientCore();
     ~ClientCore();
 
-    void connect(std::string address, int port, std::string username);
+    bool connect(std::string address, int port, std::string username);
     void disconnect();
     void sendMessage(std::string content, std::string roomID);
     EventQueue& getEventQueue();
     void start();
     void stop();
 
+    bool isConnected() const;
+    std::string getLastError() const;
+
 private:
     void readLoop();
+    void pushEvent(const std::string& type, const nlohmann::json& data);
 
     asio::io_context ioContext;
     asio::ip::tcp::socket socket;
@@ -29,6 +33,7 @@ private:
     EventQueue eventQueue;
     std::string username;
     bool connected;
+    std::string lastError;
 };
 
 #endif
