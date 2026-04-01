@@ -31,6 +31,10 @@ public:
         }
     }
 
+    bool isConnected() const {
+        return socket_fd >= 0;
+    }
+
 private:
     std::string readBuffer_;
 };

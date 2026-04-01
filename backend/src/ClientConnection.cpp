@@ -4,7 +4,7 @@ ClientConnection::~ClientConnection() {
     disconnect();
 }
 
-bool ClientConnection::readPacket(std::string& out) {
+bool ClientConnection::readPacket(std::string& out, std::string* errorMessage) {
     // Check if we already have a complete message in the buffer
     size_t newlinePos = readBuffer_.find('\n');
     if (newlinePos != std::string::npos) {
