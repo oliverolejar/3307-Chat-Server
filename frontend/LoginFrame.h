@@ -13,6 +13,7 @@ public:
 private:
     wxTextCtrl* serverInput;
     wxTextCtrl* portInput;
+    wxTextCtrl* timeoutInput;
     wxTextCtrl* usernameInput;
     wxButton* loginButton;
     wxStaticText* statusLabel;

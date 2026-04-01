@@ -16,7 +16,20 @@ bool Server::start() {
         return false;
     }
 
-    server_fd_ = socket(AF_INET, SOCK_STREAM, 0);
+    // Prefer an IPv6 dual-stack socket so the server is reachable from
+    // both IPv4 and IPv6 clients across the network. If the platform
+    // doesn't support it, fall back to an IPv4-only socket.
+    auto createSocket = [](int family) {
+        return socket(family, SOCK_STREAM, 0);
+    };
+
+    server_fd_ = createSocket(AF_INET6);
+    bool usingIPv6 = server_fd_ >= 0;
+
+    if (!usingIPv6) {
+        server_fd_ = createSocket(AF_INET);
+    }
+
     if (server_fd_ < 0) {
         std::cerr << "Failed to create server socket: " << std::strerror(errno) << "\n";
         return false;
@@ -24,22 +37,44 @@ bool Server::start() {
 
     int opt = 1;
     if (setsockopt(server_fd_, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
-        std::cerr << "setsockopt failed: " << std::strerror(errno) << "\n";
+        std::cerr << "setsockopt(SO_REUSEADDR) failed: " << std::strerror(errno) << "\n";
         close(server_fd_);
         server_fd_ = -1;
         return false;
     }
 
-    sockaddr_in server_addr{};
-    server_addr.sin_family = AF_INET;
-    server_addr.sin_addr.s_addr = INADDR_ANY;
-    server_addr.sin_port = htons(port_);
+#ifdef SO_REUSEPORT
+    setsockopt(server_fd_, SOL_SOCKET, SO_REUSEPORT, &opt, sizeof(opt));
+#endif
 
-    if (bind(server_fd_, reinterpret_cast<sockaddr*>(&server_addr), sizeof(server_addr)) < 0) {
-        std::cerr << "Bind failed: " << std::strerror(errno) << "\n";
-        close(server_fd_);
-        server_fd_ = -1;
-        return false;
+    if (usingIPv6) {
+        // Allow IPv4-mapped connections too (dual stack) when supported.
+        int v6only = 0;
+        setsockopt(server_fd_, IPPROTO_IPV6, IPV6_V6ONLY, &v6only, sizeof(v6only));
+
+        sockaddr_in6 server_addr{};
+        server_addr.sin6_family = AF_INET6;
+        server_addr.sin6_addr = in6addr_any;
+        server_addr.sin6_port = htons(port_);
+
+        if (bind(server_fd_, reinterpret_cast<sockaddr*>(&server_addr), sizeof(server_addr)) < 0) {
+            std::cerr << "Bind failed (IPv6): " << std::strerror(errno) << "\n";
+            close(server_fd_);
+            server_fd_ = -1;
+            return false;
+        }
+    } else {
+        sockaddr_in server_addr{};
+        server_addr.sin_family = AF_INET;
+        server_addr.sin_addr.s_addr = INADDR_ANY;
+        server_addr.sin_port = htons(port_);
+
+        if (bind(server_fd_, reinterpret_cast<sockaddr*>(&server_addr), sizeof(server_addr)) < 0) {
+            std::cerr << "Bind failed (IPv4): " << std::strerror(errno) << "\n";
+            close(server_fd_);
+            server_fd_ = -1;
+            return false;
+        }
     }
 
     if (listen(server_fd_, SOMAXCONN) < 0) {
@@ -53,7 +88,7 @@ bool Server::start() {
     std::cout << "Server listening on port " << port_ << std::endl;
 
     while (running_) {
-        sockaddr_in client_addr{};
+        sockaddr_storage client_addr{};
         socklen_t client_len = sizeof(client_addr);
 
         int client_fd = accept(server_fd_, reinterpret_cast<sockaddr*>(&client_addr), &client_len);

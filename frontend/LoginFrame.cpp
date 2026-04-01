@@ -14,6 +14,7 @@ LoginFrame::LoginFrame()
 
     serverInput = new wxTextCtrl(panel, wxID_ANY, "127.0.0.1");
     portInput = new wxTextCtrl(panel, wxID_ANY, "8080");
+    timeoutInput = new wxTextCtrl(panel, wxID_ANY, "10");
     usernameInput = new wxTextCtrl(panel, wxID_ANY);
     loginButton = new wxButton(panel, wxID_ANY, "Login");
     statusLabel = new wxStaticText(panel, wxID_ANY, "");
@@ -26,6 +27,9 @@ LoginFrame::LoginFrame()
 
     mainSizer->Add(new wxStaticText(panel, wxID_ANY, "Username:"), 0, wxLEFT | wxRIGHT | wxTOP, 10);
     mainSizer->Add(usernameInput, 0, wxLEFT | wxRIGHT | wxBOTTOM | wxEXPAND, 10);
+
+    mainSizer->Add(new wxStaticText(panel, wxID_ANY, "Connection timeout (seconds):"), 0, wxLEFT | wxRIGHT | wxTOP, 10);
+    mainSizer->Add(timeoutInput, 0, wxLEFT | wxRIGHT | wxBOTTOM | wxEXPAND, 10);
 
     mainSizer->Add(statusLabel, 0, wxLEFT | wxRIGHT | wxBOTTOM, 10);
     mainSizer->Add(loginButton, 0, wxALL | wxALIGN_RIGHT, 10);
@@ -42,6 +46,7 @@ void LoginFrame::SetConnectingState(bool connecting, const wxString& status)
     serverInput->Enable(!connecting);
     portInput->Enable(!connecting);
     usernameInput->Enable(!connecting);
+    timeoutInput->Enable(!connecting);
     loginButton->Enable(!connecting);
 
     if (connecting) {
@@ -63,6 +68,7 @@ void LoginFrame::OnLogin(wxCommandEvent& event)
     wxString address = serverInput->GetValue().Trim().Trim(false);
     wxString portText = portInput->GetValue().Trim().Trim(false);
     wxString username = usernameInput->GetValue().Trim().Trim(false);
+    wxString timeoutText = timeoutInput->GetValue().Trim().Trim(false);
 
     if (address.IsEmpty()) {
         wxMessageBox("Server address cannot be empty.", "Connection Error", wxOK | wxICON_ERROR, this);
@@ -80,15 +86,22 @@ void LoginFrame::OnLogin(wxCommandEvent& event)
         return;
     }
 
+    long timeoutLong = 0;
+    if (!timeoutText.ToLong(&timeoutLong) || timeoutLong <= 0 || timeoutLong > 120) {
+        wxMessageBox("Timeout must be between 1 and 120 seconds.", "Connection Error", wxOK | wxICON_ERROR, this);
+        return;
+    }
+
     SetConnectingState(true, "Connecting... please wait.");
 
     std::string addressStr(address.mb_str());
     std::string usernameStr(username.mb_str());
     int port = static_cast<int>(portLong);
+    int timeoutSeconds = static_cast<int>(timeoutLong);
 
-    std::thread([this, addressStr, port, usernameStr]() {
+    std::thread([this, addressStr, port, usernameStr, timeoutSeconds]() {
         ClientCore* core = new ClientCore();
-        bool connected = core->connect(addressStr, port, usernameStr);
+        bool connected = core->connect(addressStr, port, usernameStr, timeoutSeconds);
         std::string errorMessage = core->getLastError();
 
         wxTheApp->CallAfter([this, core, connected, errorMessage]() {

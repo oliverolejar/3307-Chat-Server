@@ -19,7 +19,7 @@ void ClientCore::pushEvent(const std::string& type, const nlohmann::json& data) 
     eventQueue.push(event);
 }
 
-bool ClientCore::connect(std::string address, int port, std::string username) {
+bool ClientCore::connect(std::string address, int port, std::string username, int timeoutSeconds) {
     disconnect();
     lastError.clear();
 
@@ -54,7 +54,11 @@ bool ClientCore::connect(std::string address, int port, std::string username) {
         std::error_code connectEc;
 
         asio::steady_timer timer(ioContext);
-        timer.expires_after(std::chrono::seconds(5));
+        if (timeoutSeconds <= 0) {
+            timeoutSeconds = 5;
+        }
+
+        timer.expires_after(std::chrono::seconds(timeoutSeconds));
         timer.async_wait([this, &timedOut, &connectFinished](const std::error_code& ec) {
             if (!ec && !connectFinished) {
                 timedOut = true;
@@ -81,7 +85,7 @@ bool ClientCore::connect(std::string address, int port, std::string username) {
         }
 
         if (timedOut) {
-            lastError = "Connection timed out after 5 seconds";
+            lastError = "Connection timed out after " + std::to_string(timeoutSeconds) + " seconds";
             pushEvent("error", {{"message", lastError}});
             return false;
         }
