@@ -158,9 +158,9 @@ void ClientCore::sendMessage(std::string content, std::string roomID) {
     Packet packet;
     packet.type = "message";
     packet.payload = {
-        {"senderID", username},
-        {"roomID", roomID},
-        {"content", content},
+        {"sender",    username},
+        {"roomID",    roomID},
+        {"content",   content},
         {"timestamp", oss.str()}
     };
 

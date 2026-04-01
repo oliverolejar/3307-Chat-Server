@@ -2,7 +2,7 @@
 #define PACKET_H
 
 #include <string>
-#include <stdexcept>
+#include <optional>
 #include <nlohmann/json.hpp>
 
 class Packet {
@@ -37,6 +37,25 @@ public:
         }
 
         return Packet(j["type"].get<std::string>(), j["payload"]);
+    }
+
+    static std::optional<Packet> tryDeserialize(const std::string& packet_data) {
+        try {
+            nlohmann::json j = nlohmann::json::parse(packet_data);
+            if (!j.contains("type") || !j["type"].is_string()) {
+                return std::nullopt;
+            }
+            if (!j.contains("payload")) {
+                return std::nullopt;
+            }
+            return Packet(j["type"].get<std::string>(), j["payload"]);
+        } catch (const nlohmann::json::exception&) {
+            return std::nullopt;
+        }
+    }
+
+    bool isValid() const {
+        return !type.empty();
     }
 };
 
