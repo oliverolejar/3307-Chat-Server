@@ -1,0 +1,22 @@
+\doxysection{frontend/\+Login\+Frame.cpp File Reference}
+\hypertarget{LoginFrame_8cpp}{}\label{LoginFrame_8cpp}\index{frontend/LoginFrame.cpp@{frontend/LoginFrame.cpp}}
+
+
+Implements the \doxylink{classLoginFrame}{Login\+Frame} class for handling login UI and logic.  
+
+
+{\ttfamily \#include "{}Login\+Frame.\+h"{}}\newline
+Include dependency graph for Login\+Frame.\+cpp\+:
+% FIG 0
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{LoginFrame_8cpp_ae0ee9564bb9c64272266a29ecc9adfe5}\label{LoginFrame_8cpp_ae0ee9564bb9c64272266a29ecc9adfe5} 
+{\bfseries wx\+BEGIN\+\_\+\+EVENT\+\_\+\+TABLE} (\mbox{\hyperlink{classLoginFrame}{Login\+Frame}}, wx\+Frame) wx\+END\+\_\+\+EVENT\+\_\+\+TABLE() \mbox{\hyperlink{classLoginFrame}{Login\+Frame}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implements the \doxylink{classLoginFrame}{Login\+Frame} class for handling login UI and logic. 
+
+This file contains the implementation of the \doxylink{classLoginFrame}{Login\+Frame} class, including UI setup, event handling, and asynchronous connection logic using Client\+Core. 

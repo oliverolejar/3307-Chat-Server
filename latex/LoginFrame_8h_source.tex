@@ -1,0 +1,38 @@
+\doxysection{Login\+Frame.\+h}
+\hypertarget{LoginFrame_8h_source}{}\label{LoginFrame_8h_source}\index{frontend/LoginFrame.h@{frontend/LoginFrame.h}}
+\mbox{\hyperlink{LoginFrame_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#ifndef\ LOGIN\_FRAME\_H}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ LOGIN\_FRAME\_H}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <wx/wx.h>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <thread>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}ChatFrame.h"{}}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}../backend/src/ClientCore.h"{}}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00031\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classLoginFrame}{LoginFrame}}\ :\ \textcolor{keyword}{public}\ wxFrame\ \{}
+\DoxyCodeLine{00032\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00039\ \ \ \ \ \mbox{\hyperlink{classLoginFrame_a89a547324299dd14bf4be021c0ca30b2}{LoginFrame}}();}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00042\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classLoginFrame_ad59698f0d430da9c95788b4d56a0ccd0}{serverInput}};\ \ \ \ }
+\DoxyCodeLine{00043\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classLoginFrame_aad128986d5c905a3cafa2039bc6c07c4}{portInput}};\ \ \ \ \ \ }
+\DoxyCodeLine{00044\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classLoginFrame_af1c5fab19078708da5cf706b56f77113}{usernameInput}};\ \ }
+\DoxyCodeLine{00045\ \ \ \ \ wxButton*\ \mbox{\hyperlink{classLoginFrame_a3b52d7ed1a071ce3f2f39269a05d88c9}{loginButton}};\ \ \ \ \ \ }
+\DoxyCodeLine{00046\ \ \ \ \ wxStaticText*\ \mbox{\hyperlink{classLoginFrame_a58447050cdd9876448241cf17fdb67de}{statusLabel}};\ \ }
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classLoginFrame_ac07c048912b5ae2eea4302439a72acdd}{isConnecting}};\ \ }
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLoginFrame_a71a31c590614e97097708f183b68ffdc}{OnLogin}}(wxCommandEvent\&\ event);}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLoginFrame_a5a6984e1d921327b225e6734d54c1368}{OnClose}}(wxCloseEvent\&\ event);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLoginFrame_ad6ee421d2d56aa3ff6074dcd734879b5}{SetConnectingState}}(\textcolor{keywordtype}{bool}\ connecting,\ \textcolor{keyword}{const}\ wxString\&\ status\ =\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ wxDECLARE\_EVENT\_TABLE();}
+\DoxyCodeLine{00079\ \};}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

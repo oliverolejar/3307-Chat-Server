@@ -1,3 +1,12 @@
+/**
+ * @file LoginFrame.cpp
+ * @brief Implements the LoginFrame class for handling login UI and logic.
+ * 
+ * This file contains the implementation of the LoginFrame class,
+ * including UI setup, event handling, and asynchronous connection logic
+ * using ClientCore.
+ */
+
 #include "LoginFrame.h"
 
 wxBEGIN_EVENT_TABLE(LoginFrame, wxFrame)
@@ -99,11 +108,13 @@ void LoginFrame::OnLogin(wxCommandEvent& event)
     int port = static_cast<int>(portLong);
     int timeoutSeconds = static_cast<int>(timeoutLong);
 
-    std::thread([this, addressStr, port, usernameStr, timeoutSeconds]() {
+    // Launch connection attempt in a background thread.
+    std::thread([this, addressStr, port, usernameStr]() {
         ClientCore* core = new ClientCore();
         bool connected = core->connect(addressStr, port, usernameStr, timeoutSeconds);
         std::string errorMessage = core->getLastError();
 
+        // Update UI on the main thread.
         wxTheApp->CallAfter([this, core, connected, errorMessage]() {
             if (connected) {
                 SetConnectingState(false, "Connected.");

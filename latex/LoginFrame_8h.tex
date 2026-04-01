@@ -1,0 +1,30 @@
+\doxysection{frontend/\+Login\+Frame.h File Reference}
+\hypertarget{LoginFrame_8h}{}\label{LoginFrame_8h}\index{frontend/LoginFrame.h@{frontend/LoginFrame.h}}
+
+
+Declares the \doxylink{classLoginFrame}{Login\+Frame} class responsible for handling user login UI.  
+
+
+{\ttfamily \#include $<$wx/wx.\+h$>$}\newline
+{\ttfamily \#include $<$thread$>$}\newline
+{\ttfamily \#include "{}Chat\+Frame.\+h"{}}\newline
+{\ttfamily \#include "{}../backend/src/\+Client\+Core.\+h"{}}\newline
+Include dependency graph for Login\+Frame.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classLoginFrame}{Login\+Frame}}
+\begin{DoxyCompactList}\small\item\em A wx\+Frame that provides the login interface for the messaging client. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declares the \doxylink{classLoginFrame}{Login\+Frame} class responsible for handling user login UI. 
+
+This file defines the \doxylink{classLoginFrame}{Login\+Frame} class, which provides the graphical interface for entering server connection details and starting a login attempt. It interacts with Client\+Core to establish a backend connection and launches the \doxylink{classChatFrame}{Chat\+Frame} upon successful authentication.
+
+\begin{DoxyAuthor}{Author}
+Gordon Su 
+\end{DoxyAuthor}

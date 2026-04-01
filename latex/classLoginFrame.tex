@@ -1,0 +1,133 @@
+\doxysection{Login\+Frame Class Reference}
+\hypertarget{classLoginFrame}{}\label{classLoginFrame}\index{LoginFrame@{LoginFrame}}
+
+
+A wx\+Frame that provides the login interface for the messaging client.  
+
+
+
+
+{\ttfamily \#include $<$Login\+Frame.\+h$>$}
+
+
+
+Inheritance diagram for Login\+Frame\+:
+% FIG 0
+
+
+Collaboration diagram for Login\+Frame\+:
+% FIG 1
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classLoginFrame_a89a547324299dd14bf4be021c0ca30b2}{Login\+Frame}} ()
+\begin{DoxyCompactList}\small\item\em Constructs the login window and initializes UI components. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classLoginFrame_a71a31c590614e97097708f183b68ffdc}{On\+Login}} (wx\+Command\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Handles the login button click event. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLoginFrame_a5a6984e1d921327b225e6734d54c1368}{On\+Close}} (wx\+Close\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Handles the window close event. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLoginFrame_ad6ee421d2d56aa3ff6074dcd734879b5}{Set\+Connecting\+State}} (bool connecting, const wx\+String \&status="{}"{})
+\begin{DoxyCompactList}\small\item\em Updates the UI to reflect whether a connection attempt is active. \end{DoxyCompactList}\item 
+\Hypertarget{classLoginFrame_aef209d71d5a7ad13f85cb1e1cf781ed1}\label{classLoginFrame_aef209d71d5a7ad13f85cb1e1cf781ed1} 
+{\bfseries wx\+DECLARE\+\_\+\+EVENT\+\_\+\+TABLE} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classLoginFrame_ad59698f0d430da9c95788b4d56a0ccd0}\label{classLoginFrame_ad59698f0d430da9c95788b4d56a0ccd0} 
+wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} {\bfseries server\+Input}
+\begin{DoxyCompactList}\small\item\em Text field for entering the server address. \end{DoxyCompactList}\item 
+\Hypertarget{classLoginFrame_aad128986d5c905a3cafa2039bc6c07c4}\label{classLoginFrame_aad128986d5c905a3cafa2039bc6c07c4} 
+wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} {\bfseries port\+Input}
+\begin{DoxyCompactList}\small\item\em Text field for entering the server port. \end{DoxyCompactList}\item 
+\Hypertarget{classLoginFrame_af1c5fab19078708da5cf706b56f77113}\label{classLoginFrame_af1c5fab19078708da5cf706b56f77113} 
+wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} {\bfseries username\+Input}
+\begin{DoxyCompactList}\small\item\em Text field for entering the username. \end{DoxyCompactList}\item 
+\Hypertarget{classLoginFrame_a3b52d7ed1a071ce3f2f39269a05d88c9}\label{classLoginFrame_a3b52d7ed1a071ce3f2f39269a05d88c9} 
+wx\+Button \texorpdfstring{$\ast$}{*} {\bfseries login\+Button}
+\begin{DoxyCompactList}\small\item\em Button used to initiate the login attempt. \end{DoxyCompactList}\item 
+\Hypertarget{classLoginFrame_a58447050cdd9876448241cf17fdb67de}\label{classLoginFrame_a58447050cdd9876448241cf17fdb67de} 
+wx\+Static\+Text \texorpdfstring{$\ast$}{*} {\bfseries status\+Label}
+\begin{DoxyCompactList}\small\item\em Label used to display connection status. \end{DoxyCompactList}\item 
+\Hypertarget{classLoginFrame_ac07c048912b5ae2eea4302439a72acdd}\label{classLoginFrame_ac07c048912b5ae2eea4302439a72acdd} 
+bool {\bfseries is\+Connecting}
+\begin{DoxyCompactList}\small\item\em Indicates whether a connection attempt is in progress. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A wx\+Frame that provides the login interface for the messaging client. 
+
+\doxylink{classLoginFrame}{Login\+Frame} allows the user to enter a server address, port number, and username. It manages connection attempts, displays status messages, and opens the \doxylink{classChatFrame}{Chat\+Frame} upon successful login. It also prevents the window from closing while a connection attempt is in progress. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classLoginFrame_a89a547324299dd14bf4be021c0ca30b2}\label{classLoginFrame_a89a547324299dd14bf4be021c0ca30b2} 
+\index{LoginFrame@{LoginFrame}!LoginFrame@{LoginFrame}}
+\index{LoginFrame@{LoginFrame}!LoginFrame@{LoginFrame}}
+\doxysubsubsection{\texorpdfstring{LoginFrame()}{LoginFrame()}}
+{\footnotesize\ttfamily Login\+Frame\+::\+Login\+Frame (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constructs the login window and initializes UI components. 
+
+Sets up text fields, labels, buttons, and event bindings needed for the login process. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classLoginFrame_a5a6984e1d921327b225e6734d54c1368}\label{classLoginFrame_a5a6984e1d921327b225e6734d54c1368} 
+\index{LoginFrame@{LoginFrame}!OnClose@{OnClose}}
+\index{OnClose@{OnClose}!LoginFrame@{LoginFrame}}
+\doxysubsubsection{\texorpdfstring{OnClose()}{OnClose()}}
+{\footnotesize\ttfamily void Login\+Frame\+::\+On\+Close (\begin{DoxyParamCaption}\item[{wx\+Close\+Event \&}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles the window close event. 
+
+Prevents the window from closing while a connection attempt is active. 
+\begin{DoxyParams}{Parameters}
+{\em event} & The wx\+Widgets close event. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classLoginFrame_a71a31c590614e97097708f183b68ffdc}\label{classLoginFrame_a71a31c590614e97097708f183b68ffdc} 
+\index{LoginFrame@{LoginFrame}!OnLogin@{OnLogin}}
+\index{OnLogin@{OnLogin}!LoginFrame@{LoginFrame}}
+\doxysubsubsection{\texorpdfstring{OnLogin()}{OnLogin()}}
+{\footnotesize\ttfamily void Login\+Frame\+::\+On\+Login (\begin{DoxyParamCaption}\item[{wx\+Command\+Event \&}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles the login button click event. 
+
+Validates user input, displays error messages when necessary, and initiates an asynchronous connection attempt using Client\+Core. 
+\begin{DoxyParams}{Parameters}
+{\em event} & The wx\+Widgets event associated with the login button click. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classLoginFrame_ad6ee421d2d56aa3ff6074dcd734879b5}\label{classLoginFrame_ad6ee421d2d56aa3ff6074dcd734879b5} 
+\index{LoginFrame@{LoginFrame}!SetConnectingState@{SetConnectingState}}
+\index{SetConnectingState@{SetConnectingState}!LoginFrame@{LoginFrame}}
+\doxysubsubsection{\texorpdfstring{SetConnectingState()}{SetConnectingState()}}
+{\footnotesize\ttfamily void Login\+Frame\+::\+Set\+Connecting\+State (\begin{DoxyParamCaption}\item[{bool}]{connecting,  }\item[{const wx\+String \&}]{status = {\ttfamily "{}"{}} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Updates the UI to reflect whether a connection attempt is active. 
+
+Disables or enables input fields and updates the login button label and status message.
+
+
+\begin{DoxyParams}{Parameters}
+{\em connecting} & True if a connection attempt is in progress. \\
+\hline
+{\em status} & Optional status message to display (empty by default). \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+frontend/\mbox{\hyperlink{LoginFrame_8h}{Login\+Frame.\+h}}\item 
+frontend/\mbox{\hyperlink{LoginFrame_8cpp}{Login\+Frame.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,84 @@
+\chapter{Chat Application}
+\hypertarget{md_README}{}\label{md_README}\index{Chat Application@{Chat Application}}
+\label{md_README_autotoc_md0}%
+\Hypertarget{md_README_autotoc_md0}%
+ A C++ chat application with client-\/server architecture.\hypertarget{md_README_autotoc_md1}{}\doxysection{\texorpdfstring{Prerequisites}{Prerequisites}}\label{md_README_autotoc_md1}
+
+\begin{DoxyItemize}
+\item CMake (version 3.\+16 or higher)
+\item C++17 compatible compiler (g++, clang++)
+\item wx\+Widgets (version 3.\+0 or higher)
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md2}{}\doxysubsection{\texorpdfstring{Installing wx\+Widgets}{Installing wxWidgets}}\label{md_README_autotoc_md2}
+{\bfseries{mac\+OS (Homebrew)\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{brew\ install\ wxwidgets}
+
+\end{DoxyCode}
+
+
+{\bfseries{Ubuntu/\+Debian\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt-\/get\ install\ libwxgtk3.0-\/gtk3-\/dev}
+
+\end{DoxyCode}
+\hypertarget{md_README_autotoc_md3}{}\doxysection{\texorpdfstring{Build Instructions}{Build Instructions}}\label{md_README_autotoc_md3}
+
+\begin{DoxyEnumerate}
+\item Create a build directory and navigate to it\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mkdir\ build}
+\DoxyCodeLine{cd\ build}
+
+\end{DoxyCode}
+
+\item Generate build files with CMake\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cmake\ ..}
+
+\end{DoxyCode}
+
+\item Build the project\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{make}
+
+\end{DoxyCode}
+
+\end{DoxyEnumerate}\hypertarget{md_README_autotoc_md4}{}\doxysection{\texorpdfstring{Running Tests}{Running Tests}}\label{md_README_autotoc_md4}
+After building, run the tests from the build directory\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ctest}
+
+\end{DoxyCode}
+
+
+Or run individual test executables\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./test\_multi\_client\_server}
+\DoxyCodeLine{./test\_user\_identity}
+\DoxyCodeLine{./test\_default\_room\_chat}
+
+\end{DoxyCode}
+\hypertarget{md_README_autotoc_md5}{}\doxysection{\texorpdfstring{Running the Application}{Running the Application}}\label{md_README_autotoc_md5}
+\hypertarget{md_README_autotoc_md6}{}\doxysubsection{\texorpdfstring{Start the Server}{Start the Server}}\label{md_README_autotoc_md6}
+From the build directory\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./chat\_server\ [port]}
+
+\end{DoxyCode}
+
+
+The server defaults to port 8080 if no port is specified.\hypertarget{md_README_autotoc_md7}{}\doxysubsection{\texorpdfstring{Start the Client}{Start the Client}}\label{md_README_autotoc_md7}
+From the build directory\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./chat\_client}
+
+\end{DoxyCode}
+ 
