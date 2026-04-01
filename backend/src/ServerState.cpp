@@ -1,6 +1,7 @@
 #include "ServerState.h"
 
 #include <vector>
+#include <utility>
 
 UserManager::ValidationResult ServerState::addClient(
     const std::string& username,
@@ -8,6 +9,10 @@ UserManager::ValidationResult ServerState::addClient(
 ) {
     if (!conn) {
         return {false, "Invalid client connection"};
+    }
+
+    if (!conn->isConnected()) {
+        return {false, "Client socket is not connected"};
     }
 
     UserManager::ValidationResult result = userManager_.registerUser(username);
@@ -23,6 +28,8 @@ UserManager::ValidationResult ServerState::addClient(
     conn->username = username;
     conn->authenticated = true;
 
+    broadcastOnlineUsers();
+
     return {true, ""};
 }
 
@@ -33,10 +40,12 @@ void ServerState::removeClient(const std::string& username) {
     }
 
     userManager_.removeUser(username);
+    broadcastOnlineUsers();
 }
 
-void ServerState::broadcast(const Packet& packet, std::string roomID) {
-    std::vector<std::shared_ptr<ClientConnection>> snapshot;
+void ServerState::broadcast(const Packet& packet) {
+    std::vector<std::pair<std::string, std::shared_ptr<ClientConnection>>> snapshot;
+    std::vector<std::string> disconnectedUsers;
 
     {
         std::lock_guard<std::mutex> lock(mutex_);
@@ -50,10 +59,32 @@ void ServerState::broadcast(const Packet& packet, std::string roomID) {
         }
     }
 
-    for (const auto& client : snapshot) {
-        Packet copy = packet;  
-        client->sendPacket(copy);
+    for (const auto& [username, client] : snapshot) {
+        std::string sendError;
+        if (!client->trySendPacket(packet, &sendError)) {
+            disconnectedUsers.push_back(username);
+        }
     }
+
+    for (const auto& username : disconnectedUsers) {
+        removeClient(username);
+    }
+}
+
+void ServerState::broadcastOnlineUsers() {
+    std::vector<std::string> users;
+
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        users.reserve(clients_.size());
+
+        for (const auto& pair : clients_) {
+            users.push_back(pair.first);
+        }
+    }
+
+    Packet p("online users", {{"users", users}});
+    broadcast(p);
 }
 
 std::shared_ptr<ClientConnection> ServerState::getClient(const std::string& username) const {

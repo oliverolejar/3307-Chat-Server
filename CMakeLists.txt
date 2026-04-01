@@ -43,6 +43,7 @@ target_link_libraries(backend_lib PUBLIC
 add_executable(chat_client
     frontend/main.cpp
     frontend/ChatFrame.cpp
+    frontend/LoginFrame.cpp
     backend/src/ClientCore.cpp
     backend/src/EventQueue.cpp
 )
