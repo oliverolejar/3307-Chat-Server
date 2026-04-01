@@ -109,7 +109,7 @@ void LoginFrame::OnLogin(wxCommandEvent& event)
     int timeoutSeconds = static_cast<int>(timeoutLong);
 
     // Launch connection attempt in a background thread.
-    std::thread([this, addressStr, port, usernameStr]() {
+    std::thread([this, addressStr, port, usernameStr, timeoutSeconds]() {
         ClientCore* core = new ClientCore();
         bool connected = core->connect(addressStr, port, usernameStr, timeoutSeconds);
         std::string errorMessage = core->getLastError();

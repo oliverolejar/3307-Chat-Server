@@ -41,6 +41,7 @@ public:
 private:
     wxTextCtrl* serverInput;    ///< Text field for entering the server address.
     wxTextCtrl* portInput;      ///< Text field for entering the server port.
+    wxTextCtrl* timeoutInput;   ///< 
     wxTextCtrl* usernameInput;  ///< Text field for entering the username.
     wxButton* loginButton;      ///< Button used to initiate the login attempt.
     wxStaticText* statusLabel;  ///< Label used to display connection status.
