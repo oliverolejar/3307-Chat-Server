@@ -2,6 +2,7 @@
 #include <ctime>
 #include <iomanip>
 #include <sstream>
+#include <iostream>
 #include "ClientCore.h"
 #include "ClientEvent.h"
 
@@ -11,31 +12,141 @@ ClientCore::~ClientCore() {
     stop();
 }
 
-void ClientCore::connect(std::string address, int port, std::string username) {
+void ClientCore::pushEvent(const std::string& type, const nlohmann::json& data) {
+    ClientEvent event;
+    event.type = type;
+    event.data = data;
+    eventQueue.push(event);
+}
 
-    asio::ip::tcp::resolver resolver(ioContext);
+bool ClientCore::connect(std::string address, int port, std::string username) {
+    disconnect();
+    lastError.clear();
 
-    asio::ip::tcp::resolver::results_type endpoints = resolver.resolve(address, std::to_string(port));
-    asio::connect(socket, endpoints);
+    if (address.empty()) {
+        lastError = "Server address cannot be empty";
+        pushEvent("error", {{"message", lastError}});
+        return false;
+    }
 
-    this->username = username;
-    connected = true;
+    if (port <= 0 || port > 65535) {
+        lastError = "Port must be between 1 and 65535";
+        pushEvent("error", {{"message", lastError}});
+        return false;
+    }
 
-    start();
+    try {
+        ioContext.restart();
+
+        asio::ip::tcp::resolver resolver(ioContext);
+        std::error_code resolveEc;
+        asio::ip::tcp::resolver::results_type endpoints =
+            resolver.resolve(address, std::to_string(port), resolveEc);
+
+        if (resolveEc) {
+            lastError = "Could not resolve server address: " + resolveEc.message();
+            pushEvent("error", {{"message", lastError}});
+            return false;
+        }
+
+        bool connectFinished = false;
+        bool timedOut = false;
+        std::error_code connectEc;
+
+        asio::steady_timer timer(ioContext);
+        timer.expires_after(std::chrono::seconds(5));
+        timer.async_wait([this, &timedOut, &connectFinished](const std::error_code& ec) {
+            if (!ec && !connectFinished) {
+                timedOut = true;
+                std::error_code ignored;
+                socket.cancel(ignored);
+                socket.close(ignored);
+            }
+        });
+
+        asio::async_connect(
+            socket,
+            endpoints,
+            [&connectFinished, &connectEc, &timer]
+            (const std::error_code& ec, const asio::ip::tcp::endpoint&) {
+                connectEc = ec;
+                connectFinished = true;
+                std::error_code ignored;
+                timer.cancel(ignored);
+            }
+        );
+
+        while (!connectFinished && !timedOut) {
+            ioContext.run_one();
+        }
+
+        if (timedOut) {
+            lastError = "Connection timed out after 5 seconds";
+            pushEvent("error", {{"message", lastError}});
+            return false;
+        }
+
+        if (connectEc) {
+            lastError = "Could not connect to server: " + connectEc.message();
+            pushEvent("error", {{"message", lastError}});
+            return false;
+        }
+
+        this->username = username;
+        connected = true;
+
+        Packet login("login", {{"username", username}});
+        std::string data = login.serialize() + "\n";
+        asio::write(socket, asio::buffer(data));
+
+        pushEvent("system", {
+            {"message", "Connected to " + address + ":" + std::to_string(port)}
+        });
+
+        ioContext.restart();
+        start();
+        return true;
+    }
+    catch (const std::exception& e) {
+        connected = false;
+        lastError = std::string("Could not connect to server: ") + e.what();
+
+        std::error_code ec;
+        if (socket.is_open()) {
+            socket.close(ec);
+        }
+
+        pushEvent("error", {{"message", lastError}});
+        return false;
+    }
 }
 
 void ClientCore::disconnect() {
-
     connected = false;
-    socket.close();
+
+    std::error_code ec;
+    if (socket.is_open()) {
+        socket.close(ec);
+    }
+
     ioContext.stop();
 
-    if (networkThread.joinable()) {
+    if (networkThread.joinable() &&
+        std::this_thread::get_id() != networkThread.get_id()) {
         networkThread.join();
     }
 }
 
 void ClientCore::sendMessage(std::string content, std::string roomID) {
+    if (!connected || !socket.is_open()) {
+        pushEvent("error", {{"message", "You are not connected to a server"}});
+        return;
+    }
+
+    if (content.empty()) {
+        pushEvent("error", {{"message", "Message content cannot be empty"}});
+        return;
+    }
 
     std::chrono::system_clock::time_point now = std::chrono::system_clock::now();
     std::time_t time = std::chrono::system_clock::to_time_t(now);
@@ -53,8 +164,22 @@ void ClientCore::sendMessage(std::string content, std::string roomID) {
         {"timestamp", oss.str()}
     };
 
-    std::string data = packet.serialize() + "\n";
-    asio::write(socket, asio::buffer(data));
+    try {
+        std::string data = packet.serialize() + "\n";
+        asio::write(socket, asio::buffer(data));
+    }
+    catch (const std::exception& e) {
+        connected = false;
+
+        std::error_code ec;
+        if (socket.is_open()) {
+            socket.close(ec);
+        }
+
+        pushEvent("disconnected", {
+            {"message", std::string("Connection lost while sending message: ") + e.what()}
+        });
+    }
 }
 
 EventQueue& ClientCore::getEventQueue() {
@@ -63,7 +188,19 @@ EventQueue& ClientCore::getEventQueue() {
 
 void ClientCore::start() {
     readLoop();
-    networkThread = std::thread([this]() { ioContext.run(); });
+
+    if (!networkThread.joinable()) {
+        networkThread = std::thread([this]() {
+            try {
+                ioContext.run();
+            }
+            catch (const std::exception& e) {
+                pushEvent("error", {
+                    {"message", std::string("Network thread failed: ") + e.what()}
+                });
+            }
+        });
+    }
 }
 
 void ClientCore::stop() {
@@ -73,24 +210,72 @@ void ClientCore::stop() {
 void ClientCore::readLoop() {
     std::shared_ptr<asio::streambuf> buffer = std::make_shared<asio::streambuf>();
 
-    asio::async_read_until(socket, *buffer, '\n',
+    asio::async_read_until(
+        socket,
+        *buffer,
+        '\n',
         [this, buffer](std::error_code ec, std::size_t) {
-            if (!ec) {
-                std::istream stream(buffer.get());
-                std::string line;
+            if (ec) {
+                bool wasConnected = connected;
+                connected = false;
 
-                std::getline(stream, line);
-
-                auto packetOpt = Packet::tryDeserialize(line);
-                if (packetOpt) {
-                    ClientEvent event;
-                    event.type = packetOpt->type;
-                    event.data = packetOpt->payload;
-                    eventQueue.push(event);
+                std::error_code closeEc;
+                if (socket.is_open()) {
+                    socket.close(closeEc);
                 }
+
+                if (wasConnected) {
+                    std::string message = "Connection to server was lost";
+                    if (ec == asio::error::eof) {
+                        message = "Server closed the connection";
+                    } else if (ec == asio::error::connection_reset) {
+                        message = "Connection was reset by the server";
+                    } else {
+                        message = "Network error: " + ec.message();
+                    }
+
+                    pushEvent("disconnected", {{"message", message}});
+                }
+                return;
+            }
+
+            std::istream stream(buffer.get());
+            std::string line;
+            std::getline(stream, line);
+
+            try {
+                Packet packet = Packet::deserialize(line);
+
+                ClientEvent event;
+                event.type = packet.type;
+                event.data = packet.payload;
+                eventQueue.push(event);
 
                 readLoop();
             }
+            catch (const std::exception& e) {
+                connected = false;
+
+                std::error_code closeEc;
+                if (socket.is_open()) {
+                    socket.close(closeEc);
+                }
+
+                pushEvent("error", {
+                    {"message", std::string("Received corrupted packet: ") + e.what()}
+                });
+                pushEvent("disconnected", {
+                    {"message", "Disconnected because the server sent invalid data"}
+                });
+            }
         }
     );
+}
+
+bool ClientCore::isConnected() const {
+    return connected;
+}
+
+std::string ClientCore::getLastError() const {
+    return lastError;
 }

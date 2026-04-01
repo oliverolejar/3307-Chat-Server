@@ -1,9 +1,7 @@
 #include "ClientConnection.h"
 
 ClientConnection::~ClientConnection() {
-    if (socket_fd >= 0) {
-        close(socket_fd);
-    }
+    disconnect();
 }
 
 bool ClientConnection::readPacket(std::string& out) {
@@ -18,7 +16,19 @@ bool ClientConnection::readPacket(std::string& out) {
     // Read more data from socket
     char buffer[4096];
     ssize_t bytes = read(socket_fd, buffer, sizeof(buffer) - 1);
-    if (bytes <= 0) {
+
+    if (bytes == 0) {
+        if (errorMessage) {
+            *errorMessage = "Connection closed by peer";
+        }
+        disconnect();
+        return false;
+    }
+
+    if (bytes < 0) {
+        if (errorMessage) {
+            *errorMessage = std::string("Read failed: ") + std::strerror(errno);
+        }
         disconnect();
         return false;
     }
@@ -39,6 +49,38 @@ bool ClientConnection::readPacket(std::string& out) {
 }
 
 void ClientConnection::sendPacket(Packet& packet) {
+    std::string ignored;
+    trySendPacket(packet, &ignored);
+}
+
+bool ClientConnection::trySendPacket(const Packet& packet, std::string* errorMessage) {
+    if (socket_fd < 0) {
+        if (errorMessage) {
+            *errorMessage = "Socket is not connected";
+        }
+        return false;
+    }
+
     std::string packet_data = packet.serialize() + "\n";
-    write(socket_fd, packet_data.c_str(), packet_data.size());
+    size_t totalSent = 0;
+
+    while (totalSent < packet_data.size()) {
+        ssize_t sent = write(
+            socket_fd,
+            packet_data.c_str() + totalSent,
+            packet_data.size() - totalSent
+        );
+
+        if (sent <= 0) {
+            if (errorMessage) {
+                *errorMessage = std::string("Write failed: ") + std::strerror(errno);
+            }
+            disconnect();
+            return false;
+        }
+
+        totalSent += static_cast<size_t>(sent);
+    }
+
+    return true;
 }

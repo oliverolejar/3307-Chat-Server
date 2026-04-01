@@ -27,6 +27,15 @@ public:
 
     static Packet deserialize(const std::string& packet_data) {
         nlohmann::json j = nlohmann::json::parse(packet_data);
+
+        if (!j.contains("type") || !j["type"].is_string()) {
+            throw std::runtime_error("Packet is missing a valid 'type' field");
+        }
+
+        if (!j.contains("payload")) {
+            throw std::runtime_error("Packet is missing a 'payload' field");
+        }
+
         return Packet(j["type"].get<std::string>(), j["payload"]);
     }
 
