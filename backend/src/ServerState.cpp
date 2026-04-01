@@ -52,8 +52,9 @@ void ServerState::broadcast(const Packet& packet) {
         snapshot.reserve(clients_.size());
 
         for (const auto& pair : clients_) {
-            if (pair.second && pair.second->authenticated) {
-                snapshot.push_back(pair);
+            if (pair.second && pair.second->authenticated
+                && pair.second->currentRoom == roomID) {
+                snapshot.push_back(pair.second);
             }
         }
     }
