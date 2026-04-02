@@ -1,3 +1,15 @@
+/**
+ * @file ChatFrame.cpp
+ * @brief Implements the ChatFrame class for chat UI and event handling.
+ * 
+ * This file contains the implementation of ChatFrame, including UI layout,
+ * message sending, event polling, and updating the chat display based on
+ * backend events received from ClientCore.
+ * 
+ * @author Jinil Desai
+ * @author Gordon Su
+ */
+
 #include "ChatFrame.h"
 
 wxBEGIN_EVENT_TABLE(ChatFrame, wxFrame)
@@ -124,7 +136,8 @@ void ChatFrame::ProcessEvents()
         }
 
         if (ev.type == "message") {
-            std::string sender = ev.data.value("senderID", "");
+            // Server sends payload with "sender"; keep a fallback for older "senderID"
+            std::string sender = ev.data.value("sender", ev.data.value("senderID", ""));
             std::string room = ev.data.value("roomID", "");
             std::string content = ev.data.value("content", "");
             std::string timestamp = ev.data.value("timestamp", "");
