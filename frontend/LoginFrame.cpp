@@ -14,7 +14,7 @@ wxBEGIN_EVENT_TABLE(LoginFrame, wxFrame)
 wxEND_EVENT_TABLE()
 
 LoginFrame::LoginFrame()
-    : wxFrame(nullptr, wxID_ANY, "Login", wxDefaultPosition, wxSize(420, 320)),
+    : wxFrame(nullptr, wxID_ANY, "Login", wxDefaultPosition, wxSize(600, 600)),
       isConnecting(false)
 {
     wxPanel* panel = new wxPanel(this);
