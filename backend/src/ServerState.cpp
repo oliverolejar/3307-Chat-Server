@@ -2,6 +2,10 @@
 
 #include <vector>
 
+static const std::unordered_set<std::string> BUILTIN_ROOMS = {"General", "Random", "Help"};
+
+ServerState::ServerState() : rooms_({"General", "Random", "Help"}) {}
+
 UserManager::ValidationResult ServerState::addClient(
     const std::string& username,
     const std::shared_ptr<ClientConnection>& conn
@@ -60,6 +64,27 @@ void ServerState::broadcast(const Packet& packet) {
     }
 }
 
+void ServerState::broadcastToRoom(const Packet& packet, const std::string& roomID) {
+    std::vector<std::shared_ptr<ClientConnection>> snapshot;
+
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        snapshot.reserve(clients_.size());
+
+        for (const auto& pair : clients_) {
+            if (pair.second && pair.second->authenticated &&
+                pair.second->currentRoom == roomID) {
+                snapshot.push_back(pair.second);
+            }
+        }
+    }
+
+    for (const auto& client : snapshot) {
+        Packet copy = packet;
+        client->sendPacket(copy);
+    }
+}
+
 void ServerState::broadcastOnlineUsers() {
     std::vector<std::string> users;
 
@@ -74,6 +99,40 @@ void ServerState::broadcastOnlineUsers() {
 
     Packet p("online users", {{"users", users}});
     broadcast(p);
+}
+
+bool ServerState::addRoom(const std::string& roomID) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return rooms_.insert(roomID).second;
+}
+
+bool ServerState::removeRoom(const std::string& roomID) {
+    if (BUILTIN_ROOMS.count(roomID)) return false;
+    std::lock_guard<std::mutex> lock(mutex_);
+    return rooms_.erase(roomID) > 0;
+}
+
+std::vector<std::string> ServerState::getRoomList() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return std::vector<std::string>(rooms_.begin(), rooms_.end());
+}
+
+void ServerState::moveClientsFromRoom(const std::string& from, const std::string& to) {
+    std::vector<std::shared_ptr<ClientConnection>> snapshot;
+
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        for (const auto& pair : clients_) {
+            if (pair.second && pair.second->currentRoom == from)
+                snapshot.push_back(pair.second);
+        }
+    }
+
+    for (const auto& c : snapshot) {
+        c->currentRoom = to;
+        Packet p("room_switched", {{"roomID", to}, {"reason", "Room was deleted"}});
+        c->sendPacket(p);
+    }
 }
 
 std::shared_ptr<ClientConnection> ServerState::getClient(const std::string& username) const {

@@ -15,6 +15,8 @@
 
 #include <wx/wx.h>
 #include <wx/listbox.h>
+#include <map>
+#include <unordered_set>
 #include <vector>
 #include <string>
 #include "../backend/src/ChatMessage.h"
@@ -61,19 +63,22 @@ public:
     void UpdateOnlineUsers(const std::vector<std::string>& users);
 
 private:
-    wxStaticText* roomLabel;    ///< Displays the current room name.
-    wxStaticText* usersLabel;   ///< Label for the online users list.
-    wxTextCtrl* messageView;    ///< Read-only text area showing chat messages.
-    wxListBox* onlineUsersList; ///< List of online users.
-    wxTextCtrl* messageInput;   ///< Text field for typing outgoing messages.
-    wxButton* sendButton;       ///< Button used to send a message.
-    wxTimer* pollTimer;         ///< Timer used to poll backend events.
-    ClientCore* clientCore;     ///< Backend connection handler.
+    wxStaticText* roomLabel;
+    wxStaticText* roomsLabel;
+    wxStaticText* usersLabel;
+    wxListBox* roomList;
+    wxButton* createRoomBtn;
+    wxButton* deleteRoomBtn;
+    wxTextCtrl* messageView;
+    wxListBox* onlineUsersList;
+    wxTextCtrl* messageInput;
+    wxButton* sendButton;
+    wxTimer* pollTimer;
+    ClientCore* clientCore;
 
-    /**
-     * @brief Handles the send button click or Enter key event.
-     * @param event The wxWidgets event object.
-     */
+    std::string currentRoom;
+    std::map<std::string, wxString> roomHistory;
+
     void OnSend(wxCommandEvent& event);
 
     /**
@@ -81,11 +86,9 @@ private:
      * @param event The wxWidgets text change event.
      */
     void OnInputChanged(wxCommandEvent& event);
-
-    /**
-     * @brief Called periodically by the polling timer to process backend events.
-     * @param event The wxWidgets timer event.
-     */
+    void OnRoomSelected(wxCommandEvent& event);
+    void OnCreateRoom(wxCommandEvent& event);
+    void OnDeleteRoom(wxCommandEvent& event);
     void OnTimer(wxTimerEvent& event);
 
     /**
@@ -98,9 +101,12 @@ private:
 
 /// Event identifiers for ChatFrame controls.
 enum {
-    ID_SEND_BUTTON = wxID_HIGHEST + 1,  ///< ID for the send button.
-    ID_INPUT_BOX,                       ///< ID for the message input box.
-    ID_POLL_TIMER                       ///< ID for the polling timer.
+    ID_SEND_BUTTON = wxID_HIGHEST + 1,
+    ID_INPUT_BOX,
+    ID_POLL_TIMER,
+    ID_ROOM_LIST,
+    ID_CREATE_ROOM_BTN,
+    ID_DELETE_ROOM_BTN
 };
 
 #endif

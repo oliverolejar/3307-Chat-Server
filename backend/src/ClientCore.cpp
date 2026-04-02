@@ -186,6 +186,81 @@ void ClientCore::sendMessage(std::string content, std::string roomID) {
     }
 }
 
+void ClientCore::createRoom(const std::string& roomID) {
+    if (!connected || !socket.is_open()) {
+        return;
+    }
+
+    Packet packet("create_room", {{"roomID", roomID}});
+
+    try {
+        std::string data = packet.serialize() + "\n";
+        asio::write(socket, asio::buffer(data));
+    }
+    catch (const std::exception& e) {
+        connected = false;
+
+        std::error_code ec;
+        if (socket.is_open()) {
+            socket.close(ec);
+        }
+
+        pushEvent("disconnected", {
+            {"message", std::string("Connection lost while creating room: ") + e.what()}
+        });
+    }
+}
+
+void ClientCore::deleteRoom(const std::string& roomID) {
+    if (!connected || !socket.is_open()) {
+        return;
+    }
+
+    Packet packet("delete_room", {{"roomID", roomID}});
+
+    try {
+        std::string data = packet.serialize() + "\n";
+        asio::write(socket, asio::buffer(data));
+    }
+    catch (const std::exception& e) {
+        connected = false;
+
+        std::error_code ec;
+        if (socket.is_open()) {
+            socket.close(ec);
+        }
+
+        pushEvent("disconnected", {
+            {"message", std::string("Connection lost while deleting room: ") + e.what()}
+        });
+    }
+}
+
+void ClientCore::joinRoom(std::string roomID) {
+    if (!connected || !socket.is_open()) {
+        return;
+    }
+
+    Packet packet("join_room", {{"roomID", roomID}});
+
+    try {
+        std::string data = packet.serialize() + "\n";
+        asio::write(socket, asio::buffer(data));
+    }
+    catch (const std::exception& e) {
+        connected = false;
+
+        std::error_code ec;
+        if (socket.is_open()) {
+            socket.close(ec);
+        }
+
+        pushEvent("disconnected", {
+            {"message", std::string("Connection lost while joining room: ") + e.what()}
+        });
+    }
+}
+
 EventQueue& ClientCore::getEventQueue() {
     return eventQueue;
 }
