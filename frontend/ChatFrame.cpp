@@ -124,7 +124,8 @@ void ChatFrame::ProcessEvents()
         }
 
         if (ev.type == "message") {
-            std::string sender = ev.data.value("senderID", "");
+            // Server sends payload with "sender"; keep a fallback for older "senderID"
+            std::string sender = ev.data.value("sender", ev.data.value("senderID", ""));
             std::string room = ev.data.value("roomID", "");
             std::string content = ev.data.value("content", "");
             std::string timestamp = ev.data.value("timestamp", "");
