@@ -4,6 +4,7 @@
 #include <wx/wx.h>
 #include <wx/listbox.h>
 #include <map>
+#include <unordered_set>
 #include <vector>
 #include <string>
 #include "../backend/src/ChatMessage.h"
@@ -22,6 +23,8 @@ private:
     wxStaticText* roomsLabel;
     wxStaticText* usersLabel;
     wxListBox* roomList;
+    wxButton* createRoomBtn;
+    wxButton* deleteRoomBtn;
     wxTextCtrl* messageView;
     wxListBox* onlineUsersList;
     wxTextCtrl* messageInput;
@@ -35,6 +38,8 @@ private:
     void OnSend(wxCommandEvent& event);
     void OnInputChanged(wxCommandEvent& event);
     void OnRoomSelected(wxCommandEvent& event);
+    void OnCreateRoom(wxCommandEvent& event);
+    void OnDeleteRoom(wxCommandEvent& event);
     void OnTimer(wxTimerEvent& event);
     void ProcessEvents();
 
@@ -45,7 +50,9 @@ enum {
     ID_SEND_BUTTON = wxID_HIGHEST + 1,
     ID_INPUT_BOX,
     ID_POLL_TIMER,
-    ID_ROOM_LIST
+    ID_ROOM_LIST,
+    ID_CREATE_ROOM_BTN,
+    ID_DELETE_ROOM_BTN
 };
 
 #endif

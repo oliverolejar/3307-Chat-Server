@@ -3,6 +3,7 @@
 
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <memory>
 #include <mutex>
 
@@ -12,7 +13,7 @@
 
 class ServerState {
 public:
-    ServerState() = default;
+    ServerState();
 
     UserManager::ValidationResult addClient(
         const std::string& username,
@@ -24,12 +25,18 @@ public:
     void broadcastToRoom(const Packet& packet, const std::string& roomID);
     void broadcastOnlineUsers();
 
+    bool addRoom(const std::string& roomID);
+    bool removeRoom(const std::string& roomID);
+    std::vector<std::string> getRoomList() const;
+    void moveClientsFromRoom(const std::string& fromRoom, const std::string& toRoom);
+
     std::shared_ptr<ClientConnection> getClient(const std::string& username) const;
     size_t getClientCount() const;
 
 private:
     mutable std::mutex mutex_;
     std::unordered_map<std::string, std::shared_ptr<ClientConnection>> clients_;
+    std::unordered_set<std::string> rooms_;
     UserManager userManager_;
 };
 

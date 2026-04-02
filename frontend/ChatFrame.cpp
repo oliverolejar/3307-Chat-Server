@@ -5,6 +5,8 @@ wxBEGIN_EVENT_TABLE(ChatFrame, wxFrame)
     EVT_TEXT_ENTER(ID_INPUT_BOX, ChatFrame::OnSend)
     EVT_TEXT(ID_INPUT_BOX, ChatFrame::OnInputChanged)
     EVT_LISTBOX(ID_ROOM_LIST, ChatFrame::OnRoomSelected)
+    EVT_BUTTON(ID_CREATE_ROOM_BTN, ChatFrame::OnCreateRoom)
+    EVT_BUTTON(ID_DELETE_ROOM_BTN, ChatFrame::OnDeleteRoom)
     EVT_TIMER(ID_POLL_TIMER, ChatFrame::OnTimer)
 wxEND_EVENT_TABLE()
 
@@ -25,12 +27,15 @@ ChatFrame::ChatFrame(const wxString& title, ClientCore* core)
 
     roomsLabel = new wxStaticText(panel, wxID_ANY, "Rooms");
     roomList = new wxListBox(panel, ID_ROOM_LIST);
-    roomList->Append("General");
-    roomList->Append("Random");
-    roomList->Append("Help");
-
     roomsSizer->Add(roomsLabel, 0, wxLEFT | wxRIGHT | wxTOP, 10);
     roomsSizer->Add(roomList, 1, wxALL | wxEXPAND, 10);
+
+    createRoomBtn = new wxButton(panel, ID_CREATE_ROOM_BTN, "New Room");
+    deleteRoomBtn = new wxButton(panel, ID_DELETE_ROOM_BTN, "Delete Room");
+    wxBoxSizer* roomBtnSizer = new wxBoxSizer(wxHORIZONTAL);
+    roomBtnSizer->Add(createRoomBtn, 1, wxEXPAND | wxRIGHT, 2);
+    roomBtnSizer->Add(deleteRoomBtn, 1, wxEXPAND | wxLEFT, 2);
+    roomsSizer->Add(roomBtnSizer, 0, wxEXPAND | wxALL, 4);
 
     messageView = new wxTextCtrl(
         panel,
@@ -189,6 +194,75 @@ void ChatFrame::ProcessEvents()
                 sendButton->Disable();
             }
         }
+        else if (ev.type == "room_list_update") {
+            std::vector<std::string> rooms = ev.data["rooms"].get<std::vector<std::string>>();
+            roomList->Clear();
+            for (size_t i = 0; i < rooms.size(); ++i) {
+                roomList->Append(wxString::FromUTF8(rooms[i].c_str()));
+            }
+            int idx = roomList->FindString(wxString::FromUTF8(currentRoom.c_str()));
+            if (idx != wxNOT_FOUND) {
+                roomList->SetSelection(idx);
+            }
+        }
+        else if (ev.type == "room_switched") {
+            std::string newRoom = ev.data.value("roomID", "General");
+            currentRoom = newRoom;
+            SetRoom(wxString::FromUTF8(newRoom.c_str()));
+            int idx = roomList->FindString(wxString::FromUTF8(newRoom.c_str()));
+            if (idx != wxNOT_FOUND) {
+                roomList->SetSelection(idx);
+            }
+            messageView->ChangeValue(roomHistory[currentRoom]);
+            messageView->SetInsertionPointEnd();
+            messageView->AppendText(wxString("[System] Moved to ") + wxString::FromUTF8(newRoom.c_str()) + " because your room was deleted.\n");
+        }
+    }
+}
+
+static const std::unordered_set<std::string> PROTECTED_ROOMS = {"General", "Random", "Help"};
+
+void ChatFrame::OnCreateRoom(wxCommandEvent& event)
+{
+    wxTextEntryDialog dlg(this, "Room name:", "Create Room");
+    if (dlg.ShowModal() != wxID_OK) {
+        return;
+    }
+
+    wxString name = dlg.GetValue().Trim().Trim(false);
+
+    if (name.IsEmpty()) {
+        return;
+    }
+
+    if (clientCore != nullptr) {
+        clientCore->createRoom(std::string(name.mb_str()));
+    }
+}
+
+void ChatFrame::OnDeleteRoom(wxCommandEvent& event)
+{
+    int sel = roomList->GetSelection();
+
+    if (sel == wxNOT_FOUND) {
+        return;
+    }
+
+    wxString room = roomList->GetString(sel);
+
+    if (PROTECTED_ROOMS.count(std::string(room.mb_str()))) {
+        wxMessageBox("Cannot delete built-in room.", "Error", wxOK | wxICON_ERROR, this);
+        return;
+    }
+
+    wxMessageDialog dlg(this, "Delete room '" + room + "'? All users will be moved to General.", "Confirm", wxYES_NO);
+
+    if (dlg.ShowModal() != wxID_YES) {
+        return;
+    }
+
+    if (clientCore != nullptr) {
+        clientCore->deleteRoom(std::string(room.mb_str()));
     }
 }
 

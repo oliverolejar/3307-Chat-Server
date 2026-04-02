@@ -158,6 +158,10 @@ void Server::handleClient(std::shared_ptr<ClientConnection> client) {
                 if (!result.success) {
                     break;
                 }
+
+                std::vector<std::string> rooms = serverState_.getRoomList();
+                Packet roomListPacket("room_list_update", {{"rooms", rooms}});
+                client->trySendPacket(roomListPacket, &sendFailure);
             }
             else if (packet.type == "message") {
                 if (!client->authenticated) {
@@ -186,6 +190,25 @@ void Server::handleClient(std::shared_ptr<ClientConnection> client) {
             }
             else if (packet.type == "leave_room") {
                 client->currentRoom = "";
+            }
+            else if (packet.type == "create_room") {
+                std::string roomID = packet.payload.value("roomID", "");
+                if (!serverState_.addRoom(roomID)) {
+                    sendError(client, "Room already exists");
+                    continue;
+                }
+                std::vector<std::string> rooms = serverState_.getRoomList();
+                serverState_.broadcast(Packet("room_list_update", {{"rooms", rooms}}));
+            }
+            else if (packet.type == "delete_room") {
+                std::string roomID = packet.payload.value("roomID", "");
+                if (!serverState_.removeRoom(roomID)) {
+                    sendError(client, "Cannot delete room");
+                    continue;
+                }
+                serverState_.moveClientsFromRoom(roomID, "General");
+                std::vector<std::string> rooms = serverState_.getRoomList();
+                serverState_.broadcast(Packet("room_list_update", {{"rooms", rooms}}));
             }
             else if (packet.type == "disconnect") {
                 break;

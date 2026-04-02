@@ -17,6 +17,8 @@ public:
     void disconnect();
     void sendMessage(std::string content, std::string roomID);
     void joinRoom(std::string roomID);
+    void createRoom(const std::string& roomID);
+    void deleteRoom(const std::string& roomID);
     EventQueue& getEventQueue();
     void start();
     void stop();
