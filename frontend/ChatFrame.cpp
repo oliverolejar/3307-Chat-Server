@@ -6,8 +6,7 @@
  * message sending, event polling, and updating the chat display based on
  * backend events received from ClientCore.
  * 
- * @author Jinil Desai
- * @author Gordon Su
+ * @authors Jinil Desai, Gordon Su
  */
 
 #include "ChatFrame.h"

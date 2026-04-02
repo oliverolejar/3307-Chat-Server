@@ -7,8 +7,7 @@
  * It polls the backend for new events using a timer and interacts with ClientCore
  * to send and receive chat data.
  * 
- * @author Jinil Desai
- * @author Gordon Su
+ * @authors Jinil Desai, Gordon Su
  */
 
 #ifndef CHAT_FRAME_H
