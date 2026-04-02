@@ -23,6 +23,8 @@ UserManager::ValidationResult ServerState::addClient(
     conn->username = username;
     conn->authenticated = true;
 
+    broadcastOnlineUsers();
+
     return {true, ""};
 }
 
@@ -33,6 +35,9 @@ void ServerState::removeClient(const std::string& username) {
     }
 
     userManager_.removeUser(username);
+
+    // Notify all connected clients that the online user list changed.
+    broadcastOnlineUsers();
 }
 
 void ServerState::broadcast(const Packet& packet) {
