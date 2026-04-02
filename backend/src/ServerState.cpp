@@ -27,8 +27,6 @@ UserManager::ValidationResult ServerState::addClient(
     conn->username = username;
     conn->authenticated = true;
 
-    broadcastOnlineUsers();
-
     return {true, ""};
 }
 
@@ -39,13 +37,16 @@ void ServerState::removeClient(const std::string& username) {
     }
 
     userManager_.removeUser(username);
-
-    // Notify all connected clients that the online user list changed.
-    broadcastOnlineUsers();
 }
 
 void ServerState::broadcast(const Packet& packet) {
     std::vector<std::shared_ptr<ClientConnection>> snapshot;
+
+    // Check if this is a room-scoped message
+    std::string roomID;
+    if (packet.type == "message" && packet.payload.contains("roomID")) {
+        roomID = packet.payload["roomID"].get<std::string>();
+    }
 
     {
         std::lock_guard<std::mutex> lock(mutex_);
@@ -53,7 +54,13 @@ void ServerState::broadcast(const Packet& packet) {
 
         for (const auto& pair : clients_) {
             if (pair.second && pair.second->authenticated) {
-                snapshot.push_back(pair.second);
+                // Room filtering: only filter if BOTH message has roomID AND client has a room set
+                bool roomMatch = roomID.empty() ||
+                                 pair.second->currentRoom.empty() ||
+                                 pair.second->currentRoom == roomID;
+                if (roomMatch) {
+                    snapshot.push_back(pair.second);
+                }
             }
         }
     }

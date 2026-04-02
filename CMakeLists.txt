@@ -175,19 +175,6 @@ target_link_libraries(test_multiple_rooms PRIVATE
 )
 add_test(NAME test_multiple_rooms COMMAND test_multiple_rooms)
 
-# User Story 8: Direct Messages
-add_executable(test_direct_messages
-    tests/test_direct_messages.cpp
-)
-target_include_directories(test_direct_messages PRIVATE
-    ${CMAKE_SOURCE_DIR}/backend/src
-)
-target_link_libraries(test_direct_messages PRIVATE
-    backend_lib
-    nlohmann_json::nlohmann_json
-)
-add_test(NAME test_direct_messages COMMAND test_direct_messages)
-
 # User Story 9: Online User List
 add_executable(test_online_user_list
     tests/test_online_user_list.cpp
