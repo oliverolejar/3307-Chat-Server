@@ -55,6 +55,27 @@ void ServerState::broadcast(const Packet& packet) {
     }
 }
 
+void ServerState::broadcastToRoom(const Packet& packet, const std::string& roomID) {
+    std::vector<std::shared_ptr<ClientConnection>> snapshot;
+
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        snapshot.reserve(clients_.size());
+
+        for (const auto& pair : clients_) {
+            if (pair.second && pair.second->authenticated &&
+                pair.second->currentRoom == roomID) {
+                snapshot.push_back(pair.second);
+            }
+        }
+    }
+
+    for (const auto& client : snapshot) {
+        Packet copy = packet;
+        client->sendPacket(copy);
+    }
+}
+
 void ServerState::broadcastOnlineUsers() {
     std::vector<std::string> users;
 

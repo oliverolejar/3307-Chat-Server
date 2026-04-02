@@ -4,6 +4,7 @@ wxBEGIN_EVENT_TABLE(ChatFrame, wxFrame)
     EVT_BUTTON(ID_SEND_BUTTON, ChatFrame::OnSend)
     EVT_TEXT_ENTER(ID_INPUT_BOX, ChatFrame::OnSend)
     EVT_TEXT(ID_INPUT_BOX, ChatFrame::OnInputChanged)
+    EVT_LISTBOX(ID_ROOM_LIST, ChatFrame::OnRoomSelected)
     EVT_TIMER(ID_POLL_TIMER, ChatFrame::OnTimer)
 wxEND_EVENT_TABLE()
 
@@ -19,6 +20,17 @@ ChatFrame::ChatFrame(const wxString& title, ClientCore* core)
     mainSizer->Add(roomLabel, 0, wxALL | wxEXPAND, 10);
 
     wxBoxSizer* middleSizer = new wxBoxSizer(wxHORIZONTAL);
+
+    wxBoxSizer* roomsSizer = new wxBoxSizer(wxVERTICAL);
+
+    roomsLabel = new wxStaticText(panel, wxID_ANY, "Rooms");
+    roomList = new wxListBox(panel, ID_ROOM_LIST);
+    roomList->Append("General");
+    roomList->Append("Random");
+    roomList->Append("Help");
+
+    roomsSizer->Add(roomsLabel, 0, wxLEFT | wxRIGHT | wxTOP, 10);
+    roomsSizer->Add(roomList, 1, wxALL | wxEXPAND, 10);
 
     messageView = new wxTextCtrl(
         panel,
@@ -37,6 +49,7 @@ ChatFrame::ChatFrame(const wxString& title, ClientCore* core)
     usersSizer->Add(usersLabel, 0, wxLEFT | wxRIGHT | wxTOP, 10);
     usersSizer->Add(onlineUsersList, 1, wxALL | wxEXPAND, 10);
 
+    middleSizer->Add(roomsSizer, 1, wxEXPAND);
     middleSizer->Add(messageView, 3, wxALL | wxEXPAND, 10);
     middleSizer->Add(usersSizer, 1, wxEXPAND);
 
@@ -63,7 +76,13 @@ ChatFrame::ChatFrame(const wxString& title, ClientCore* core)
 
     panel->SetSizer(mainSizer);
 
-    SetRoom("default");
+    currentRoom = "General";
+    roomList->SetSelection(0);
+    SetRoom("General");
+
+    if (clientCore != nullptr) {
+        clientCore->joinRoom(currentRoom);
+    }
 
     pollTimer = new wxTimer(this, ID_POLL_TIMER);
     pollTimer->Start(100);
@@ -82,7 +101,7 @@ void ChatFrame::OnSend(wxCommandEvent& event)
     }
 
     if (clientCore != nullptr) {
-        clientCore->sendMessage(std::string(text.mb_str()), "default");
+        clientCore->sendMessage(std::string(text.mb_str()), currentRoom);
     } else {
         messageView->AppendText("[Error] Cannot send message because the client is not connected.\n");
     }
@@ -131,7 +150,13 @@ void ChatFrame::ProcessEvents()
             std::string timestamp = ev.data.value("timestamp", "");
 
             ChatMessage msg(sender, room, content, timestamp);
-            AppendMessage(msg);
+            wxString formatted = wxString::FromUTF8(msg.format().c_str()) + "\n";
+
+            roomHistory[room] += formatted;
+
+            if (room == currentRoom) {
+                messageView->AppendText(formatted);
+            }
         }
         else if (ev.type == "online users") {
             if (ev.data.contains("users")) {
@@ -164,6 +189,31 @@ void ChatFrame::ProcessEvents()
                 sendButton->Disable();
             }
         }
+    }
+}
+
+void ChatFrame::OnRoomSelected(wxCommandEvent& event)
+{
+    int sel = roomList->GetSelection();
+    if (sel == wxNOT_FOUND) {
+        return;
+    }
+
+    wxString newRoom = roomList->GetString(sel);
+    std::string newRoomStr = std::string(newRoom.mb_str());
+
+    if (newRoomStr == currentRoom) {
+        return;
+    }
+
+    currentRoom = newRoomStr;
+    SetRoom(newRoom);
+
+    messageView->ChangeValue(roomHistory[currentRoom]);
+    messageView->SetInsertionPointEnd();
+
+    if (clientCore != nullptr) {
+        clientCore->joinRoom(currentRoom);
     }
 }
 

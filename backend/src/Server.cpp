@@ -178,7 +178,7 @@ void Server::handleClient(std::shared_ptr<ClientConnection> client) {
                 );
 
                 Packet outgoing("message", msg.toJson());
-                serverState_.broadcast(outgoing);
+                serverState_.broadcastToRoom(outgoing, msg.roomID);
             }
             else if (packet.type == "join_room") {
                 std::string roomID = packet.payload.value("roomID", "");

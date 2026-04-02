@@ -16,6 +16,7 @@ public:
     bool connect(std::string address, int port, std::string username, int timeoutSeconds = 5);
     void disconnect();
     void sendMessage(std::string content, std::string roomID);
+    void joinRoom(std::string roomID);
     EventQueue& getEventQueue();
     void start();
     void stop();
