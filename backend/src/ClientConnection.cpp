@@ -1,3 +1,13 @@
+/**
+ * @file ClientConnection.cpp
+ * @brief Implements the ClientConnection class for managing client socket I/O.
+ * 
+ * This file contains the implementation of ClientConnection, including
+ * packet reading, packet sending, error handling, and safe disconnection.
+ * 
+ * @authors Arjun Krishnatry, Gian Repaso, Gordon Su
+ */
+
 #include "ClientConnection.h"
 
 ClientConnection::~ClientConnection() {
