@@ -1,7 +1,19 @@
+/**
+ * @file ServerState.cpp
+ * @brief Implements the ServerState class for managing users, rooms, and message routing.
+ * 
+ * This file contains the implementation of ServerState, including
+ * user registration, room management, broadcasting logic,
+ * and synchronized access to shared server data structures.
+ * 
+ * @author Gian Repaso, Arjun Krishnatry
+ */
+
 #include "ServerState.h"
 
 #include <vector>
 
+/// Built-in rooms that cannot be deleted.
 static const std::unordered_set<std::string> BUILTIN_ROOMS = {"General", "Random", "Help"};
 
 ServerState::ServerState() : rooms_({"General", "Random", "Help"}) {}

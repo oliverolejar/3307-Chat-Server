@@ -6,7 +6,7 @@
  * which allows the user to connect to the chat server. Once the login succeeds,
  * the application transitions to the ChatFrame.
  * 
- * @author Gordon Su
+ * @author Gordon Su, Jinil Desai
  */
 
 #include <wx/wx.h>
