@@ -1,3 +1,14 @@
+/**
+ * @file ChatFrame.cpp
+ * @brief Implements the ChatFrame class for chat UI and event handling.
+ * 
+ * This file contains the implementation of ChatFrame, including UI layout,
+ * message sending, event polling, and updating the chat display based on
+ * backend events received from ClientCore.
+ * 
+ * @authors Jinil Desai, Gordon Su
+ */
+
 #include "ChatFrame.h"
 
 wxBEGIN_EVENT_TABLE(ChatFrame, wxFrame)
