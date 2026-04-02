@@ -162,6 +162,9 @@ void Server::handleClient(std::shared_ptr<ClientConnection> client) {
                 std::vector<std::string> rooms = serverState_.getRoomList();
                 Packet roomListPacket("room_list_update", {{"rooms", rooms}});
                 client->trySendPacket(roomListPacket, &sendFailure);
+
+                // Broadcast updated online users list to all clients
+                serverState_.broadcastOnlineUsers();
             }
             else if (packet.type == "message") {
                 if (!client->authenticated) {
@@ -218,6 +221,13 @@ void Server::handleClient(std::shared_ptr<ClientConnection> client) {
                 std::vector<std::string> rooms = serverState_.getRoomList();
                 serverState_.broadcast(Packet("room_list_update", {{"rooms", rooms}}));
             }
+            else if (packet.type == "request_online_users") {
+                if (!client->authenticated) {
+                    sendError(client, "You must log in first");
+                    continue;
+                }
+                serverState_.broadcastOnlineUsers();
+            }
             else if (packet.type == "disconnect") {
                 break;
             }
@@ -240,6 +250,8 @@ void Server::handleClient(std::shared_ptr<ClientConnection> client) {
 
     if (client->authenticated) {
         serverState_.removeClient(client->username);
+        // Broadcast updated online users list to all clients
+        serverState_.broadcastOnlineUsers();
     }
 
     client->disconnect();

@@ -19,6 +19,7 @@ public:
     void joinRoom(std::string roomID);
     void createRoom(const std::string& roomID);
     void deleteRoom(const std::string& roomID);
+    void requestOnlineUsers();
     EventQueue& getEventQueue();
     void start();
     void stop();

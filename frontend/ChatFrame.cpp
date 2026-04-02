@@ -98,6 +98,8 @@ ChatFrame::ChatFrame(const wxString& title, ClientCore* core)
 
     if (clientCore != nullptr) {
         clientCore->joinRoom(currentRoom);
+        // Request the online users list to populate the panel
+        clientCore->requestOnlineUsers();
     }
 
     pollTimer = new wxTimer(this, ID_POLL_TIMER);

@@ -52,18 +52,42 @@ sudo apt-get install libwxgtk3.0-gtk3-dev
 
 ## Running Tests
 
-After building, run the tests from the build directory:
+After building, run all tests from the build directory:
 
 ```bash
 ctest
 ```
 
-Or run individual test executables:
+Or with detailed output:
+
+```bash
+ctest --output-on-failure
+```
+
+### Test Suites
+
+| Test Executable | User Story | Description |
+|-----------------|------------|-------------|
+| `./test_multi_client_server` | #1 Multi-Client Server | Tests concurrent client connections, message broadcasting, server stability |
+| `./test_user_identity` | #2 User Login/Identity | Tests username validation, duplicate rejection, message sender identification |
+| `./test_default_room_chat` | #3 Default Room Chat | Tests automatic room joining, message broadcasting to room members |
+| `./test_reliable_message_delivery` | #4 Reliable Message Delivery | Tests JSON serialization, timestamp/sender preservation |
+| `./test_wxwidgets_ui` | #5 wxWidgets Desktop UI | Tests UI component initialization and event handling |
+| `./test_basic_error_handling` | #6 Basic Error Handling | Tests error responses for invalid inputs and connection failures |
+| `./test_multiple_rooms` | #7 Multiple Rooms | Tests room isolation (messages stay within their room) |
+| `./test_online_user_list` | #9 Online User List | Tests user list updates on join/leave events |
+
+Run individual tests:
 
 ```bash
 ./test_multi_client_server
 ./test_user_identity
 ./test_default_room_chat
+./test_reliable_message_delivery
+./test_wxwidgets_ui
+./test_basic_error_handling
+./test_multiple_rooms
+./test_online_user_list
 ```
 
 ## Running the Application
