@@ -5,6 +5,8 @@
  * This file contains the implementation of the LoginFrame class,
  * including UI setup, event handling, and asynchronous connection logic
  * using ClientCore.
+ * 
+ * @author Gordon Su
  */
 
 #include "LoginFrame.h"

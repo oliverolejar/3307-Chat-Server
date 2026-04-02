@@ -22,10 +22,11 @@
  * @class LoginFrame
  * @brief A wxFrame that provides the login interface for the messaging client.
  * 
- * LoginFrame allows the user to enter a server address, port number, and username.
- * It manages connection attempts, displays status messages, and opens
- * the ChatFrame upon successful login. It also prevents the window from closing
- * while a connection attempt is in progress.
+ * LoginFrame allows the user to enter a server address, port number, username,
+ * and connection timeout value. It manages connection attempts,
+ * displays status messages, and opens the ChatFrame upon successful login.
+ * It also prevents the window from closing while a connection attempt is
+ * in progress.
  */
 
 class LoginFrame : public wxFrame {
@@ -41,7 +42,7 @@ public:
 private:
     wxTextCtrl* serverInput;    ///< Text field for entering the server address.
     wxTextCtrl* portInput;      ///< Text field for entering the server port.
-    wxTextCtrl* timeoutInput;   ///< 
+    wxTextCtrl* timeoutInput;   ///< Text field for entering the connection timeout in seconds.
     wxTextCtrl* usernameInput;  ///< Text field for entering the username.
     wxButton* loginButton;      ///< Button used to initiate the login attempt.
     wxStaticText* statusLabel;  ///< Label used to display connection status.
@@ -72,7 +73,7 @@ private:
      * and status message.
      * 
      * @param connecting True if a connection attempt is in progress.
-     * @param status Optional status message to display (empty by default).
+     * @param status An optional status message to display (empty by default).
      */
     void SetConnectingState(bool connecting, const wxString& status = "");
 
