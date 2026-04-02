@@ -192,6 +192,10 @@ void Server::handleClient(std::shared_ptr<ClientConnection> client) {
                 client->currentRoom = "";
             }
             else if (packet.type == "create_room") {
+                if (!client->authenticated) {
+                    sendError(client, "You must log in first");
+                    continue;
+                }
                 std::string roomID = packet.payload.value("roomID", "");
                 if (!serverState_.addRoom(roomID)) {
                     sendError(client, "Room already exists");
@@ -201,6 +205,10 @@ void Server::handleClient(std::shared_ptr<ClientConnection> client) {
                 serverState_.broadcast(Packet("room_list_update", {{"rooms", rooms}}));
             }
             else if (packet.type == "delete_room") {
+                if (!client->authenticated) {
+                    sendError(client, "You must log in first");
+                    continue;
+                }
                 std::string roomID = packet.payload.value("roomID", "");
                 if (!serverState_.removeRoom(roomID)) {
                     sendError(client, "Cannot delete room");

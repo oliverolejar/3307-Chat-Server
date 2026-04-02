@@ -196,13 +196,20 @@ void ChatFrame::ProcessEvents()
         }
         else if (ev.type == "room_list_update") {
             std::vector<std::string> rooms = ev.data["rooms"].get<std::vector<std::string>>();
+            int prevSel = roomList->GetSelection();
+            wxString prevSelStr = prevSel != wxNOT_FOUND ? roomList->GetString(prevSel) : wxString();
             roomList->Clear();
             for (size_t i = 0; i < rooms.size(); ++i) {
                 roomList->Append(wxString::FromUTF8(rooms[i].c_str()));
             }
-            int idx = roomList->FindString(wxString::FromUTF8(currentRoom.c_str()));
+            int idx = roomList->FindString(prevSelStr);
             if (idx != wxNOT_FOUND) {
                 roomList->SetSelection(idx);
+            } else {
+                int cur = roomList->FindString(wxString::FromUTF8(currentRoom.c_str()));
+                if (cur != wxNOT_FOUND) {
+                    roomList->SetSelection(cur);
+                }
             }
         }
         else if (ev.type == "room_switched") {
