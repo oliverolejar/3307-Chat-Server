@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['isconnecting_0',['isConnecting',['../classLoginFrame.html#ac07c048912b5ae2eea4302439a72acdd',1,'LoginFrame']]]
+  ['authenticated_0',['authenticated',['../classClientConnection.html#af5a60e8cef4c8967e98010bda44cf0b6',1,'ClientConnection']]]
 ];

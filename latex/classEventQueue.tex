@@ -1,0 +1,86 @@
+\doxysection{Event\+Queue Class Reference}
+\hypertarget{classEventQueue}{}\label{classEventQueue}\index{EventQueue@{EventQueue}}
+
+
+A thread-\/safe queue for storing and retrieving \doxylink{structClientEvent}{Client\+Event} objects.  
+
+
+
+
+{\ttfamily \#include $<$Event\+Queue.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classEventQueue_a7e4935797a11fbcfc3b52cb75269d1b1}{push}} (\mbox{\hyperlink{structClientEvent}{Client\+Event}} event)
+\begin{DoxyCompactList}\small\item\em Pushes a new event into the queue. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structClientEvent}{Client\+Event}} \mbox{\hyperlink{classEventQueue_a280a19508756895868212aaf47dec7b9}{try\+Pop}} ()
+\begin{DoxyCompactList}\small\item\em Attempts to pop the next event from the queue. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classEventQueue_a1ac35ff19397a33041838727b7229553}{empty}} ()
+\begin{DoxyCompactList}\small\item\em Checks whether the queue is empty. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classEventQueue_ac30d79fb184000440c09ba77094fcd9a}\label{classEventQueue_ac30d79fb184000440c09ba77094fcd9a} 
+std\+::queue$<$ \mbox{\hyperlink{structClientEvent}{Client\+Event}} $>$ {\bfseries events}
+\begin{DoxyCompactList}\small\item\em FIFO queue storing pending events. \end{DoxyCompactList}\item 
+\Hypertarget{classEventQueue_a32f3f58e15917166b6ee7f098b1fbbd7}\label{classEventQueue_a32f3f58e15917166b6ee7f098b1fbbd7} 
+std\+::mutex {\bfseries mutex}
+\begin{DoxyCompactList}\small\item\em Mutex protecting concurrent access. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A thread-\/safe queue for storing and retrieving \doxylink{structClientEvent}{Client\+Event} objects. 
+
+\doxylink{classEventQueue}{Event\+Queue} ensures safe concurrent access using a mutex. It supports pushing new events, attempting to pop events, and checking whether the queue is empty. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classEventQueue_a1ac35ff19397a33041838727b7229553}\label{classEventQueue_a1ac35ff19397a33041838727b7229553} 
+\index{EventQueue@{EventQueue}!empty@{empty}}
+\index{empty@{empty}!EventQueue@{EventQueue}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily bool Event\+Queue\+::empty (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Checks whether the queue is empty. 
+
+\begin{DoxyReturn}{Returns}
+True if the queue contains no events. 
+\end{DoxyReturn}
+\Hypertarget{classEventQueue_a7e4935797a11fbcfc3b52cb75269d1b1}\label{classEventQueue_a7e4935797a11fbcfc3b52cb75269d1b1} 
+\index{EventQueue@{EventQueue}!push@{push}}
+\index{push@{push}!EventQueue@{EventQueue}}
+\doxysubsubsection{\texorpdfstring{push()}{push()}}
+{\footnotesize\ttfamily void Event\+Queue\+::push (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structClientEvent}{Client\+Event}}}]{event }\end{DoxyParamCaption})}
+
+
+
+Pushes a new event into the queue. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The \doxylink{structClientEvent}{Client\+Event} to add. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classEventQueue_a280a19508756895868212aaf47dec7b9}\label{classEventQueue_a280a19508756895868212aaf47dec7b9} 
+\index{EventQueue@{EventQueue}!tryPop@{tryPop}}
+\index{tryPop@{tryPop}!EventQueue@{EventQueue}}
+\doxysubsubsection{\texorpdfstring{tryPop()}{tryPop()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structClientEvent}{Client\+Event}} Event\+Queue\+::try\+Pop (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Attempts to pop the next event from the queue. 
+
+If the queue is empty, a default-\/constructed \doxylink{structClientEvent}{Client\+Event} is returned.
+
+\begin{DoxyReturn}{Returns}
+The next \doxylink{structClientEvent}{Client\+Event} in the queue, or an empty event if none exist. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+backend/src/\mbox{\hyperlink{EventQueue_8h}{Event\+Queue.\+h}}\item 
+backend/src/\mbox{\hyperlink{EventQueue_8cpp}{Event\+Queue.\+cpp}}\end{DoxyCompactItemize}

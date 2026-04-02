@@ -1,0 +1,215 @@
+\doxysection{Client\+Core Class Reference}
+\hypertarget{classClientCore}{}\label{classClientCore}\index{ClientCore@{ClientCore}}
+
+
+Handles all client-\/side networking, including sending packets and receiving events.  
+
+
+
+
+{\ttfamily \#include $<$Client\+Core.\+h$>$}
+
+
+
+Collaboration diagram for Client\+Core\+:
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classClientCore_ac281fb0e3214a5dde1b4b0c825820cd7}\label{classClientCore_ac281fb0e3214a5dde1b4b0c825820cd7} 
+{\bfseries Client\+Core} ()
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classClientCore}{Client\+Core} instance with an uninitialized socket. \end{DoxyCompactList}\item 
+\Hypertarget{classClientCore_ac87a82995de2716f67d0a20108d7c04f}\label{classClientCore_ac87a82995de2716f67d0a20108d7c04f} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Client\+Core} ()
+\begin{DoxyCompactList}\small\item\em Destructor that stops the network thread and closes the connection. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classClientCore_a0969b525e1448a1cbc2996a8a46cb096}{connect}} (std\+::string address, int port, std\+::string \mbox{\hyperlink{classClientCore_a9fb9802fc2ea3e97f9d7cfd5bd865b5a}{username}}, int timeout\+Seconds=5)
+\begin{DoxyCompactList}\small\item\em Attempts to connect to the server and authenticate the user. \end{DoxyCompactList}\item 
+\Hypertarget{classClientCore_a0b8e6297fe2336fb6079130c30fb1b87}\label{classClientCore_a0b8e6297fe2336fb6079130c30fb1b87} 
+void {\bfseries disconnect} ()
+\begin{DoxyCompactList}\small\item\em Disconnects from the server and stops the network thread. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classClientCore_a4999f21d97e8e3cbcf58d33a05b6b4f4}{send\+Message}} (std\+::string content, std\+::string room\+ID)
+\begin{DoxyCompactList}\small\item\em Sends a chat message to the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classClientCore_a739d2189d26429a8387a9a940b3b742a}{join\+Room}} (std\+::string room\+ID)
+\begin{DoxyCompactList}\small\item\em Requests to join a chat room. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classClientCore_a9934068941001e2712f49e4c48c567f3}{create\+Room}} (const std\+::string \&room\+ID)
+\begin{DoxyCompactList}\small\item\em Requests the server to create a new chat room. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classClientCore_a3fca5de62eaeaf71334928271de89a75}{delete\+Room}} (const std\+::string \&room\+ID)
+\begin{DoxyCompactList}\small\item\em Requests the server to delete a chat room. \end{DoxyCompactList}\item 
+\Hypertarget{classClientCore_a1ac2149845f85ae1ec72773f31ceb15c}\label{classClientCore_a1ac2149845f85ae1ec72773f31ceb15c} 
+\mbox{\hyperlink{classEventQueue}{Event\+Queue}} \& {\bfseries get\+Event\+Queue} ()
+\begin{DoxyCompactList}\small\item\em Returns the event queue used to deliver server events to the UI. \end{DoxyCompactList}\item 
+\Hypertarget{classClientCore_a3405129a5a6b58d3673eb3ec9f9fe24e}\label{classClientCore_a3405129a5a6b58d3673eb3ec9f9fe24e} 
+void {\bfseries start} ()
+\begin{DoxyCompactList}\small\item\em Starts the asynchronous read loop and network thread. \end{DoxyCompactList}\item 
+\Hypertarget{classClientCore_a003b0c709d5b7157b5c0a1d5081aab5b}\label{classClientCore_a003b0c709d5b7157b5c0a1d5081aab5b} 
+void {\bfseries stop} ()
+\begin{DoxyCompactList}\small\item\em Stops the network thread and disconnects from the server. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classClientCore_ac2f756cf726bf2d1e93176c5be167fe7}{is\+Connected}} () const
+\begin{DoxyCompactList}\small\item\em Checks whether the client is currently connected. \end{DoxyCompactList}\item 
+\Hypertarget{classClientCore_a10ca60c9dba1d8b0a84ca834513a1f77}\label{classClientCore_a10ca60c9dba1d8b0a84ca834513a1f77} 
+std\+::string {\bfseries get\+Last\+Error} () const
+\begin{DoxyCompactList}\small\item\em Returns the last error message produced by a failed operation. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classClientCore_a2eceea46137bbc3bf3a748428d37440c}\label{classClientCore_a2eceea46137bbc3bf3a748428d37440c} 
+void {\bfseries read\+Loop} ()
+\begin{DoxyCompactList}\small\item\em Begins an asynchronous read loop that processes incoming packets. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classClientCore_ae22977314af65c5f87f67849a395d3d7}{push\+Event}} (const std\+::string \&type, const nlohmann\+::json \&data)
+\begin{DoxyCompactList}\small\item\em Pushes an event into the event queue. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classClientCore_a9524f224693a6a6c01da2d15a7a52aff}\label{classClientCore_a9524f224693a6a6c01da2d15a7a52aff} 
+asio\+::io\+\_\+context {\bfseries io\+Context}
+\begin{DoxyCompactList}\small\item\em ASIO I/O context for networking. \end{DoxyCompactList}\item 
+\Hypertarget{classClientCore_ab840207653477acf9a72b01de9572643}\label{classClientCore_ab840207653477acf9a72b01de9572643} 
+asio\+::ip\+::tcp\+::socket {\bfseries socket}
+\begin{DoxyCompactList}\small\item\em TCP socket used for communication. \end{DoxyCompactList}\item 
+\Hypertarget{classClientCore_a2117cc0ce79023ca3a24fd79c04015c1}\label{classClientCore_a2117cc0ce79023ca3a24fd79c04015c1} 
+std\+::thread {\bfseries network\+Thread}
+\begin{DoxyCompactList}\small\item\em Background thread running the ASIO event loop. \end{DoxyCompactList}\item 
+\Hypertarget{classClientCore_a1ca02b4007c30ba81aa9bd26376986a2}\label{classClientCore_a1ca02b4007c30ba81aa9bd26376986a2} 
+\mbox{\hyperlink{classEventQueue}{Event\+Queue}} {\bfseries event\+Queue}
+\begin{DoxyCompactList}\small\item\em Queue of events received from the server. \end{DoxyCompactList}\item 
+\Hypertarget{classClientCore_a9fb9802fc2ea3e97f9d7cfd5bd865b5a}\label{classClientCore_a9fb9802fc2ea3e97f9d7cfd5bd865b5a} 
+std\+::string {\bfseries username}
+\begin{DoxyCompactList}\small\item\em Username used for authentication. \end{DoxyCompactList}\item 
+\Hypertarget{classClientCore_a15c129240c4f455234105ff032b21670}\label{classClientCore_a15c129240c4f455234105ff032b21670} 
+bool {\bfseries connected}
+\begin{DoxyCompactList}\small\item\em Whether the client is currently connected. \end{DoxyCompactList}\item 
+\Hypertarget{classClientCore_a88ff924e651f7dd93ed27f1e49f25a51}\label{classClientCore_a88ff924e651f7dd93ed27f1e49f25a51} 
+std\+::string {\bfseries last\+Error}
+\begin{DoxyCompactList}\small\item\em Stores the most recent error message. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Handles all client-\/side networking, including sending packets and receiving events. 
+
+\doxylink{classClientCore}{Client\+Core} manages the TCP connection to the server, performs login, sends chat messages, and processes incoming packets asynchronously. Events received from the server are pushed into an \doxylink{classEventQueue}{Event\+Queue} for the UI to consume. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classClientCore_a0969b525e1448a1cbc2996a8a46cb096}\label{classClientCore_a0969b525e1448a1cbc2996a8a46cb096} 
+\index{ClientCore@{ClientCore}!connect@{connect}}
+\index{connect@{connect}!ClientCore@{ClientCore}}
+\doxysubsubsection{\texorpdfstring{connect()}{connect()}}
+{\footnotesize\ttfamily bool Client\+Core\+::connect (\begin{DoxyParamCaption}\item[{std\+::string}]{address,  }\item[{int}]{port,  }\item[{std\+::string}]{username,  }\item[{int}]{timeout\+Seconds = {\ttfamily 5} }\end{DoxyParamCaption})}
+
+
+
+Attempts to connect to the server and authenticate the user. 
+
+Performs DNS resolution, establishes a TCP connection, sends a login packet, and starts the asynchronous read loop.
+
+
+\begin{DoxyParams}{Parameters}
+{\em address} & \doxylink{classServer}{Server} hostname or IP address. \\
+\hline
+{\em port} & \doxylink{classServer}{Server} port number. \\
+\hline
+{\em username} & Username to authenticate with. \\
+\hline
+{\em timeout\+Seconds} & Connection timeout in seconds (default\+: 5). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the connection and login succeeded, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classClientCore_a9934068941001e2712f49e4c48c567f3}\label{classClientCore_a9934068941001e2712f49e4c48c567f3} 
+\index{ClientCore@{ClientCore}!createRoom@{createRoom}}
+\index{createRoom@{createRoom}!ClientCore@{ClientCore}}
+\doxysubsubsection{\texorpdfstring{createRoom()}{createRoom()}}
+{\footnotesize\ttfamily void Client\+Core\+::create\+Room (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{room\+ID }\end{DoxyParamCaption})}
+
+
+
+Requests the server to create a new chat room. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em room\+ID} & The name of the room to create. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classClientCore_a3fca5de62eaeaf71334928271de89a75}\label{classClientCore_a3fca5de62eaeaf71334928271de89a75} 
+\index{ClientCore@{ClientCore}!deleteRoom@{deleteRoom}}
+\index{deleteRoom@{deleteRoom}!ClientCore@{ClientCore}}
+\doxysubsubsection{\texorpdfstring{deleteRoom()}{deleteRoom()}}
+{\footnotesize\ttfamily void Client\+Core\+::delete\+Room (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{room\+ID }\end{DoxyParamCaption})}
+
+
+
+Requests the server to delete a chat room. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em room\+ID} & The name of the room to delete. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classClientCore_ac2f756cf726bf2d1e93176c5be167fe7}\label{classClientCore_ac2f756cf726bf2d1e93176c5be167fe7} 
+\index{ClientCore@{ClientCore}!isConnected@{isConnected}}
+\index{isConnected@{isConnected}!ClientCore@{ClientCore}}
+\doxysubsubsection{\texorpdfstring{isConnected()}{isConnected()}}
+{\footnotesize\ttfamily bool Client\+Core\+::is\+Connected (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Checks whether the client is currently connected. 
+
+\begin{DoxyReturn}{Returns}
+True if connected, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classClientCore_a739d2189d26429a8387a9a940b3b742a}\label{classClientCore_a739d2189d26429a8387a9a940b3b742a} 
+\index{ClientCore@{ClientCore}!joinRoom@{joinRoom}}
+\index{joinRoom@{joinRoom}!ClientCore@{ClientCore}}
+\doxysubsubsection{\texorpdfstring{joinRoom()}{joinRoom()}}
+{\footnotesize\ttfamily void Client\+Core\+::join\+Room (\begin{DoxyParamCaption}\item[{std\+::string}]{room\+ID }\end{DoxyParamCaption})}
+
+
+
+Requests to join a chat room. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em room\+ID} & The room to join. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classClientCore_ae22977314af65c5f87f67849a395d3d7}\label{classClientCore_ae22977314af65c5f87f67849a395d3d7} 
+\index{ClientCore@{ClientCore}!pushEvent@{pushEvent}}
+\index{pushEvent@{pushEvent}!ClientCore@{ClientCore}}
+\doxysubsubsection{\texorpdfstring{pushEvent()}{pushEvent()}}
+{\footnotesize\ttfamily void Client\+Core\+::push\+Event (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{type,  }\item[{const nlohmann\+::json \&}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Pushes an event into the event queue. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em type} & The event type string. \\
+\hline
+{\em data} & JSON payload associated with the event. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classClientCore_a4999f21d97e8e3cbcf58d33a05b6b4f4}\label{classClientCore_a4999f21d97e8e3cbcf58d33a05b6b4f4} 
+\index{ClientCore@{ClientCore}!sendMessage@{sendMessage}}
+\index{sendMessage@{sendMessage}!ClientCore@{ClientCore}}
+\doxysubsubsection{\texorpdfstring{sendMessage()}{sendMessage()}}
+{\footnotesize\ttfamily void Client\+Core\+::send\+Message (\begin{DoxyParamCaption}\item[{std\+::string}]{content,  }\item[{std\+::string}]{room\+ID }\end{DoxyParamCaption})}
+
+
+
+Sends a chat message to the server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em content} & The message text. \\
+\hline
+{\em room\+ID} & The room to send the message to. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+backend/src/\mbox{\hyperlink{ClientCore_8h}{Client\+Core.\+h}}\item 
+backend/src/\mbox{\hyperlink{ClientCore_8cpp}{Client\+Core.\+cpp}}\end{DoxyCompactItemize}

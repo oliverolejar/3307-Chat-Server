@@ -16,7 +16,7 @@
  * @class MyApp
  * @brief wxWidgets application class responsible for initializing the UI.
  * 
- * MyApp creates and displays the LogiNFrame when the application starts.
+ * MyApp creates and displays the LoginFrame when the application starts.
  */
 
 class MyApp : public wxApp {

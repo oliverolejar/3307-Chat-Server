@@ -1,0 +1,157 @@
+\doxysection{Client\+Connection Class Reference}
+\hypertarget{classClientConnection}{}\label{classClientConnection}\index{ClientConnection@{ClientConnection}}
+
+
+Represents a single client\textquotesingle{}s TCP connection on the server.  
+
+
+
+
+{\ttfamily \#include $<$Client\+Connection.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classClientConnection_aa6d845151a4d4065139df25072cfe9f5}{Client\+Connection}} (int fd)
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classClientConnection}{Client\+Connection} with an existing socket descriptor. \end{DoxyCompactList}\item 
+\Hypertarget{classClientConnection_aef374ec27c751973c07d5e5f0b636d04}\label{classClientConnection_aef374ec27c751973c07d5e5f0b636d04} 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Client\+Connection} ()
+\begin{DoxyCompactList}\small\item\em Destructor that ensures the socket is closed. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classClientConnection_a8097855c120be27db224cfe9c8f2eb03}{read\+Packet}} (std\+::string \&out, std\+::string \texorpdfstring{$\ast$}{*}error\+Message=nullptr)
+\begin{DoxyCompactList}\small\item\em Reads a complete packet from the socket. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classClientConnection_a6d216f012dfe190e2ba7eb2ec3fa4101}{send\+Packet}} (\mbox{\hyperlink{classPacket}{Packet}} \&packet)
+\begin{DoxyCompactList}\small\item\em Sends a packet to the client. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classClientConnection_ab19c58c1180d6b569c108d38e797eda1}{try\+Send\+Packet}} (const \mbox{\hyperlink{classPacket}{Packet}} \&packet, std\+::string \texorpdfstring{$\ast$}{*}error\+Message=nullptr)
+\begin{DoxyCompactList}\small\item\em Attempts to send a packet to the client. \end{DoxyCompactList}\item 
+\Hypertarget{classClientConnection_ab64acc23997d1b33b3cb8045b7ab271f}\label{classClientConnection_ab64acc23997d1b33b3cb8045b7ab271f} 
+virtual void {\bfseries disconnect} ()
+\begin{DoxyCompactList}\small\item\em Disconnects the client by closing the socket. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classClientConnection_a53c6c8f20e7decdb8a00bf0820eebfe7}{is\+Connected}} () const
+\begin{DoxyCompactList}\small\item\em Checks whether the socket is still connected. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classClientConnection_a846f1e4a1eeba199e8ac811370e27c79}\label{classClientConnection_a846f1e4a1eeba199e8ac811370e27c79} 
+std\+::string {\bfseries username}
+\begin{DoxyCompactList}\small\item\em Username associated with this connection. \end{DoxyCompactList}\item 
+\Hypertarget{classClientConnection_af5a60e8cef4c8967e98010bda44cf0b6}\label{classClientConnection_af5a60e8cef4c8967e98010bda44cf0b6} 
+bool {\bfseries authenticated} = false
+\begin{DoxyCompactList}\small\item\em Whether the client has successfully authenticated. \end{DoxyCompactList}\item 
+\Hypertarget{classClientConnection_a2fc934fcba5b19e3ee8351b565ab19cc}\label{classClientConnection_a2fc934fcba5b19e3ee8351b565ab19cc} 
+std\+::string {\bfseries current\+Room} = "{}"{}
+\begin{DoxyCompactList}\small\item\em The room the client is currently in. \end{DoxyCompactList}\item 
+\Hypertarget{classClientConnection_a448b0bf6914f808d98daa13325e25391}\label{classClientConnection_a448b0bf6914f808d98daa13325e25391} 
+int {\bfseries socket\+\_\+fd}
+\begin{DoxyCompactList}\small\item\em File descriptor for the client\textquotesingle{}s socket. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classClientConnection_a79d2756a6c3800250816d6a8243881aa}\label{classClientConnection_a79d2756a6c3800250816d6a8243881aa} 
+std\+::string {\bfseries read\+Buffer\+\_\+}
+\begin{DoxyCompactList}\small\item\em Buffer used to accumulate partial incoming data. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a single client\textquotesingle{}s TCP connection on the server. 
+
+\doxylink{classClientConnection}{Client\+Connection} handles reading and writing \doxylink{classPacket}{Packet} objects over a socket. It tracks authentication state, username, and the client\textquotesingle{}s current room. The class also provides safe disconnection and error reporting. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classClientConnection_aa6d845151a4d4065139df25072cfe9f5}\label{classClientConnection_aa6d845151a4d4065139df25072cfe9f5} 
+\index{ClientConnection@{ClientConnection}!ClientConnection@{ClientConnection}}
+\index{ClientConnection@{ClientConnection}!ClientConnection@{ClientConnection}}
+\doxysubsubsection{\texorpdfstring{ClientConnection()}{ClientConnection()}}
+{\footnotesize\ttfamily Client\+Connection\+::\+Client\+Connection (\begin{DoxyParamCaption}\item[{int}]{fd }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructs a \doxylink{classClientConnection}{Client\+Connection} with an existing socket descriptor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & The socket file descriptor. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classClientConnection_a53c6c8f20e7decdb8a00bf0820eebfe7}\label{classClientConnection_a53c6c8f20e7decdb8a00bf0820eebfe7} 
+\index{ClientConnection@{ClientConnection}!isConnected@{isConnected}}
+\index{isConnected@{isConnected}!ClientConnection@{ClientConnection}}
+\doxysubsubsection{\texorpdfstring{isConnected()}{isConnected()}}
+{\footnotesize\ttfamily bool Client\+Connection\+::is\+Connected (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Checks whether the socket is still connected. 
+
+\begin{DoxyReturn}{Returns}
+True if the socket file descriptor is valid. 
+\end{DoxyReturn}
+\Hypertarget{classClientConnection_a8097855c120be27db224cfe9c8f2eb03}\label{classClientConnection_a8097855c120be27db224cfe9c8f2eb03} 
+\index{ClientConnection@{ClientConnection}!readPacket@{readPacket}}
+\index{readPacket@{readPacket}!ClientConnection@{ClientConnection}}
+\doxysubsubsection{\texorpdfstring{readPacket()}{readPacket()}}
+{\footnotesize\ttfamily bool Client\+Connection\+::read\+Packet (\begin{DoxyParamCaption}\item[{std\+::string \&}]{out,  }\item[{std\+::string \texorpdfstring{$\ast$}{*}}]{error\+Message = {\ttfamily nullptr} }\end{DoxyParamCaption})}
+
+
+
+Reads a complete packet from the socket. 
+
+This function accumulates data in an internal buffer until a newline character is found, indicating a complete serialized \doxylink{classPacket}{Packet}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em out} & The output string containing the serialized packet. \\
+\hline
+{\em error\+Message} & Optional pointer to receive an error message. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if a complete packet was read, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classClientConnection_a6d216f012dfe190e2ba7eb2ec3fa4101}\label{classClientConnection_a6d216f012dfe190e2ba7eb2ec3fa4101} 
+\index{ClientConnection@{ClientConnection}!sendPacket@{sendPacket}}
+\index{sendPacket@{sendPacket}!ClientConnection@{ClientConnection}}
+\doxysubsubsection{\texorpdfstring{sendPacket()}{sendPacket()}}
+{\footnotesize\ttfamily void Client\+Connection\+::send\+Packet (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPacket}{Packet}} \&}]{packet }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Sends a packet to the client. 
+
+This function wraps \doxylink{classClientConnection_ab19c58c1180d6b569c108d38e797eda1}{try\+Send\+Packet()} and ignores any error message.
+
+
+\begin{DoxyParams}{Parameters}
+{\em packet} & The packet to send. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classClientConnection_ab19c58c1180d6b569c108d38e797eda1}\label{classClientConnection_ab19c58c1180d6b569c108d38e797eda1} 
+\index{ClientConnection@{ClientConnection}!trySendPacket@{trySendPacket}}
+\index{trySendPacket@{trySendPacket}!ClientConnection@{ClientConnection}}
+\doxysubsubsection{\texorpdfstring{trySendPacket()}{trySendPacket()}}
+{\footnotesize\ttfamily bool Client\+Connection\+::try\+Send\+Packet (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPacket}{Packet}} \&}]{packet,  }\item[{std\+::string \texorpdfstring{$\ast$}{*}}]{error\+Message = {\ttfamily nullptr} }\end{DoxyParamCaption})}
+
+
+
+Attempts to send a packet to the client. 
+
+Serializes the packet and writes it to the socket. If the write fails, the connection is closed and an error message is returned.
+
+
+\begin{DoxyParams}{Parameters}
+{\em packet} & The packet to send. \\
+\hline
+{\em error\+Message} & Optional pointer to receive an error message. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the packet was successfully sent, false otherwise. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+backend/src/\mbox{\hyperlink{ClientConnection_8h}{Client\+Connection.\+h}}\item 
+backend/src/\mbox{\hyperlink{ClientConnection_8cpp}{Client\+Connection.\+cpp}}\end{DoxyCompactItemize}

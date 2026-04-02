@@ -1,0 +1,60 @@
+\doxysection{Client\+Core.\+h}
+\hypertarget{ClientCore_8h_source}{}\label{ClientCore_8h_source}\index{backend/src/ClientCore.h@{backend/src/ClientCore.h}}
+\mbox{\hyperlink{ClientCore_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#ifndef\ CLIENT\_CORE\_H}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ CLIENT\_CORE\_H}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <asio.hpp>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <thread>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <nlohmann/json.hpp>}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{EventQueue_8h}{EventQueue.h}}"{}}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Packet_8h}{Packet.h}}"{}}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classClientCore}{ClientCore}}\ \{}
+\DoxyCodeLine{00035\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00039\ \ \ \ \ \mbox{\hyperlink{classClientCore_ac281fb0e3214a5dde1b4b0c825820cd7}{ClientCore}}();}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00044\ \ \ \ \ \mbox{\hyperlink{classClientCore_ac87a82995de2716f67d0a20108d7c04f}{\string~ClientCore}}();}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classClientCore_a0969b525e1448a1cbc2996a8a46cb096}{connect}}(std::string\ address,\ \textcolor{keywordtype}{int}\ port,\ std::string\ \mbox{\hyperlink{classClientCore_a9fb9802fc2ea3e97f9d7cfd5bd865b5a}{username}},\ \textcolor{keywordtype}{int}\ timeoutSeconds\ =\ 5);}
+\DoxyCodeLine{00059\ \ \ \ \ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientCore_a0b8e6297fe2336fb6079130c30fb1b87}{disconnect}}();}
+\DoxyCodeLine{00064\ \ \ \ \ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientCore_a4999f21d97e8e3cbcf58d33a05b6b4f4}{sendMessage}}(std::string\ content,\ std::string\ roomID);}
+\DoxyCodeLine{00071\ \ \ \ \ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientCore_a739d2189d26429a8387a9a940b3b742a}{joinRoom}}(std::string\ roomID);}
+\DoxyCodeLine{00077\ \ \ \ \ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientCore_a9934068941001e2712f49e4c48c567f3}{createRoom}}(\textcolor{keyword}{const}\ std::string\&\ roomID);}
+\DoxyCodeLine{00083\ \ \ \ \ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientCore_a3fca5de62eaeaf71334928271de89a75}{deleteRoom}}(\textcolor{keyword}{const}\ std::string\&\ roomID);}
+\DoxyCodeLine{00089\ \ \ \ \ }
+\DoxyCodeLine{00093\ \ \ \ \ \mbox{\hyperlink{classEventQueue}{EventQueue}}\&\ \mbox{\hyperlink{classClientCore_a1ac2149845f85ae1ec72773f31ceb15c}{getEventQueue}}();}
+\DoxyCodeLine{00094\ \ \ \ \ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientCore_a3405129a5a6b58d3673eb3ec9f9fe24e}{start}}();}
+\DoxyCodeLine{00099\ \ \ \ \ }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientCore_a003b0c709d5b7157b5c0a1d5081aab5b}{stop}}();}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classClientCore_ac2f756cf726bf2d1e93176c5be167fe7}{isConnected}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00110\ \ \ \ \ }
+\DoxyCodeLine{00114\ \ \ \ \ std::string\ \mbox{\hyperlink{classClientCore_a10ca60c9dba1d8b0a84ca834513a1f77}{getLastError}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientCore_a2eceea46137bbc3bf3a748428d37440c}{readLoop}}();}
+\DoxyCodeLine{00121\ \ \ \ \ }
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientCore_ae22977314af65c5f87f67849a395d3d7}{pushEvent}}(\textcolor{keyword}{const}\ std::string\&\ type,\ \textcolor{keyword}{const}\ nlohmann::json\&\ data);}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \ \ \ \ asio::io\_context\ \mbox{\hyperlink{classClientCore_a9524f224693a6a6c01da2d15a7a52aff}{ioContext}};\ \ \ \ \ }
+\DoxyCodeLine{00130\ \ \ \ \ asio::ip::tcp::socket\ \mbox{\hyperlink{classClientCore_ab840207653477acf9a72b01de9572643}{socket}};\ \ \ }
+\DoxyCodeLine{00131\ \ \ \ \ std::thread\ \mbox{\hyperlink{classClientCore_a2117cc0ce79023ca3a24fd79c04015c1}{networkThread}};\ \ \ \ \ \ }
+\DoxyCodeLine{00132\ \ \ \ \ \mbox{\hyperlink{classEventQueue}{EventQueue}}\ \mbox{\hyperlink{classClientCore_a1ca02b4007c30ba81aa9bd26376986a2}{eventQueue}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00133\ \ \ \ \ std::string\ \mbox{\hyperlink{classClientCore_a9fb9802fc2ea3e97f9d7cfd5bd865b5a}{username}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classClientCore_a15c129240c4f455234105ff032b21670}{connected}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00135\ \ \ \ \ std::string\ \mbox{\hyperlink{classClientCore_a88ff924e651f7dd93ed27f1e49f25a51}{lastError}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00136\ \};}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

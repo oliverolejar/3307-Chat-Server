@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['myapp_0',['MyApp',['../classMyApp.html',1,'']]]
+  ['loginframe_0',['LoginFrame',['../classLoginFrame.html',1,'']]]
 ];

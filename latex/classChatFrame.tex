@@ -2,6 +2,15 @@
 \hypertarget{classChatFrame}{}\label{classChatFrame}\index{ChatFrame@{ChatFrame}}
 
 
+A wx\+Frame that provides the main chat interface for the messaging client.  
+
+
+
+
+{\ttfamily \#include $<$Chat\+Frame.\+h$>$}
+
+
+
 Inheritance diagram for Chat\+Frame\+:
 % FIG 0
 
@@ -11,33 +20,31 @@ Collaboration diagram for Chat\+Frame\+:
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-\Hypertarget{classChatFrame_a631db307cfc0b0a0a608d740a5967c13}\label{classChatFrame_a631db307cfc0b0a0a608d740a5967c13} 
-{\bfseries Chat\+Frame} (const wx\+String \&title, Client\+Core \texorpdfstring{$\ast$}{*}core=nullptr)
-\item 
-\Hypertarget{classChatFrame_a6b0dc7866bc9abc09adeb1caccfbe0ca}\label{classChatFrame_a6b0dc7866bc9abc09adeb1caccfbe0ca} 
-void {\bfseries Append\+Message} (const Chat\+Message \&message)
-\item 
-\Hypertarget{classChatFrame_a1b0b24cbde7635ca3e1acb7954846338}\label{classChatFrame_a1b0b24cbde7635ca3e1acb7954846338} 
-void {\bfseries Set\+Room} (const wx\+String \&room\+Name)
-\item 
-\Hypertarget{classChatFrame_a521de0a0fe124de73056030042094ebe}\label{classChatFrame_a521de0a0fe124de73056030042094ebe} 
-void {\bfseries Update\+Online\+Users} (const std\+::vector$<$ std\+::string $>$ \&users)
-\end{DoxyCompactItemize}
+\mbox{\hyperlink{classChatFrame_a631db307cfc0b0a0a608d740a5967c13}{Chat\+Frame}} (const wx\+String \&title, \mbox{\hyperlink{classClientCore}{Client\+Core}} \texorpdfstring{$\ast$}{*}core=nullptr)
+\begin{DoxyCompactList}\small\item\em Constructs the chat window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatFrame_a6b0dc7866bc9abc09adeb1caccfbe0ca}{Append\+Message}} (const \mbox{\hyperlink{classChatMessage}{Chat\+Message}} \&message)
+\begin{DoxyCompactList}\small\item\em Appends a formatted chat message to the message view. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatFrame_a1b0b24cbde7635ca3e1acb7954846338}{Set\+Room}} (const wx\+String \&room\+Name)
+\begin{DoxyCompactList}\small\item\em Updates the displayed room name. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatFrame_a521de0a0fe124de73056030042094ebe}{Update\+Online\+Users}} (const std\+::vector$<$ std\+::string $>$ \&users)
+\begin{DoxyCompactList}\small\item\em Updates the list of online users. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Private Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-\Hypertarget{classChatFrame_aed23b1189f92d09c036ac7a407bcfcb8}\label{classChatFrame_aed23b1189f92d09c036ac7a407bcfcb8} 
-void {\bfseries On\+Send} (wx\+Command\+Event \&event)
-\item 
-\Hypertarget{classChatFrame_a6bca5f08485d62fe0f58a853b587096d}\label{classChatFrame_a6bca5f08485d62fe0f58a853b587096d} 
-void {\bfseries On\+Input\+Changed} (wx\+Command\+Event \&event)
-\item 
-\Hypertarget{classChatFrame_ae9c54b5085e4ace012c9042769ebfca1}\label{classChatFrame_ae9c54b5085e4ace012c9042769ebfca1} 
-void {\bfseries On\+Timer} (wx\+Timer\+Event \&event)
-\item 
-\Hypertarget{classChatFrame_a1f289717d0a92c0f4808c18e0a698c02}\label{classChatFrame_a1f289717d0a92c0f4808c18e0a698c02} 
-void {\bfseries Process\+Events} ()
-\item 
+void \mbox{\hyperlink{classChatFrame_aed23b1189f92d09c036ac7a407bcfcb8}{On\+Send}} (wx\+Command\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Handles the send button click or Enter key event. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatFrame_a6bca5f08485d62fe0f58a853b587096d}{On\+Input\+Changed}} (wx\+Command\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Enables or disables the send button based on input text. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatFrame_af6f1f448ad625ef3fa6ea342c35bea1a}{On\+Room\+Selected}} (wx\+Command\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Handles selection changes in the room list. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatFrame_aa989e3e3363be54ec1604e34275f79e7}{On\+Create\+Room}} (wx\+Command\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Handles creation of a new chat room. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatFrame_af55793912db566bb4391a603713978b5}{On\+Delete\+Room}} (wx\+Command\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Handles deletion of the selected chat room. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatFrame_ae9c54b5085e4ace012c9042769ebfca1}{On\+Timer}} (wx\+Timer\+Event \&event)
+\begin{DoxyCompactList}\small\item\em Called periodically by the polling timer to process backend events. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatFrame_a1f289717d0a92c0f4808c18e0a698c02}{Process\+Events}} ()
+\begin{DoxyCompactList}\small\item\em Processes all pending events from the backend event queue. \end{DoxyCompactList}\item 
 \Hypertarget{classChatFrame_a99bade1be36d3c7df8b99160be1259a4}\label{classChatFrame_a99bade1be36d3c7df8b99160be1259a4} 
 {\bfseries wx\+DECLARE\+\_\+\+EVENT\+\_\+\+TABLE} ()
 \end{DoxyCompactItemize}
@@ -46,31 +53,230 @@ void {\bfseries Process\+Events} ()
 \item 
 \Hypertarget{classChatFrame_a62cf816c2fd27df40e06484d217c2c2d}\label{classChatFrame_a62cf816c2fd27df40e06484d217c2c2d} 
 wx\+Static\+Text \texorpdfstring{$\ast$}{*} {\bfseries room\+Label}
-\item 
+\begin{DoxyCompactList}\small\item\em Displays the current room name. \end{DoxyCompactList}\item 
+\Hypertarget{classChatFrame_a5e3e0f85389dd0baa7bbc942a495ef9e}\label{classChatFrame_a5e3e0f85389dd0baa7bbc942a495ef9e} 
+wx\+Static\+Text \texorpdfstring{$\ast$}{*} {\bfseries rooms\+Label}
+\begin{DoxyCompactList}\small\item\em Label for the room list section. \end{DoxyCompactList}\item 
 \Hypertarget{classChatFrame_ae6ee98e0121879a535197cc64ab12646}\label{classChatFrame_ae6ee98e0121879a535197cc64ab12646} 
 wx\+Static\+Text \texorpdfstring{$\ast$}{*} {\bfseries users\+Label}
-\item 
+\begin{DoxyCompactList}\small\item\em Label for the online users list. \end{DoxyCompactList}\item 
+\Hypertarget{classChatFrame_a1b3b0145420efda831b59fc280d89019}\label{classChatFrame_a1b3b0145420efda831b59fc280d89019} 
+wx\+List\+Box \texorpdfstring{$\ast$}{*} {\bfseries room\+List}
+\begin{DoxyCompactList}\small\item\em List of available rooms. \end{DoxyCompactList}\item 
+\Hypertarget{classChatFrame_ab630a267c7b5a4148345d15b5f5c890b}\label{classChatFrame_ab630a267c7b5a4148345d15b5f5c890b} 
+wx\+Button \texorpdfstring{$\ast$}{*} {\bfseries create\+Room\+Btn}
+\begin{DoxyCompactList}\small\item\em Button used to create a new room. \end{DoxyCompactList}\item 
+\Hypertarget{classChatFrame_ae6d775aaac23b38d70658865c0034934}\label{classChatFrame_ae6d775aaac23b38d70658865c0034934} 
+wx\+Button \texorpdfstring{$\ast$}{*} {\bfseries delete\+Room\+Btn}
+\begin{DoxyCompactList}\small\item\em Button used to delete the selected room. \end{DoxyCompactList}\item 
 \Hypertarget{classChatFrame_aade6d526764c984c9a6aa5cdb5b8bddb}\label{classChatFrame_aade6d526764c984c9a6aa5cdb5b8bddb} 
 wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} {\bfseries message\+View}
-\item 
+\begin{DoxyCompactList}\small\item\em Read-\/only text area showing messages. \end{DoxyCompactList}\item 
 \Hypertarget{classChatFrame_acb40efe25d43403e75ddfddc89246ca0}\label{classChatFrame_acb40efe25d43403e75ddfddc89246ca0} 
 wx\+List\+Box \texorpdfstring{$\ast$}{*} {\bfseries online\+Users\+List}
-\item 
+\begin{DoxyCompactList}\small\item\em List of online users. \end{DoxyCompactList}\item 
 \Hypertarget{classChatFrame_af503805e8f573f0e632786bdf2bb285e}\label{classChatFrame_af503805e8f573f0e632786bdf2bb285e} 
 wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} {\bfseries message\+Input}
-\item 
+\begin{DoxyCompactList}\small\item\em Text field for typing outgoing messages. \end{DoxyCompactList}\item 
 \Hypertarget{classChatFrame_a2c7c8b18c85faf1f9a96f9cb7f5c62b9}\label{classChatFrame_a2c7c8b18c85faf1f9a96f9cb7f5c62b9} 
 wx\+Button \texorpdfstring{$\ast$}{*} {\bfseries send\+Button}
-\item 
+\begin{DoxyCompactList}\small\item\em Button used to send a message. \end{DoxyCompactList}\item 
 \Hypertarget{classChatFrame_af4a82ff4d9458cfa943ce03edf6ac746}\label{classChatFrame_af4a82ff4d9458cfa943ce03edf6ac746} 
 wx\+Timer \texorpdfstring{$\ast$}{*} {\bfseries poll\+Timer}
-\item 
+\begin{DoxyCompactList}\small\item\em Timer used to poll backend events. \end{DoxyCompactList}\item 
 \Hypertarget{classChatFrame_a42e604f53c192c635c2bc0149fb9c0a2}\label{classChatFrame_a42e604f53c192c635c2bc0149fb9c0a2} 
-Client\+Core \texorpdfstring{$\ast$}{*} {\bfseries client\+Core}
-\end{DoxyCompactItemize}
+\mbox{\hyperlink{classClientCore}{Client\+Core}} \texorpdfstring{$\ast$}{*} {\bfseries client\+Core}
+\begin{DoxyCompactList}\small\item\em Backend connection handler. \end{DoxyCompactList}\item 
+\Hypertarget{classChatFrame_a8c21ec3f72edfdc34daa14b09d8b6df8}\label{classChatFrame_a8c21ec3f72edfdc34daa14b09d8b6df8} 
+std\+::string {\bfseries current\+Room}
+\begin{DoxyCompactList}\small\item\em Name of the currently active room. \end{DoxyCompactList}\item 
+\Hypertarget{classChatFrame_a7f6388876f52c3136f7dbe8644892b76}\label{classChatFrame_a7f6388876f52c3136f7dbe8644892b76} 
+std\+::map$<$ std\+::string, wx\+String $>$ {\bfseries room\+History}
+\begin{DoxyCompactList}\small\item\em Stores message history for each room. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A wx\+Frame that provides the main chat interface for the messaging client. 
+
+\doxylink{classChatFrame}{Chat\+Frame} displays incoming messages, manages multiple chat rooms, shows online users, and allows the user to send messages to the active room. It also supports creating and deleting rooms, switching between rooms, and maintaining per-\/room message history. Backend events are processed through a polling timer. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classChatFrame_a631db307cfc0b0a0a608d740a5967c13}\label{classChatFrame_a631db307cfc0b0a0a608d740a5967c13} 
+\index{ChatFrame@{ChatFrame}!ChatFrame@{ChatFrame}}
+\index{ChatFrame@{ChatFrame}!ChatFrame@{ChatFrame}}
+\doxysubsubsection{\texorpdfstring{ChatFrame()}{ChatFrame()}}
+{\footnotesize\ttfamily Chat\+Frame\+::\+Chat\+Frame (\begin{DoxyParamCaption}\item[{const wx\+String \&}]{title,  }\item[{\mbox{\hyperlink{classClientCore}{Client\+Core}} \texorpdfstring{$\ast$}{*}}]{core = {\ttfamily nullptr} }\end{DoxyParamCaption})}
+
+
+
+Constructs the chat window. 
+
+Initializes UI components, sets up event handlers, and starts the polling timer used to retrieve events from the backend.
+
+
+\begin{DoxyParams}{Parameters}
+{\em title} & The window title. \\
+\hline
+{\em core} & Pointer to the \doxylink{classClientCore}{Client\+Core} instance managing the connection. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classChatFrame_a6b0dc7866bc9abc09adeb1caccfbe0ca}\label{classChatFrame_a6b0dc7866bc9abc09adeb1caccfbe0ca} 
+\index{ChatFrame@{ChatFrame}!AppendMessage@{AppendMessage}}
+\index{AppendMessage@{AppendMessage}!ChatFrame@{ChatFrame}}
+\doxysubsubsection{\texorpdfstring{AppendMessage()}{AppendMessage()}}
+{\footnotesize\ttfamily void Chat\+Frame\+::\+Append\+Message (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classChatMessage}{Chat\+Message}} \&}]{message }\end{DoxyParamCaption})}
+
+
+
+Appends a formatted chat message to the message view. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & The \doxylink{classChatMessage}{Chat\+Message} object to display. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classChatFrame_aa989e3e3363be54ec1604e34275f79e7}\label{classChatFrame_aa989e3e3363be54ec1604e34275f79e7} 
+\index{ChatFrame@{ChatFrame}!OnCreateRoom@{OnCreateRoom}}
+\index{OnCreateRoom@{OnCreateRoom}!ChatFrame@{ChatFrame}}
+\doxysubsubsection{\texorpdfstring{OnCreateRoom()}{OnCreateRoom()}}
+{\footnotesize\ttfamily void Chat\+Frame\+::\+On\+Create\+Room (\begin{DoxyParamCaption}\item[{wx\+Command\+Event \&}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles creation of a new chat room. 
+
+Prompts the user for a room name and sends a create-\/room request to the backend if the name is valid.
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The wx\+Widgets button click event. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classChatFrame_af55793912db566bb4391a603713978b5}\label{classChatFrame_af55793912db566bb4391a603713978b5} 
+\index{ChatFrame@{ChatFrame}!OnDeleteRoom@{OnDeleteRoom}}
+\index{OnDeleteRoom@{OnDeleteRoom}!ChatFrame@{ChatFrame}}
+\doxysubsubsection{\texorpdfstring{OnDeleteRoom()}{OnDeleteRoom()}}
+{\footnotesize\ttfamily void Chat\+Frame\+::\+On\+Delete\+Room (\begin{DoxyParamCaption}\item[{wx\+Command\+Event \&}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles deletion of the selected chat room. 
+
+Prevents deletion of protected rooms, confirms the action with the user, and sends a delete-\/room request to the backend.
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The wx\+Widgets button click event. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classChatFrame_a6bca5f08485d62fe0f58a853b587096d}\label{classChatFrame_a6bca5f08485d62fe0f58a853b587096d} 
+\index{ChatFrame@{ChatFrame}!OnInputChanged@{OnInputChanged}}
+\index{OnInputChanged@{OnInputChanged}!ChatFrame@{ChatFrame}}
+\doxysubsubsection{\texorpdfstring{OnInputChanged()}{OnInputChanged()}}
+{\footnotesize\ttfamily void Chat\+Frame\+::\+On\+Input\+Changed (\begin{DoxyParamCaption}\item[{wx\+Command\+Event \&}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Enables or disables the send button based on input text. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The wx\+Widgets text change event. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classChatFrame_af6f1f448ad625ef3fa6ea342c35bea1a}\label{classChatFrame_af6f1f448ad625ef3fa6ea342c35bea1a} 
+\index{ChatFrame@{ChatFrame}!OnRoomSelected@{OnRoomSelected}}
+\index{OnRoomSelected@{OnRoomSelected}!ChatFrame@{ChatFrame}}
+\doxysubsubsection{\texorpdfstring{OnRoomSelected()}{OnRoomSelected()}}
+{\footnotesize\ttfamily void Chat\+Frame\+::\+On\+Room\+Selected (\begin{DoxyParamCaption}\item[{wx\+Command\+Event \&}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles selection changes in the room list. 
+
+Switches the active room, updates the displayed message history, and notifies the backend of the room change.
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The wx\+Widgets listbox selection event. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classChatFrame_aed23b1189f92d09c036ac7a407bcfcb8}\label{classChatFrame_aed23b1189f92d09c036ac7a407bcfcb8} 
+\index{ChatFrame@{ChatFrame}!OnSend@{OnSend}}
+\index{OnSend@{OnSend}!ChatFrame@{ChatFrame}}
+\doxysubsubsection{\texorpdfstring{OnSend()}{OnSend()}}
+{\footnotesize\ttfamily void Chat\+Frame\+::\+On\+Send (\begin{DoxyParamCaption}\item[{wx\+Command\+Event \&}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles the send button click or Enter key event. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The wx\+Widgets event object. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classChatFrame_ae9c54b5085e4ace012c9042769ebfca1}\label{classChatFrame_ae9c54b5085e4ace012c9042769ebfca1} 
+\index{ChatFrame@{ChatFrame}!OnTimer@{OnTimer}}
+\index{OnTimer@{OnTimer}!ChatFrame@{ChatFrame}}
+\doxysubsubsection{\texorpdfstring{OnTimer()}{OnTimer()}}
+{\footnotesize\ttfamily void Chat\+Frame\+::\+On\+Timer (\begin{DoxyParamCaption}\item[{wx\+Timer\+Event \&}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Called periodically by the polling timer to process backend events. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The wx\+Widgets timer event. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classChatFrame_a1f289717d0a92c0f4808c18e0a698c02}\label{classChatFrame_a1f289717d0a92c0f4808c18e0a698c02} 
+\index{ChatFrame@{ChatFrame}!ProcessEvents@{ProcessEvents}}
+\index{ProcessEvents@{ProcessEvents}!ChatFrame@{ChatFrame}}
+\doxysubsubsection{\texorpdfstring{ProcessEvents()}{ProcessEvents()}}
+{\footnotesize\ttfamily void Chat\+Frame\+::\+Process\+Events (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Processes all pending events from the backend event queue. 
+
+Handles message events, online user updates, system notifications, room list updates, and room switching events. Updates the UI and room history accordingly. \Hypertarget{classChatFrame_a1b0b24cbde7635ca3e1acb7954846338}\label{classChatFrame_a1b0b24cbde7635ca3e1acb7954846338} 
+\index{ChatFrame@{ChatFrame}!SetRoom@{SetRoom}}
+\index{SetRoom@{SetRoom}!ChatFrame@{ChatFrame}}
+\doxysubsubsection{\texorpdfstring{SetRoom()}{SetRoom()}}
+{\footnotesize\ttfamily void Chat\+Frame\+::\+Set\+Room (\begin{DoxyParamCaption}\item[{const wx\+String \&}]{room\+Name }\end{DoxyParamCaption})}
+
+
+
+Updates the displayed room name. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em room\+Name} & The name of the active chat room. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classChatFrame_a521de0a0fe124de73056030042094ebe}\label{classChatFrame_a521de0a0fe124de73056030042094ebe} 
+\index{ChatFrame@{ChatFrame}!UpdateOnlineUsers@{UpdateOnlineUsers}}
+\index{UpdateOnlineUsers@{UpdateOnlineUsers}!ChatFrame@{ChatFrame}}
+\doxysubsubsection{\texorpdfstring{UpdateOnlineUsers()}{UpdateOnlineUsers()}}
+{\footnotesize\ttfamily void Chat\+Frame\+::\+Update\+Online\+Users (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ std\+::string $>$ \&}]{users }\end{DoxyParamCaption})}
+
+
+
+Updates the list of online users. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em users} & A vector of usernames currently online. \\
+\hline
+\end{DoxyParams}
 
 
 The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
 \item 
-frontend/Chat\+Frame.\+h\item 
-frontend/Chat\+Frame.\+cpp\end{DoxyCompactItemize}
+frontend/\mbox{\hyperlink{ChatFrame_8h}{Chat\+Frame.\+h}}\item 
+frontend/\mbox{\hyperlink{ChatFrame_8cpp}{Chat\+Frame.\+cpp}}\end{DoxyCompactItemize}

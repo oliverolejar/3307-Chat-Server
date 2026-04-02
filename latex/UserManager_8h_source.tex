@@ -1,0 +1,41 @@
+\doxysection{User\+Manager.\+h}
+\hypertarget{UserManager_8h_source}{}\label{UserManager_8h_source}\index{backend/src/UserManager.h@{backend/src/UserManager.h}}
+\mbox{\hyperlink{UserManager_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#ifndef\ USER\_MANAGER\_H}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ USER\_MANAGER\_H}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <set>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <mutex>}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classUserManager}{UserManager}}\ \{}
+\DoxyCodeLine{00029\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structUserManager_1_1ValidationResult}{ValidationResult}}\ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structUserManager_1_1ValidationResult_a60ca3985f0e99cf572af80f672145e2e}{success}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ std::string\ \mbox{\hyperlink{structUserManager_1_1ValidationResult_a7e6b389050a2dd455881576526dcff54}{error}};\ \ }
+\DoxyCodeLine{00036\ \ \ \ \ \};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{classUserManager_a461545abea4bfdfdba515a05828fdf14}{UserManager}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00051\ \ \ \ \ \mbox{\hyperlink{structUserManager_1_1ValidationResult}{ValidationResult}}\ \mbox{\hyperlink{classUserManager_a1539dcd795b9338a01851e0df053539a}{validateUsername}}(\textcolor{keyword}{const}\ std::string\&\ username)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00061\ \ \ \ \ \mbox{\hyperlink{structUserManager_1_1ValidationResult}{ValidationResult}}\ \mbox{\hyperlink{classUserManager_a4ef9855a05a359f44a47f52958e1b88b}{registerUser}}(\textcolor{keyword}{const}\ std::string\&\ username);}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classUserManager_ad1380d8b7aa432c60ee336c4a9b7ee75}{removeUser}}(\textcolor{keyword}{const}\ std::string\&\ username);}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUserManager_aa2c1911a22de40fba71c5cd741633b62}{isUsernameTaken}}(\textcolor{keyword}{const}\ std::string\&\ username)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classUserManager_ab1cae18de3a35f6bc1fff3acb6040158}{getUserCount}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classUserManager_a2a220a02e3d59c973377dfad50172d46}{MAX\_USERNAME\_LENGTH}}\ =\ 32;}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keyword}{mutable}\ std::mutex\ \mbox{\hyperlink{classUserManager_aa6c17c92983ab9e05fa86636f626da07}{mutex\_}};\ \ \ \ \ \ }
+\DoxyCodeLine{00086\ \ \ \ \ std::set<std::string>\ \mbox{\hyperlink{classUserManager_ad894d73fd0bc398c6f54726302a9a15c}{users\_}};\ \ \ }
+\DoxyCodeLine{00087\ \};}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

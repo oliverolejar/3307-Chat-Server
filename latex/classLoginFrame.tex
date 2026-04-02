@@ -43,6 +43,9 @@ wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} {\bfseries server\+Input}
 \Hypertarget{classLoginFrame_aad128986d5c905a3cafa2039bc6c07c4}\label{classLoginFrame_aad128986d5c905a3cafa2039bc6c07c4} 
 wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} {\bfseries port\+Input}
 \begin{DoxyCompactList}\small\item\em Text field for entering the server port. \end{DoxyCompactList}\item 
+\Hypertarget{classLoginFrame_aff1393e2ca0f4229b2fd4cc23de386a8}\label{classLoginFrame_aff1393e2ca0f4229b2fd4cc23de386a8} 
+wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} {\bfseries timeout\+Input}
+\begin{DoxyCompactList}\small\item\em Text field for entering the connection timeout in seconds. \end{DoxyCompactList}\item 
 \Hypertarget{classLoginFrame_af1c5fab19078708da5cf706b56f77113}\label{classLoginFrame_af1c5fab19078708da5cf706b56f77113} 
 wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} {\bfseries username\+Input}
 \begin{DoxyCompactList}\small\item\em Text field for entering the username. \end{DoxyCompactList}\item 
@@ -60,7 +63,7 @@ bool {\bfseries is\+Connecting}
 \doxysubsection{Detailed Description}
 A wx\+Frame that provides the login interface for the messaging client. 
 
-\doxylink{classLoginFrame}{Login\+Frame} allows the user to enter a server address, port number, and username. It manages connection attempts, displays status messages, and opens the \doxylink{classChatFrame}{Chat\+Frame} upon successful login. It also prevents the window from closing while a connection attempt is in progress. 
+\doxylink{classLoginFrame}{Login\+Frame} allows the user to enter a server address, port number, username, and connection timeout value. It manages connection attempts, displays status messages, and opens the \doxylink{classChatFrame}{Chat\+Frame} upon successful login. It also prevents the window from closing while a connection attempt is in progress. 
 
 \doxysubsection{Constructor \& Destructor Documentation}
 \Hypertarget{classLoginFrame_a89a547324299dd14bf4be021c0ca30b2}\label{classLoginFrame_a89a547324299dd14bf4be021c0ca30b2} 
@@ -101,7 +104,7 @@ Prevents the window from closing while a connection attempt is active.
 
 Handles the login button click event. 
 
-Validates user input, displays error messages when necessary, and initiates an asynchronous connection attempt using Client\+Core. 
+Validates user input, displays error messages when necessary, and initiates an asynchronous connection attempt using \doxylink{classClientCore}{Client\+Core}. 
 \begin{DoxyParams}{Parameters}
 {\em event} & The wx\+Widgets event associated with the login button click. \\
 \hline
@@ -122,7 +125,7 @@ Disables or enables input fields and updates the login button label and status m
 \begin{DoxyParams}{Parameters}
 {\em connecting} & True if a connection attempt is in progress. \\
 \hline
-{\em status} & Optional status message to display (empty by default). \\
+{\em status} & An optional status message to display (empty by default). \\
 \hline
 \end{DoxyParams}
 

@@ -1,0 +1,30 @@
+\doxysection{backend/src/\+Client\+Event.h File Reference}
+\hypertarget{ClientEvent_8h}{}\label{ClientEvent_8h}\index{backend/src/ClientEvent.h@{backend/src/ClientEvent.h}}
+
+
+Defines the \doxylink{structClientEvent}{Client\+Event} structure used to represent backend events.  
+
+
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+Include dependency graph for Client\+Event.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structClientEvent}{Client\+Event}}
+\begin{DoxyCompactList}\small\item\em Represents a single event emitted by the backend. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines the \doxylink{structClientEvent}{Client\+Event} structure used to represent backend events. 
+
+A \doxylink{structClientEvent}{Client\+Event} contains a string-\/based event type and an associated JSON payload. These events are produced by \doxylink{classClientCore}{Client\+Core} and consumed by the UI layer (e.\+g. \doxylink{classChatFrame}{Chat\+Frame}) to update the interface based on server activity.
+
+Typical event types include "{}message"{}, "{}online users"{}, "{}error"{}, "{}disconnected"{}, and "{}system"{}.
+
+\begin{DoxyAuthor}{Author}
+Oliver Olejar 
+\end{DoxyAuthor}

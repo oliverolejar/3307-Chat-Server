@@ -1,0 +1,77 @@
+\doxysection{Chat\+Message.\+h}
+\hypertarget{ChatMessage_8h_source}{}\label{ChatMessage_8h_source}\index{backend/src/ChatMessage.h@{backend/src/ChatMessage.h}}
+\mbox{\hyperlink{ChatMessage_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#ifndef\ CHAT\_MESSAGE\_H}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ CHAT\_MESSAGE\_H}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <chrono>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <ctime>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <iomanip>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <nlohmann/json.hpp>}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classChatMessage}{ChatMessage}}\ \{}
+\DoxyCodeLine{00033\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00034\ \ \ \ \ std::string\ \mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}};\ \ \ \ \ }
+\DoxyCodeLine{00035\ \ \ \ \ std::string\ \mbox{\hyperlink{classChatMessage_a024f76397d952fb390b76ed10164cef0}{roomID}};\ \ \ \ \ }
+\DoxyCodeLine{00036\ \ \ \ \ std::string\ \mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}};\ \ \ \ }
+\DoxyCodeLine{00037\ \ \ \ \ std::string\ \mbox{\hyperlink{classChatMessage_a259793d491cb7ddf027ac90b7ede4521}{timestamp}};\ \ }
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00042\ \ \ \ \ \mbox{\hyperlink{classChatMessage_ad72fcf9692dcfd9c8b7408e8fbad9c2e}{ChatMessage}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00052\ \ \ \ \ \mbox{\hyperlink{classChatMessage_a27d23d4a67ae1e0ba57dd2c2c29ab302}{ChatMessage}}(\textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}},\ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}})}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}}(\mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}}),\ \mbox{\hyperlink{classChatMessage_a024f76397d952fb390b76ed10164cef0}{roomID}}(\textcolor{stringliteral}{"{}"{}}),\ \mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}}(\mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}}),}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classChatMessage_a259793d491cb7ddf027ac90b7ede4521}{timestamp}}(\mbox{\hyperlink{classChatMessage_a4901da3e1e18e52f45b1945563dc0086}{getCurrentTimestamp}}())\ \{\}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00062\ \ \ \ \ \mbox{\hyperlink{classChatMessage_ab00bd8bc62e4555470304fe7ad6c6b59}{ChatMessage}}(\textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}},\ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}},}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classChatMessage_a259793d491cb7ddf027ac90b7ede4521}{timestamp}})}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}}(\mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}}),\ \mbox{\hyperlink{classChatMessage_a024f76397d952fb390b76ed10164cef0}{roomID}}(\textcolor{stringliteral}{"{}"{}}),\ \mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}}(\mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}}),\ \mbox{\hyperlink{classChatMessage_a259793d491cb7ddf027ac90b7ede4521}{timestamp}}(\mbox{\hyperlink{classChatMessage_a259793d491cb7ddf027ac90b7ede4521}{timestamp}})\ \{\}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00073\ \ \ \ \ \mbox{\hyperlink{classChatMessage_acb51223acf5d70ee7d90d57973ec046d}{ChatMessage}}(\textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}},\ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classChatMessage_a024f76397d952fb390b76ed10164cef0}{roomID}},}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}},\ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classChatMessage_a259793d491cb7ddf027ac90b7ede4521}{timestamp}})}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}}(\mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}}),\ \mbox{\hyperlink{classChatMessage_a024f76397d952fb390b76ed10164cef0}{roomID}}(\mbox{\hyperlink{classChatMessage_a024f76397d952fb390b76ed10164cef0}{roomID}}),\ \mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}}(\mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}}),}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classChatMessage_a259793d491cb7ddf027ac90b7ede4521}{timestamp}}(\mbox{\hyperlink{classChatMessage_a259793d491cb7ddf027ac90b7ede4521}{timestamp}})\ \{\}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00082\ \ \ \ \ std::string\ \mbox{\hyperlink{classChatMessage_a70adc47cd2032f21cfe61e91a5a42563}{format}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}["{}}\ +\ \mbox{\hyperlink{classChatMessage_a259793d491cb7ddf027ac90b7ede4521}{timestamp}}\ +\ \textcolor{stringliteral}{"{}]\ "{}}\ +\ \mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}}\ +\ \textcolor{stringliteral}{"{}:\ "{}}\ +\ \mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}};}
+\DoxyCodeLine{00084\ \ \ \ \ \}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classChatMessage_a15ecbcfc3bcf094e7173381c3796e1b6}{hasValidSender}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ !\mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}}.empty();}
+\DoxyCodeLine{00092\ \ \ \ \ \}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keyword}{static}\ std::string\ \mbox{\hyperlink{classChatMessage_a4901da3e1e18e52f45b1945563dc0086}{getCurrentTimestamp}}()\ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ now\ =\ std::chrono::system\_clock::now();}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ std::time\_t\ time\ =\ std::chrono::system\_clock::to\_time\_t(now);}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ std::tm*\ tm\ =\ std::localtime(\&time);}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ std::ostringstream\ oss;}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ oss\ <<\ std::put\_time(tm,\ \textcolor{stringliteral}{"{}\%Y-\/\%m-\/\%d\ \%H:\%M:\%S"{}});}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ oss.str();}
+\DoxyCodeLine{00106\ \ \ \ \ \}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00112\ \ \ \ \ nlohmann::json\ \mbox{\hyperlink{classChatMessage_a283c7dd997f6fc479db758b48e7e3aa1}{toJson}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ nlohmann::json\{}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}sender"{}},\ \ \ \ \mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}}\},}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}roomID"{}},\ \ \ \ \mbox{\hyperlink{classChatMessage_a024f76397d952fb390b76ed10164cef0}{roomID}}\},}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}content"{}},\ \ \ \mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}}\},}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}timestamp"{}},\ \mbox{\hyperlink{classChatMessage_a259793d491cb7ddf027ac90b7ede4521}{timestamp}}\}}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00119\ \ \ \ \ \}}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classChatMessage}{ChatMessage}}\ \mbox{\hyperlink{classChatMessage_a831921b10b831213a9fa7b8b56581336}{fromJson}}(\textcolor{keyword}{const}\ nlohmann::json\&\ j)\ \{}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classChatMessage_ad72fcf9692dcfd9c8b7408e8fbad9c2e}{ChatMessage}}(}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ j.value(\textcolor{stringliteral}{"{}sender"{}},\ \ \ \ \textcolor{stringliteral}{"{}"{}}),}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ j.value(\textcolor{stringliteral}{"{}roomID"{}},\ \ \ \ \textcolor{stringliteral}{"{}"{}}),}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ j.value(\textcolor{stringliteral}{"{}content"{}},\ \ \ \textcolor{stringliteral}{"{}"{}}),}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ j.value(\textcolor{stringliteral}{"{}timestamp"{}},\ \textcolor{stringliteral}{"{}"{}})}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{00133\ \ \ \ \ \}}
+\DoxyCodeLine{00134\ \};}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

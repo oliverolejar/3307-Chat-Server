@@ -1,0 +1,146 @@
+\doxysection{Packet Class Reference}
+\hypertarget{classPacket}{}\label{classPacket}\index{Packet@{Packet}}
+
+
+Represents a typed JSON-\/based network packet.  
+
+
+
+
+{\ttfamily \#include $<$Packet.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classPacket_ab1ec7232eac75450a4392bb9c10921fb}\label{classPacket_ab1ec7232eac75450a4392bb9c10921fb} 
+{\bfseries Packet} ()=default
+\begin{DoxyCompactList}\small\item\em Default constructor for an empty packet. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classPacket_a7b215ddcb7c034e718990c5c12f3634b}{Packet}} (const std\+::string \&t, const nlohmann\+::json \&p)
+\begin{DoxyCompactList}\small\item\em Constructs a packet with a type and payload. \end{DoxyCompactList}\item 
+\Hypertarget{classPacket_a9fef7789952566bff8ab09b49a0eee83}\label{classPacket_a9fef7789952566bff8ab09b49a0eee83} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Packet} ()=default
+\begin{DoxyCompactList}\small\item\em Default destructor. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classPacket_a77d217699e50e268212ee90c0c98b1fb}{serialize}} () const
+\begin{DoxyCompactList}\small\item\em Serializes the packet into a JSON string. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classPacket_a50c6e38a4a95f5930ce5a87988e52746}{is\+Valid}} () const
+\begin{DoxyCompactList}\small\item\em Checks whether the packet contains a valid type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classPacket}{Packet}} \mbox{\hyperlink{classPacket_ab43bc6de4199cb527a9981225df1121b}{deserialize}} (const std\+::string \&packet\+\_\+data)
+\begin{DoxyCompactList}\small\item\em Deserializes a JSON string into a \doxylink{classPacket}{Packet} object. \end{DoxyCompactList}\item 
+static std\+::optional$<$ \mbox{\hyperlink{classPacket}{Packet}} $>$ \mbox{\hyperlink{classPacket_ac32b62b14e86ce20fa226d32a6210714}{try\+Deserialize}} (const std\+::string \&packet\+\_\+data)
+\begin{DoxyCompactList}\small\item\em Attempts to deserialize a packet without throwing exceptions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classPacket_accfe3abc15bb29ca827d8804f8743a33}\label{classPacket_accfe3abc15bb29ca827d8804f8743a33} 
+std\+::string {\bfseries type}
+\begin{DoxyCompactList}\small\item\em The packet type identifier. \end{DoxyCompactList}\item 
+\Hypertarget{classPacket_a5ecc79093e6bbffc927ec564439ee7ac}\label{classPacket_a5ecc79093e6bbffc927ec564439ee7ac} 
+nlohmann\+::json {\bfseries payload}
+\begin{DoxyCompactList}\small\item\em The JSON payload containing message data. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a typed JSON-\/based network packet. 
+
+A \doxylink{classPacket}{Packet} contains a message type and a JSON payload. It can be serialized into a string for transmission or deserialized back into a \doxylink{classPacket}{Packet} object. The class also provides a safe deserialization method that returns std\+::optional to avoid exceptions. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classPacket_a7b215ddcb7c034e718990c5c12f3634b}\label{classPacket_a7b215ddcb7c034e718990c5c12f3634b} 
+\index{Packet@{Packet}!Packet@{Packet}}
+\index{Packet@{Packet}!Packet@{Packet}}
+\doxysubsubsection{\texorpdfstring{Packet()}{Packet()}}
+{\footnotesize\ttfamily Packet\+::\+Packet (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{t,  }\item[{const nlohmann\+::json \&}]{p }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a packet with a type and payload. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & The packet type. \\
+\hline
+{\em p} & The JSON payload. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classPacket_ab43bc6de4199cb527a9981225df1121b}\label{classPacket_ab43bc6de4199cb527a9981225df1121b} 
+\index{Packet@{Packet}!deserialize@{deserialize}}
+\index{deserialize@{deserialize}!Packet@{Packet}}
+\doxysubsubsection{\texorpdfstring{deserialize()}{deserialize()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{classPacket}{Packet}} Packet\+::deserialize (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{packet\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Deserializes a JSON string into a \doxylink{classPacket}{Packet} object. 
+
+This method throws an exception if the input is invalid or missing required fields.
+
+
+\begin{DoxyParams}{Parameters}
+{\em packet\+\_\+data} & The serialized packet string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A \doxylink{classPacket}{Packet} object constructed from the JSON data. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::runtime\+\_\+error} & If required fields are missing or invalid. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classPacket_a50c6e38a4a95f5930ce5a87988e52746}\label{classPacket_a50c6e38a4a95f5930ce5a87988e52746} 
+\index{Packet@{Packet}!isValid@{isValid}}
+\index{isValid@{isValid}!Packet@{Packet}}
+\doxysubsubsection{\texorpdfstring{isValid()}{isValid()}}
+{\footnotesize\ttfamily bool Packet\+::is\+Valid (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Checks whether the packet contains a valid type. 
+
+\begin{DoxyReturn}{Returns}
+True if the packet has a non-\/empty type string. 
+\end{DoxyReturn}
+\Hypertarget{classPacket_a77d217699e50e268212ee90c0c98b1fb}\label{classPacket_a77d217699e50e268212ee90c0c98b1fb} 
+\index{Packet@{Packet}!serialize@{serialize}}
+\index{serialize@{serialize}!Packet@{Packet}}
+\doxysubsubsection{\texorpdfstring{serialize()}{serialize()}}
+{\footnotesize\ttfamily std\+::string Packet\+::serialize (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Serializes the packet into a JSON string. 
+
+\begin{DoxyReturn}{Returns}
+A string containing the serialized packet. 
+\end{DoxyReturn}
+\Hypertarget{classPacket_ac32b62b14e86ce20fa226d32a6210714}\label{classPacket_ac32b62b14e86ce20fa226d32a6210714} 
+\index{Packet@{Packet}!tryDeserialize@{tryDeserialize}}
+\index{tryDeserialize@{tryDeserialize}!Packet@{Packet}}
+\doxysubsubsection{\texorpdfstring{tryDeserialize()}{tryDeserialize()}}
+{\footnotesize\ttfamily static std\+::optional$<$ \mbox{\hyperlink{classPacket}{Packet}} $>$ Packet\+::try\+Deserialize (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{packet\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Attempts to deserialize a packet without throwing exceptions. 
+
+If the packet is invalid or cannot be parsed, this method returns std\+::nullopt instead of throwing.
+
+
+\begin{DoxyParams}{Parameters}
+{\em packet\+\_\+data} & The serialized packet string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An optional \doxylink{classPacket}{Packet} object. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+backend/src/\mbox{\hyperlink{Packet_8h}{Packet.\+h}}\end{DoxyCompactItemize}

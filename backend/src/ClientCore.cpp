@@ -1,3 +1,12 @@
+/**
+ * @file ClientCore.cpp
+ * @brief Implements the ClientCore class for managing client-side networking.
+ * 
+ * This file contains the implementation of ClientCore, including
+ * connection handling, message sending, room management,
+ * asynchronous packet reading, and event dispatching to the UI layer.
+ */
+
 #include <chrono>
 #include <ctime>
 #include <iomanip>

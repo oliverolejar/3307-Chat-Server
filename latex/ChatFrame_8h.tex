@@ -1,0 +1,72 @@
+\doxysection{frontend/\+Chat\+Frame.h File Reference}
+\hypertarget{ChatFrame_8h}{}\label{ChatFrame_8h}\index{frontend/ChatFrame.h@{frontend/ChatFrame.h}}
+
+
+Declares the \doxylink{classChatFrame}{Chat\+Frame} class used for messaging and user interaction.  
+
+
+{\ttfamily \#include $<$wx/wx.\+h$>$}\newline
+{\ttfamily \#include $<$wx/listbox.\+h$>$}\newline
+{\ttfamily \#include $<$map$>$}\newline
+{\ttfamily \#include $<$unordered\+\_\+set$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include "{}../backend/src/\+Chat\+Message.\+h"{}}\newline
+{\ttfamily \#include "{}../backend/src/\+Client\+Core.\+h"{}}\newline
+Include dependency graph for Chat\+Frame.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classChatFrame}{Chat\+Frame}}
+\begin{DoxyCompactList}\small\item\em A wx\+Frame that provides the main chat interface for the messaging client. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \{ \newline
+\mbox{\hyperlink{ChatFrame_8h_a06fc87d81c62e9abb8790b6e5713c55ba8502f4b45fb95d661a89a880c4ba7a2e}{ID\+\_\+\+SEND\+\_\+\+BUTTON}} = wx\+ID\+\_\+\+HIGHEST + 1
+, \mbox{\hyperlink{ChatFrame_8h_a06fc87d81c62e9abb8790b6e5713c55ba967601e7ede7df93279602458cadba62}{ID\+\_\+\+INPUT\+\_\+\+BOX}}
+, \mbox{\hyperlink{ChatFrame_8h_a06fc87d81c62e9abb8790b6e5713c55baf0ec9a8cb42f719409b30e59629dbabb}{ID\+\_\+\+POLL\+\_\+\+TIMER}}
+, {\bfseries ID\+\_\+\+ROOM\+\_\+\+LIST}
+, \newline
+{\bfseries ID\+\_\+\+CREATE\+\_\+\+ROOM\+\_\+\+BTN}
+, {\bfseries ID\+\_\+\+DELETE\+\_\+\+ROOM\+\_\+\+BTN}
+ \}
+\begin{DoxyCompactList}\small\item\em Event identifiers for \doxylink{classChatFrame}{Chat\+Frame} controls. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declares the \doxylink{classChatFrame}{Chat\+Frame} class used for messaging and user interaction. 
+
+\doxylink{classChatFrame}{Chat\+Frame} provides the main chat interface after a successful login. It displays messages, online users, and allows the user to send messages. It polls the backend for new events using a timer and interacts with \doxylink{classClientCore}{Client\+Core} to send and receive chat data.
+
+\begin{DoxyAuthor}{Authors}
+Jinil Desai, Gordon Su 
+\end{DoxyAuthor}
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{ChatFrame_8h_a06fc87d81c62e9abb8790b6e5713c55b}\label{ChatFrame_8h_a06fc87d81c62e9abb8790b6e5713c55b} 
+\doxysubsubsection{\texorpdfstring{anonymous enum}{anonymous enum}}
+{\footnotesize\ttfamily anonymous enum}
+
+
+
+Event identifiers for \doxylink{classChatFrame}{Chat\+Frame} controls. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ID\_SEND\_BUTTON@{ID\_SEND\_BUTTON}!ChatFrame.h@{ChatFrame.h}}\index{ChatFrame.h@{ChatFrame.h}!ID\_SEND\_BUTTON@{ID\_SEND\_BUTTON}}}\Hypertarget{ChatFrame_8h_a06fc87d81c62e9abb8790b6e5713c55ba8502f4b45fb95d661a89a880c4ba7a2e}\label{ChatFrame_8h_a06fc87d81c62e9abb8790b6e5713c55ba8502f4b45fb95d661a89a880c4ba7a2e} 
+ID\+\_\+\+SEND\+\_\+\+BUTTON&ID for the send button. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ID\_INPUT\_BOX@{ID\_INPUT\_BOX}!ChatFrame.h@{ChatFrame.h}}\index{ChatFrame.h@{ChatFrame.h}!ID\_INPUT\_BOX@{ID\_INPUT\_BOX}}}\Hypertarget{ChatFrame_8h_a06fc87d81c62e9abb8790b6e5713c55ba967601e7ede7df93279602458cadba62}\label{ChatFrame_8h_a06fc87d81c62e9abb8790b6e5713c55ba967601e7ede7df93279602458cadba62} 
+ID\+\_\+\+INPUT\+\_\+\+BOX&ID for the message input box. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ID\_POLL\_TIMER@{ID\_POLL\_TIMER}!ChatFrame.h@{ChatFrame.h}}\index{ChatFrame.h@{ChatFrame.h}!ID\_POLL\_TIMER@{ID\_POLL\_TIMER}}}\Hypertarget{ChatFrame_8h_a06fc87d81c62e9abb8790b6e5713c55baf0ec9a8cb42f719409b30e59629dbabb}\label{ChatFrame_8h_a06fc87d81c62e9abb8790b6e5713c55baf0ec9a8cb42f719409b30e59629dbabb} 
+ID\+\_\+\+POLL\+\_\+\+TIMER&ID for the polling timer. \\
+\hline
+
+\end{DoxyEnumFields}

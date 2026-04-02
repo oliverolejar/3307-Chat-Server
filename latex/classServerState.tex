@@ -1,0 +1,233 @@
+\doxysection{Server\+State Class Reference}
+\hypertarget{classServerState}{}\label{classServerState}\index{ServerState@{ServerState}}
+
+
+Manages global server state including clients, rooms, and user validation.  
+
+
+
+
+{\ttfamily \#include $<$Server\+State.\+h$>$}
+
+
+
+Collaboration diagram for Server\+State\+:
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classServerState_a1e39d62fb2563a3cc4be478cc5013231}\label{classServerState_a1e39d62fb2563a3cc4be478cc5013231} 
+{\bfseries Server\+State} ()
+\begin{DoxyCompactList}\small\item\em Constructs the server state with built-\/in rooms. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structUserManager_1_1ValidationResult}{User\+Manager\+::\+Validation\+Result}} \mbox{\hyperlink{classServerState_a6f6c661cf868cbe194f2d8fc19508fad}{add\+Client}} (const std\+::string \&username, const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classClientConnection}{Client\+Connection}} $>$ \&conn)
+\begin{DoxyCompactList}\small\item\em Registers a new client and authenticates their username. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classServerState_a2654b3496e166a2ea7d8104b44f25865}{remove\+Client}} (const std\+::string \&username)
+\begin{DoxyCompactList}\small\item\em Removes a client from the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classServerState_ad14085e84126e8666b16817586abb34e}{broadcast}} (const \mbox{\hyperlink{classPacket}{Packet}} \&packet)
+\begin{DoxyCompactList}\small\item\em Broadcasts a packet to all authenticated clients. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classServerState_a61e4828dd3879dffc1eeb6a124546be2}{broadcast\+To\+Room}} (const \mbox{\hyperlink{classPacket}{Packet}} \&packet, const std\+::string \&room\+ID)
+\begin{DoxyCompactList}\small\item\em Broadcasts a packet to all clients in a specific room. \end{DoxyCompactList}\item 
+\Hypertarget{classServerState_a4246c6bc492cc8e9fd12ebcafb24da56}\label{classServerState_a4246c6bc492cc8e9fd12ebcafb24da56} 
+void {\bfseries broadcast\+Online\+Users} ()
+\begin{DoxyCompactList}\small\item\em Broadcasts the list of online users to all clients. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classServerState_ab3694930678805716a5df412e29b8340}{add\+Room}} (const std\+::string \&room\+ID)
+\begin{DoxyCompactList}\small\item\em Adds a new chat room. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classServerState_a0763c5048c82f44f9a00ffbbc73591db}{remove\+Room}} (const std\+::string \&room\+ID)
+\begin{DoxyCompactList}\small\item\em Removes a chat room. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{classServerState_a41f5b3d4b8adc7a4e4375ac670304c88}{get\+Room\+List}} () const
+\begin{DoxyCompactList}\small\item\em Retrieves a list of all rooms. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classServerState_acb9c3a84bc85475d4cbcd0caeead45a1}{move\+Clients\+From\+Room}} (const std\+::string \&from\+Room, const std\+::string \&to\+Room)
+\begin{DoxyCompactList}\small\item\em Moves all clients from one room to another. \end{DoxyCompactList}\item 
+std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classClientConnection}{Client\+Connection}} $>$ \mbox{\hyperlink{classServerState_ae299086d79de850f20ecd095892e02dc}{get\+Client}} (const std\+::string \&username) const
+\begin{DoxyCompactList}\small\item\em Retrieves a client connection by username. \end{DoxyCompactList}\item 
+\Hypertarget{classServerState_a819d6e693c5a767a07ac4eba212cc6a7}\label{classServerState_a819d6e693c5a767a07ac4eba212cc6a7} 
+size\+\_\+t {\bfseries get\+Client\+Count} () const
+\begin{DoxyCompactList}\small\item\em Returns the number of connected clients. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classServerState_aa236ce44e1cdcb0563c8e07df878365b}\label{classServerState_aa236ce44e1cdcb0563c8e07df878365b} 
+std\+::mutex {\bfseries mutex\+\_\+}
+\begin{DoxyCompactList}\small\item\em Protects access to shared state. \end{DoxyCompactList}\item 
+\Hypertarget{classServerState_a85f88005f770e5f75fa89e8d5bf20143}\label{classServerState_a85f88005f770e5f75fa89e8d5bf20143} 
+std\+::unordered\+\_\+map$<$ std\+::string, std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classClientConnection}{Client\+Connection}} $>$ $>$ {\bfseries clients\+\_\+}
+\begin{DoxyCompactList}\small\item\em Active clients. \end{DoxyCompactList}\item 
+\Hypertarget{classServerState_a353039b8472df0a908fa843fa1dd7a97}\label{classServerState_a353039b8472df0a908fa843fa1dd7a97} 
+std\+::unordered\+\_\+set$<$ std\+::string $>$ {\bfseries rooms\+\_\+}
+\begin{DoxyCompactList}\small\item\em Set of available chat rooms. \end{DoxyCompactList}\item 
+\Hypertarget{classServerState_a14f70321d63f22917eebae31b8bbd435}\label{classServerState_a14f70321d63f22917eebae31b8bbd435} 
+\mbox{\hyperlink{classUserManager}{User\+Manager}} {\bfseries user\+Manager\+\_\+}
+\begin{DoxyCompactList}\small\item\em Handles username validation and uniqueness. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages global server state including clients, rooms, and user validation. 
+
+\doxylink{classServerState}{Server\+State} provides synchronized access to shared data structures such as the client list and room list. It handles user registration, room creation and deletion, message broadcasting, and room-\/based routing. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classServerState_a6f6c661cf868cbe194f2d8fc19508fad}\label{classServerState_a6f6c661cf868cbe194f2d8fc19508fad} 
+\index{ServerState@{ServerState}!addClient@{addClient}}
+\index{addClient@{addClient}!ServerState@{ServerState}}
+\doxysubsubsection{\texorpdfstring{addClient()}{addClient()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structUserManager_1_1ValidationResult}{User\+Manager\+::\+Validation\+Result}} Server\+State\+::add\+Client (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{username,  }\item[{const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classClientConnection}{Client\+Connection}} $>$ \&}]{conn }\end{DoxyParamCaption})}
+
+
+
+Registers a new client and authenticates their username. 
+
+Validates the username using \doxylink{classUserManager}{User\+Manager}, stores the client connection, and marks the client as authenticated.
+
+
+\begin{DoxyParams}{Parameters}
+{\em username} & The username requested by the client. \\
+\hline
+{\em conn} & Shared pointer to the client\textquotesingle{}s connection. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A Validation\+Result indicating success or failure. 
+\end{DoxyReturn}
+\Hypertarget{classServerState_ab3694930678805716a5df412e29b8340}\label{classServerState_ab3694930678805716a5df412e29b8340} 
+\index{ServerState@{ServerState}!addRoom@{addRoom}}
+\index{addRoom@{addRoom}!ServerState@{ServerState}}
+\doxysubsubsection{\texorpdfstring{addRoom()}{addRoom()}}
+{\footnotesize\ttfamily bool Server\+State\+::add\+Room (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{room\+ID }\end{DoxyParamCaption})}
+
+
+
+Adds a new chat room. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em room\+ID} & The room name. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the room was added, false if it already exists. 
+\end{DoxyReturn}
+\Hypertarget{classServerState_ad14085e84126e8666b16817586abb34e}\label{classServerState_ad14085e84126e8666b16817586abb34e} 
+\index{ServerState@{ServerState}!broadcast@{broadcast}}
+\index{broadcast@{broadcast}!ServerState@{ServerState}}
+\doxysubsubsection{\texorpdfstring{broadcast()}{broadcast()}}
+{\footnotesize\ttfamily void Server\+State\+::broadcast (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPacket}{Packet}} \&}]{packet }\end{DoxyParamCaption})}
+
+
+
+Broadcasts a packet to all authenticated clients. 
+
+If the packet is a room-\/scoped message, only clients in that room will receive it.
+
+
+\begin{DoxyParams}{Parameters}
+{\em packet} & The packet to broadcast. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classServerState_a61e4828dd3879dffc1eeb6a124546be2}\label{classServerState_a61e4828dd3879dffc1eeb6a124546be2} 
+\index{ServerState@{ServerState}!broadcastToRoom@{broadcastToRoom}}
+\index{broadcastToRoom@{broadcastToRoom}!ServerState@{ServerState}}
+\doxysubsubsection{\texorpdfstring{broadcastToRoom()}{broadcastToRoom()}}
+{\footnotesize\ttfamily void Server\+State\+::broadcast\+To\+Room (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPacket}{Packet}} \&}]{packet,  }\item[{const std\+::string \&}]{room\+ID }\end{DoxyParamCaption})}
+
+
+
+Broadcasts a packet to all clients in a specific room. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em packet} & The packet to send. \\
+\hline
+{\em room\+ID} & The room to broadcast to. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classServerState_ae299086d79de850f20ecd095892e02dc}\label{classServerState_ae299086d79de850f20ecd095892e02dc} 
+\index{ServerState@{ServerState}!getClient@{getClient}}
+\index{getClient@{getClient}!ServerState@{ServerState}}
+\doxysubsubsection{\texorpdfstring{getClient()}{getClient()}}
+{\footnotesize\ttfamily std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classClientConnection}{Client\+Connection}} $>$ Server\+State\+::get\+Client (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{username }\end{DoxyParamCaption}) const}
+
+
+
+Retrieves a client connection by username. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em username} & The username to look up. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A shared pointer to the client\textquotesingle{}s connection, or nullptr if not found. 
+\end{DoxyReturn}
+\Hypertarget{classServerState_a41f5b3d4b8adc7a4e4375ac670304c88}\label{classServerState_a41f5b3d4b8adc7a4e4375ac670304c88} 
+\index{ServerState@{ServerState}!getRoomList@{getRoomList}}
+\index{getRoomList@{getRoomList}!ServerState@{ServerState}}
+\doxysubsubsection{\texorpdfstring{getRoomList()}{getRoomList()}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::string $>$ Server\+State\+::get\+Room\+List (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Retrieves a list of all rooms. 
+
+\begin{DoxyReturn}{Returns}
+A vector containing all room names. 
+\end{DoxyReturn}
+\Hypertarget{classServerState_acb9c3a84bc85475d4cbcd0caeead45a1}\label{classServerState_acb9c3a84bc85475d4cbcd0caeead45a1} 
+\index{ServerState@{ServerState}!moveClientsFromRoom@{moveClientsFromRoom}}
+\index{moveClientsFromRoom@{moveClientsFromRoom}!ServerState@{ServerState}}
+\doxysubsubsection{\texorpdfstring{moveClientsFromRoom()}{moveClientsFromRoom()}}
+{\footnotesize\ttfamily void Server\+State\+::move\+Clients\+From\+Room (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{from\+Room,  }\item[{const std\+::string \&}]{to\+Room }\end{DoxyParamCaption})}
+
+
+
+Moves all clients from one room to another. 
+
+Used when a room is deleted. Clients are notified via a room\+\_\+switched packet.
+
+
+\begin{DoxyParams}{Parameters}
+{\em from\+Room} & The room being removed. \\
+\hline
+{\em to\+Room} & The room clients should be moved to. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classServerState_a2654b3496e166a2ea7d8104b44f25865}\label{classServerState_a2654b3496e166a2ea7d8104b44f25865} 
+\index{ServerState@{ServerState}!removeClient@{removeClient}}
+\index{removeClient@{removeClient}!ServerState@{ServerState}}
+\doxysubsubsection{\texorpdfstring{removeClient()}{removeClient()}}
+{\footnotesize\ttfamily void Server\+State\+::remove\+Client (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{username }\end{DoxyParamCaption})}
+
+
+
+Removes a client from the server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em username} & The username of the client to remove. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classServerState_a0763c5048c82f44f9a00ffbbc73591db}\label{classServerState_a0763c5048c82f44f9a00ffbbc73591db} 
+\index{ServerState@{ServerState}!removeRoom@{removeRoom}}
+\index{removeRoom@{removeRoom}!ServerState@{ServerState}}
+\doxysubsubsection{\texorpdfstring{removeRoom()}{removeRoom()}}
+{\footnotesize\ttfamily bool Server\+State\+::remove\+Room (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{room\+ID }\end{DoxyParamCaption})}
+
+
+
+Removes a chat room. 
+
+Built-\/in rooms cannot be removed.
+
+
+\begin{DoxyParams}{Parameters}
+{\em room\+ID} & The room to remove. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the room was removed, false otherwise. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+backend/src/\mbox{\hyperlink{ServerState_8h}{Server\+State.\+h}}\item 
+backend/src/\mbox{\hyperlink{ServerState_8cpp}{Server\+State.\+cpp}}\end{DoxyCompactItemize}

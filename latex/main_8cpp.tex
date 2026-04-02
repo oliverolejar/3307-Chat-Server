@@ -1,0 +1,32 @@
+\doxysection{frontend/main.cpp File Reference}
+\hypertarget{main_8cpp}{}\label{main_8cpp}\index{frontend/main.cpp@{frontend/main.cpp}}
+
+
+Entry point for the messaging client application.  
+
+
+{\ttfamily \#include $<$wx/wx.\+h$>$}\newline
+{\ttfamily \#include "{}Login\+Frame.\+h"{}}\newline
+Include dependency graph for main.\+cpp\+:
+% FIG 0
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classMyApp}{My\+App}}
+\begin{DoxyCompactList}\small\item\em wx\+Widgets application class responsible for initializing the UI. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8cpp_adb9631f126f6a1c902aac936b0d3aaf7}\label{main_8cpp_adb9631f126f6a1c902aac936b0d3aaf7} 
+{\bfseries wx\+IMPLEMENT\+\_\+\+APP} (\mbox{\hyperlink{classMyApp}{My\+App}})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Entry point for the messaging client application. 
+
+This file initializes the wx\+Widgets application and displays the \doxylink{classLoginFrame}{Login\+Frame}, which allows the user to connect to the chat server. Once the login succeeds, the application transitions to the \doxylink{classChatFrame}{Chat\+Frame}.
+
+\begin{DoxyAuthor}{Author}
+Gordon Su, Jinil Desai 
+\end{DoxyAuthor}

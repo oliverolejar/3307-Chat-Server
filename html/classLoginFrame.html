@@ -125,6 +125,10 @@ wxTextCtrl *&#160;</td><td class="memItemRight" valign="bottom"><b>serverInput</
 wxTextCtrl *&#160;</td><td class="memItemRight" valign="bottom"><b>portInput</b></td></tr>
 <tr class="memdesc:aad128986d5c905a3cafa2039bc6c07c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text field for entering the server port. <br /></td></tr>
 <tr class="separator:aad128986d5c905a3cafa2039bc6c07c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff1393e2ca0f4229b2fd4cc23de386a8" id="r_aff1393e2ca0f4229b2fd4cc23de386a8"><td class="memItemLeft" align="right" valign="top"><a id="aff1393e2ca0f4229b2fd4cc23de386a8" name="aff1393e2ca0f4229b2fd4cc23de386a8"></a>
+wxTextCtrl *&#160;</td><td class="memItemRight" valign="bottom"><b>timeoutInput</b></td></tr>
+<tr class="memdesc:aff1393e2ca0f4229b2fd4cc23de386a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text field for entering the connection timeout in seconds. <br /></td></tr>
+<tr class="separator:aff1393e2ca0f4229b2fd4cc23de386a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af1c5fab19078708da5cf706b56f77113" id="r_af1c5fab19078708da5cf706b56f77113"><td class="memItemLeft" align="right" valign="top"><a id="af1c5fab19078708da5cf706b56f77113" name="af1c5fab19078708da5cf706b56f77113"></a>
 wxTextCtrl *&#160;</td><td class="memItemRight" valign="bottom"><b>usernameInput</b></td></tr>
 <tr class="memdesc:af1c5fab19078708da5cf706b56f77113"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text field for entering the username. <br /></td></tr>
@@ -144,7 +148,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>isConnecting</b></td>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A wxFrame that provides the login interface for the messaging client. </p>
-<p><a class="el" href="classLoginFrame.html" title="A wxFrame that provides the login interface for the messaging client.">LoginFrame</a> allows the user to enter a server address, port number, and username. It manages connection attempts, displays status messages, and opens the <a class="el" href="classChatFrame.html">ChatFrame</a> upon successful login. It also prevents the window from closing while a connection attempt is in progress. </p>
+<p><a class="el" href="classLoginFrame.html" title="A wxFrame that provides the login interface for the messaging client.">LoginFrame</a> allows the user to enter a server address, port number, username, and connection timeout value. It manages connection attempts, displays status messages, and opens the <a class="el" href="classChatFrame.html" title="A wxFrame that provides the main chat interface for the messaging client.">ChatFrame</a> upon successful login. It also prevents the window from closing while a connection attempt is in progress. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a89a547324299dd14bf4be021c0ca30b2" name="a89a547324299dd14bf4be021c0ca30b2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a89a547324299dd14bf4be021c0ca30b2">&#9670;&#160;</a></span>LoginFrame()</h2>
@@ -226,7 +230,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>isConnecting</b></td>
 </div><div class="memdoc">
 
 <p>Handles the login button click event. </p>
-<p>Validates user input, displays error messages when necessary, and initiates an asynchronous connection attempt using ClientCore. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Validates user input, displays error messages when necessary, and initiates an asynchronous connection attempt using <a class="el" href="classClientCore.html" title="Handles all client-side networking, including sending packets and receiving events.">ClientCore</a>. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">event</td><td>The wxWidgets event associated with the login button click. </td></tr>
   </table>
@@ -274,7 +278,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>isConnecting</b></td>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">connecting</td><td>True if a connection attempt is in progress. </td></tr>
-    <tr><td class="paramname">status</td><td>Optional status message to display (empty by default). </td></tr>
+    <tr><td class="paramname">status</td><td>An optional status message to display (empty by default). </td></tr>
   </table>
   </dd>
 </dl>

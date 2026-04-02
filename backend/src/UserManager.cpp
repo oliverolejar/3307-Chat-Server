@@ -1,3 +1,13 @@
+/**
+ * @file UserManager.cpp
+ * @brief Implements the UserManager class for validating and tracking usernames.
+ * 
+ * This file contains the logic for username validation, registration,
+ * removal, and uniqueness checks. All operations are thread-safe.
+ * 
+ * @author Arjun Krishnatry
+ */
+
 #include "UserManager.h"
 
 UserManager::ValidationResult UserManager::validateUsername(const std::string& username) const {

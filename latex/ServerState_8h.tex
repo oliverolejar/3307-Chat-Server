@@ -1,0 +1,34 @@
+\doxysection{backend/src/\+Server\+State.h File Reference}
+\hypertarget{ServerState_8h}{}\label{ServerState_8h}\index{backend/src/ServerState.h@{backend/src/ServerState.h}}
+
+
+Declares the \doxylink{classServerState}{Server\+State} class responsible for managing users, rooms, and message routing.  
+
+
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$unordered\+\_\+map$>$}\newline
+{\ttfamily \#include $<$unordered\+\_\+set$>$}\newline
+{\ttfamily \#include $<$memory$>$}\newline
+{\ttfamily \#include $<$mutex$>$}\newline
+{\ttfamily \#include "{}User\+Manager.\+h"{}}\newline
+{\ttfamily \#include "{}Client\+Connection.\+h"{}}\newline
+{\ttfamily \#include "{}Packet.\+h"{}}\newline
+Include dependency graph for Server\+State.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classServerState}{Server\+State}}
+\begin{DoxyCompactList}\small\item\em Manages global server state including clients, rooms, and user validation. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declares the \doxylink{classServerState}{Server\+State} class responsible for managing users, rooms, and message routing. 
+
+\doxylink{classServerState}{Server\+State} maintains the authoritative state of the server, including connected clients, available chat rooms, and user authentication. It provides thread-\/safe operations for adding/removing clients, broadcasting messages, and managing room membership. This class is used by the \doxylink{classServer}{Server} to coordinate all shared state across multiple client-\/handling threads.
+
+\begin{DoxyAuthor}{Author}
+Gian Repaso, Arjun Krishnatry 
+\end{DoxyAuthor}

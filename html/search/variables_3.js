@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['serverinput_0',['serverInput',['../classLoginFrame.html#ad59698f0d430da9c95788b4d56a0ccd0',1,'LoginFrame']]],
-  ['statuslabel_1',['statusLabel',['../classLoginFrame.html#a58447050cdd9876448241cf17fdb67de',1,'LoginFrame']]]
+  ['data_0',['data',['../structClientEvent.html#adfa5ff1649a6e8fd7919b58ba9559f91',1,'ClientEvent']]],
+  ['deleteroombtn_1',['deleteRoomBtn',['../classChatFrame.html#ae6d775aaac23b38d70658865c0034934',1,'ChatFrame']]]
 ];

@@ -1,49 +1,73 @@
 \doxysection{Chat\+Frame.\+h}
 \hypertarget{ChatFrame_8h_source}{}\label{ChatFrame_8h_source}\index{frontend/ChatFrame.h@{frontend/ChatFrame.h}}
-
+\mbox{\hyperlink{ChatFrame_8h}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CHAT\_FRAME\_H}}
-\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CHAT\_FRAME\_H}}
-\DoxyCodeLine{00003\ }
-\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <wx/wx.h>}}
-\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <wx/listbox.h>}}
-\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <vector>}}
-\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <string>}}
-\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}../backend/src/ChatMessage.h"{}}}
-\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}../backend/src/ClientCore.h"{}}}
-\DoxyCodeLine{00010\ }
-\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classChatFrame}{ChatFrame}}\ :\ \textcolor{keyword}{public}\ wxFrame\ \{}
-\DoxyCodeLine{00012\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00013\ \ \ \ \ \mbox{\hyperlink{classChatFrame}{ChatFrame}}(\textcolor{keyword}{const}\ wxString\&\ title,\ ClientCore*\ core\ =\ \textcolor{keyword}{nullptr});}
-\DoxyCodeLine{00014\ }
-\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{void}\ AppendMessage(\textcolor{keyword}{const}\ ChatMessage\&\ message);}
-\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{void}\ SetRoom(\textcolor{keyword}{const}\ wxString\&\ roomName);}
-\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{void}\ UpdateOnlineUsers(\textcolor{keyword}{const}\ std::vector<std::string>\&\ users);}
-\DoxyCodeLine{00018\ }
-\DoxyCodeLine{00019\ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00020\ \ \ \ \ wxStaticText*\ roomLabel;}
-\DoxyCodeLine{00021\ \ \ \ \ wxStaticText*\ usersLabel;}
-\DoxyCodeLine{00022\ \ \ \ \ wxTextCtrl*\ messageView;}
-\DoxyCodeLine{00023\ \ \ \ \ wxListBox*\ onlineUsersList;}
-\DoxyCodeLine{00024\ \ \ \ \ wxTextCtrl*\ messageInput;}
-\DoxyCodeLine{00025\ \ \ \ \ wxButton*\ sendButton;}
-\DoxyCodeLine{00026\ \ \ \ \ wxTimer*\ pollTimer;}
-\DoxyCodeLine{00027\ \ \ \ \ ClientCore*\ clientCore;}
-\DoxyCodeLine{00028\ }
-\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ OnSend(wxCommandEvent\&\ event);}
-\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ OnInputChanged(wxCommandEvent\&\ event);}
-\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{void}\ OnTimer(wxTimerEvent\&\ event);}
-\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{void}\ ProcessEvents();}
-\DoxyCodeLine{00033\ }
-\DoxyCodeLine{00034\ \ \ \ \ wxDECLARE\_EVENT\_TABLE();}
-\DoxyCodeLine{00035\ \};}
-\DoxyCodeLine{00036\ }
-\DoxyCodeLine{00037\ \textcolor{keyword}{enum}\ \{}
-\DoxyCodeLine{00038\ \ \ \ \ ID\_SEND\_BUTTON\ =\ wxID\_HIGHEST\ +\ 1,}
-\DoxyCodeLine{00039\ \ \ \ \ ID\_INPUT\_BOX,}
-\DoxyCodeLine{00040\ \ \ \ \ ID\_POLL\_TIMER}
-\DoxyCodeLine{00041\ \};}
-\DoxyCodeLine{00042\ }
-\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#ifndef\ CHAT\_FRAME\_H}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ CHAT\_FRAME\_H}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <wx/wx.h>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <wx/listbox.h>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <unordered\_set>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}../backend/src/ChatMessage.h"{}}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ "{}../backend/src/ClientCore.h"{}}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00036\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classChatFrame}{ChatFrame}}\ :\ \textcolor{keyword}{public}\ wxFrame\ \{}
+\DoxyCodeLine{00037\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00047\ \ \ \ \ \mbox{\hyperlink{classChatFrame_a631db307cfc0b0a0a608d740a5967c13}{ChatFrame}}(\textcolor{keyword}{const}\ wxString\&\ title,\ \mbox{\hyperlink{classClientCore}{ClientCore}}*\ core\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classChatFrame_a6b0dc7866bc9abc09adeb1caccfbe0ca}{AppendMessage}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classChatMessage}{ChatMessage}}\&\ message);}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classChatFrame_a1b0b24cbde7635ca3e1acb7954846338}{SetRoom}}(\textcolor{keyword}{const}\ wxString\&\ roomName);}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classChatFrame_a521de0a0fe124de73056030042094ebe}{UpdateOnlineUsers}}(\textcolor{keyword}{const}\ std::vector<std::string>\&\ users);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00068\ \ \ \ \ wxStaticText*\ \mbox{\hyperlink{classChatFrame_a62cf816c2fd27df40e06484d217c2c2d}{roomLabel}};\ \ \ \ }
+\DoxyCodeLine{00069\ \ \ \ \ wxStaticText*\ \mbox{\hyperlink{classChatFrame_a5e3e0f85389dd0baa7bbc942a495ef9e}{roomsLabel}};\ \ \ }
+\DoxyCodeLine{00070\ \ \ \ \ wxStaticText*\ \mbox{\hyperlink{classChatFrame_ae6ee98e0121879a535197cc64ab12646}{usersLabel}};\ \ \ }
+\DoxyCodeLine{00071\ \ \ \ \ wxListBox*\ \mbox{\hyperlink{classChatFrame_a1b3b0145420efda831b59fc280d89019}{roomList}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00072\ \ \ \ \ wxButton*\ \mbox{\hyperlink{classChatFrame_ab630a267c7b5a4148345d15b5f5c890b}{createRoomBtn}};\ \ \ \ }
+\DoxyCodeLine{00073\ \ \ \ \ wxButton*\ \mbox{\hyperlink{classChatFrame_ae6d775aaac23b38d70658865c0034934}{deleteRoomBtn}};\ \ \ \ }
+\DoxyCodeLine{00074\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classChatFrame_aade6d526764c984c9a6aa5cdb5b8bddb}{messageView}};\ \ \ \ }
+\DoxyCodeLine{00075\ \ \ \ \ wxListBox*\ \mbox{\hyperlink{classChatFrame_acb40efe25d43403e75ddfddc89246ca0}{onlineUsersList}};\ }
+\DoxyCodeLine{00076\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classChatFrame_af503805e8f573f0e632786bdf2bb285e}{messageInput}};\ \ \ }
+\DoxyCodeLine{00077\ \ \ \ \ wxButton*\ \mbox{\hyperlink{classChatFrame_a2c7c8b18c85faf1f9a96f9cb7f5c62b9}{sendButton}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00078\ \ \ \ \ wxTimer*\ \mbox{\hyperlink{classChatFrame_af4a82ff4d9458cfa943ce03edf6ac746}{pollTimer}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00079\ \ \ \ \ \mbox{\hyperlink{classClientCore}{ClientCore}}*\ \mbox{\hyperlink{classChatFrame_a42e604f53c192c635c2bc0149fb9c0a2}{clientCore}};\ \ \ \ \ }
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ std::string\ \mbox{\hyperlink{classChatFrame_a8c21ec3f72edfdc34daa14b09d8b6df8}{currentRoom}};\ \ \ \ }
+\DoxyCodeLine{00082\ \ \ \ \ std::map<std::string,\ wxString>\ \mbox{\hyperlink{classChatFrame_a7f6388876f52c3136f7dbe8644892b76}{roomHistory}};\ \ \ \ }
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classChatFrame_aed23b1189f92d09c036ac7a407bcfcb8}{OnSend}}(wxCommandEvent\&\ event);}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classChatFrame_a6bca5f08485d62fe0f58a853b587096d}{OnInputChanged}}(wxCommandEvent\&\ event);}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classChatFrame_af6f1f448ad625ef3fa6ea342c35bea1a}{OnRoomSelected}}(wxCommandEvent\&\ event);}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classChatFrame_aa989e3e3363be54ec1604e34275f79e7}{OnCreateRoom}}(wxCommandEvent\&\ event);}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classChatFrame_af55793912db566bb4391a603713978b5}{OnDeleteRoom}}(wxCommandEvent\&\ event);}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classChatFrame_ae9c54b5085e4ace012c9042769ebfca1}{OnTimer}}(wxTimerEvent\&\ event);}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classChatFrame_a1f289717d0a92c0f4808c18e0a698c02}{ProcessEvents}}();}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ \ \ \ \ wxDECLARE\_EVENT\_TABLE();}
+\DoxyCodeLine{00142\ \};}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00145\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00146\ \ \ \ \ \mbox{\hyperlink{ChatFrame_8h_a06fc87d81c62e9abb8790b6e5713c55ba8502f4b45fb95d661a89a880c4ba7a2e}{ID\_SEND\_BUTTON}}\ =\ wxID\_HIGHEST\ +\ 1,\ \ }
+\DoxyCodeLine{00147\ \ \ \ \ \mbox{\hyperlink{ChatFrame_8h_a06fc87d81c62e9abb8790b6e5713c55ba967601e7ede7df93279602458cadba62}{ID\_INPUT\_BOX}},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00148\ \ \ \ \ \mbox{\hyperlink{ChatFrame_8h_a06fc87d81c62e9abb8790b6e5713c55baf0ec9a8cb42f719409b30e59629dbabb}{ID\_POLL\_TIMER}},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00149\ \ \ \ \ ID\_ROOM\_LIST,}
+\DoxyCodeLine{00150\ \ \ \ \ ID\_CREATE\_ROOM\_BTN,}
+\DoxyCodeLine{00151\ \ \ \ \ ID\_DELETE\_ROOM\_BTN}
+\DoxyCodeLine{00152\ \};}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#endif}}
 
 \end{DoxyCode}

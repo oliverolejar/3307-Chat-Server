@@ -1,0 +1,29 @@
+\doxysection{backend/src/\+Packet.h File Reference}
+\hypertarget{Packet_8h}{}\label{Packet_8h}\index{backend/src/Packet.h@{backend/src/Packet.h}}
+
+
+Defines the \doxylink{classPacket}{Packet} class used for serializing and deserializing network packets.  
+
+
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$optional$>$}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+Include dependency graph for Packet.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classPacket}{Packet}}
+\begin{DoxyCompactList}\small\item\em Represents a typed JSON-\/based network packet. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines the \doxylink{classPacket}{Packet} class used for serializing and deserializing network packets. 
+
+The \doxylink{classPacket}{Packet} class represents a structured message exchanged between the client and server. Each packet contains a string-\/based type identifier and a JSON payload. The class provides helper functions for serialization, strict deserialization, and safe deserialization using std\+::optional. It is also used throughout the networking layer to ensure consistent message formatting and parsing.
+
+\begin{DoxyAuthor}{Authors}
+Gordon Su, Arjun Krishnatry 
+\end{DoxyAuthor}
