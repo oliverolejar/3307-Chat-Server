@@ -7,7 +7,7 @@
  * for formatting messages for display, generating timestamps,
  * and converting to/from JSON.
  * 
- * @authors Gordon Su, Jinil Desai
+ * @authors Jinil Desai
  */
 
 #ifndef CHAT_MESSAGE_H

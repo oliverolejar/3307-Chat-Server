@@ -161,7 +161,7 @@ void ChatFrame::ProcessEvents()
         }
 
         if (ev.type == "message") {
-            // Server sends payload with "sender"; keep a fallback for older "senderID"
+            // Server sends payload with "sender"; keep a fallback for older "senderID".
             std::string sender = ev.data.value("sender", ev.data.value("senderID", ""));
             std::string room = ev.data.value("roomID", "");
             std::string content = ev.data.value("content", "");
@@ -240,6 +240,7 @@ void ChatFrame::ProcessEvents()
     }
 }
 
+/// Rooms that cannot be deleted by the user.
 static const std::unordered_set<std::string> PROTECTED_ROOMS = {"General", "Random", "Help"};
 
 void ChatFrame::OnCreateRoom(wxCommandEvent& event)

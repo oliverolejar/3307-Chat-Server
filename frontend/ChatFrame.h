@@ -26,9 +26,11 @@
  * @class ChatFrame
  * @brief A wxFrame that provides the main chat interface for the messaging client.
  * 
- * ChatFrame displays incoming messages, shows the list of online users,
- * and allows the user to send messages to the current room. It also processes
- * backend events through a polling timer.
+ * ChatFrame displays incoming messages, manages multiple chat rooms,
+ * shows online users, and allows the user to send messages
+ * to the active room. It also supports creating and deleting rooms,
+ * switching between rooms, and maintaining per-room message history.
+ * Backend events are processed through a polling timer.
  */
 
 class ChatFrame : public wxFrame {
@@ -63,22 +65,26 @@ public:
     void UpdateOnlineUsers(const std::vector<std::string>& users);
 
 private:
-    wxStaticText* roomLabel;
-    wxStaticText* roomsLabel;
-    wxStaticText* usersLabel;
-    wxListBox* roomList;
-    wxButton* createRoomBtn;
-    wxButton* deleteRoomBtn;
-    wxTextCtrl* messageView;
-    wxListBox* onlineUsersList;
-    wxTextCtrl* messageInput;
-    wxButton* sendButton;
-    wxTimer* pollTimer;
-    ClientCore* clientCore;
+    wxStaticText* roomLabel;    ///< Displays the current room name.
+    wxStaticText* roomsLabel;   ///< Label for the room list section.
+    wxStaticText* usersLabel;   ///< Label for the online users list.
+    wxListBox* roomList;        ///< List of available rooms.
+    wxButton* createRoomBtn;    ///< Button used to create a new room.
+    wxButton* deleteRoomBtn;    ///< Button used to delete the selected room.
+    wxTextCtrl* messageView;    ///< Read-only text area showing messages.
+    wxListBox* onlineUsersList; ///< List of online users.
+    wxTextCtrl* messageInput;   ///< Text field for typing outgoing messages.
+    wxButton* sendButton;       ///< Button used to send a message.
+    wxTimer* pollTimer;         ///< Timer used to poll backend events.
+    ClientCore* clientCore;     ///< Backend connection handler.
 
-    std::string currentRoom;
-    std::map<std::string, wxString> roomHistory;
+    std::string currentRoom;    ///< Name of the currently active room.
+    std::map<std::string, wxString> roomHistory;    ///< Stores message history for each room.
 
+    /**
+     * @brief Handles the send button click or Enter key event.
+     * @param event The wxWidgets event object.
+     */
     void OnSend(wxCommandEvent& event);
 
     /**
@@ -86,13 +92,49 @@ private:
      * @param event The wxWidgets text change event.
      */
     void OnInputChanged(wxCommandEvent& event);
+
+    /**
+     * @brief Handles selection changes in the room list.
+     * 
+     * Switches the active room, updates the displayed message history,
+     * and notifies the backend of the room change.
+     * 
+     * @param event The wxWidgets listbox selection event.
+     */
     void OnRoomSelected(wxCommandEvent& event);
+
+    /**
+     * @brief Handles creation of a new chat room.
+     * 
+     * Prompts the user for a room name and sends a create-room request
+     * to the backend if the name is valid.
+     * 
+     * @param event The wxWidgets button click event.
+     */
     void OnCreateRoom(wxCommandEvent& event);
+
+    /**
+     * @brief Handles deletion of the selected chat room.
+     * 
+     * Prevents deletion of protected rooms, confirms the action with the user,
+     * and sends a delete-room request to the backend.
+     * 
+     * @param event The wxWidgets button click event.
+     */
     void OnDeleteRoom(wxCommandEvent& event);
+
+    /**
+     * @brief Called periodically by the polling timer to process backend events.
+     * @param event The wxWidgets timer event.
+     */
     void OnTimer(wxTimerEvent& event);
 
     /**
      * @brief Processes all pending events from the backend event queue.
+     * 
+     * Handles message events, online user updates, system notifications,
+     * room list updates, and room switching events. Updates the UI
+     * and room history accordingly.
      */
     void ProcessEvents();
 
@@ -101,9 +143,9 @@ private:
 
 /// Event identifiers for ChatFrame controls.
 enum {
-    ID_SEND_BUTTON = wxID_HIGHEST + 1,
-    ID_INPUT_BOX,
-    ID_POLL_TIMER,
+    ID_SEND_BUTTON = wxID_HIGHEST + 1,  ///< ID for the send button.
+    ID_INPUT_BOX,                       ///< ID for the message input box.
+    ID_POLL_TIMER,                      ///< ID for the polling timer.
     ID_ROOM_LIST,
     ID_CREATE_ROOM_BTN,
     ID_DELETE_ROOM_BTN

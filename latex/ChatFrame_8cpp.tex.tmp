@@ -1,0 +1,32 @@
+\doxysection{frontend/\+Chat\+Frame.cpp File Reference}
+\hypertarget{ChatFrame_8cpp}{}\label{ChatFrame_8cpp}\index{frontend/ChatFrame.cpp@{frontend/ChatFrame.cpp}}
+
+
+Implements the \doxylink{classChatFrame}{Chat\+Frame} class for chat UI and event handling.  
+
+
+{\ttfamily \#include "{}Chat\+Frame.\+h"{}}\newline
+Include dependency graph for Chat\+Frame.\+cpp\+:
+% FIG 0
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{ChatFrame_8cpp_a91dd802caea222b52a161f5edb6bd0c0}\label{ChatFrame_8cpp_a91dd802caea222b52a161f5edb6bd0c0} 
+{\bfseries wx\+BEGIN\+\_\+\+EVENT\+\_\+\+TABLE} (\mbox{\hyperlink{classChatFrame}{Chat\+Frame}}, wx\+Frame) wx\+END\+\_\+\+EVENT\+\_\+\+TABLE() \mbox{\hyperlink{classChatFrame}{Chat\+Frame}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{ChatFrame_8cpp_ad09f214420e349fabf25e1a7cb51c047}\label{ChatFrame_8cpp_ad09f214420e349fabf25e1a7cb51c047} 
+static const std\+::unordered\+\_\+set$<$ std\+::string $>$ {\bfseries PROTECTED\+\_\+\+ROOMS} = \{"{}General"{}, "{}Random"{}, "{}Help"{}\}
+\begin{DoxyCompactList}\small\item\em Rooms that cannot be deleted by the user. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implements the \doxylink{classChatFrame}{Chat\+Frame} class for chat UI and event handling. 
+
+This file contains the implementation of \doxylink{classChatFrame}{Chat\+Frame}, including UI layout, message sending, event polling, and updating the chat display based on backend events received from \doxylink{classClientCore}{Client\+Core}.
+
+\begin{DoxyAuthor}{Authors}
+Jinil Desai, Gordon Su 
+\end{DoxyAuthor}

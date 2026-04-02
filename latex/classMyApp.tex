@@ -2,6 +2,11 @@
 \hypertarget{classMyApp}{}\label{classMyApp}\index{MyApp@{MyApp}}
 
 
+wx\+Widgets application class responsible for initializing the UI.  
+
+
+
+
 Inheritance diagram for My\+App\+:
 % FIG 0
 
@@ -11,11 +16,31 @@ Collaboration diagram for My\+App\+:
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
+virtual bool \mbox{\hyperlink{classMyApp_a1d2cf26494945ce12930ede58f0261e7}{On\+Init}} ()
+\begin{DoxyCompactList}\small\item\em Initializes the application and shows the login window. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+wx\+Widgets application class responsible for initializing the UI. 
+
+\doxylink{classMyApp}{My\+App} creates and displays the \doxylink{classLoginFrame}{Login\+Frame} when the application starts. 
+
+\doxysubsection{Member Function Documentation}
 \Hypertarget{classMyApp_a1d2cf26494945ce12930ede58f0261e7}\label{classMyApp_a1d2cf26494945ce12930ede58f0261e7} 
-virtual bool {\bfseries On\+Init} ()
-\end{DoxyCompactItemize}
+\index{MyApp@{MyApp}!OnInit@{OnInit}}
+\index{OnInit@{OnInit}!MyApp@{MyApp}}
+\doxysubsubsection{\texorpdfstring{OnInit()}{OnInit()}}
+{\footnotesize\ttfamily virtual bool My\+App\+::\+On\+Init (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Initializes the application and shows the login window. 
+
+\begin{DoxyReturn}{Returns}
+True if initialization succeeds. 
+\end{DoxyReturn}
 
 
 The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
 \item 
-frontend/main.\+cpp\end{DoxyCompactItemize}
+frontend/\mbox{\hyperlink{main_8cpp}{main.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,52 @@
+\doxysection{Client\+Connection.\+h}
+\hypertarget{ClientConnection_8h_source}{}\label{ClientConnection_8h_source}\index{backend/src/ClientConnection.h@{backend/src/ClientConnection.h}}
+\mbox{\hyperlink{ClientConnection_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#ifndef\ CLIENT\_CONNECTION\_H}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ CLIENT\_CONNECTION\_H}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <cstring>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <cerrno>}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <unistd.h>}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <sys/socket.h>}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <netinet/in.h>}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ <arpa/inet.h>}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Packet_8h}{Packet.h}}"{}}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classClientConnection}{ClientConnection}}\ \{}
+\DoxyCodeLine{00036\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00037\ \ \ \ \ std::string\ \mbox{\hyperlink{classClientConnection_a846f1e4a1eeba199e8ac811370e27c79}{username}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classClientConnection_af5a60e8cef4c8967e98010bda44cf0b6}{authenticated}}\ =\ \textcolor{keyword}{false};\ \ \ \ \ }
+\DoxyCodeLine{00039\ \ \ \ \ std::string\ \mbox{\hyperlink{classClientConnection_a2fc934fcba5b19e3ee8351b565ab19cc}{currentRoom}}\ =\ \textcolor{stringliteral}{"{}"{}};\ \ \ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classClientConnection_a448b0bf6914f808d98daa13325e25391}{socket\_fd}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classClientConnection_aa6d845151a4d4065139df25072cfe9f5}{ClientConnection}}(\textcolor{keywordtype}{int}\ fd)\ :\ \mbox{\hyperlink{classClientConnection_a448b0bf6914f808d98daa13325e25391}{socket\_fd}}(fd)\ \{\}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classClientConnection_aef374ec27c751973c07d5e5f0b636d04}{\string~ClientConnection}}();}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classClientConnection_a8097855c120be27db224cfe9c8f2eb03}{readPacket}}(std::string\&\ out,\ std::string*\ errorMessage\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00064\ \ \ \ \ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientConnection_a6d216f012dfe190e2ba7eb2ec3fa4101}{sendPacket}}(\mbox{\hyperlink{classPacket}{Packet}}\&\ packet);}
+\DoxyCodeLine{00073\ \ \ \ \ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classClientConnection_ab19c58c1180d6b569c108d38e797eda1}{trySendPacket}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classPacket}{Packet}}\&\ packet,\ std::string*\ errorMessage\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientConnection_ab64acc23997d1b33b3cb8045b7ab271f}{disconnect}}()\ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classClientConnection_a448b0bf6914f808d98daa13325e25391}{socket\_fd}}\ >=\ 0)\ \{}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ close(\mbox{\hyperlink{classClientConnection_a448b0bf6914f808d98daa13325e25391}{socket\_fd}});}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classClientConnection_a448b0bf6914f808d98daa13325e25391}{socket\_fd}}\ =\ -\/1;}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00094\ \ \ \ \ \}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classClientConnection_a53c6c8f20e7decdb8a00bf0820eebfe7}{isConnected}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classClientConnection_a448b0bf6914f808d98daa13325e25391}{socket\_fd}}\ >=\ 0;}
+\DoxyCodeLine{00102\ \ \ \ \ \}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00105\ \ \ \ \ std::string\ \mbox{\hyperlink{classClientConnection_a79d2756a6c3800250816d6a8243881aa}{readBuffer\_}};\ \ \ \ }
+\DoxyCodeLine{00106\ \};}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

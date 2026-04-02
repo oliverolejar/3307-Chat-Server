@@ -1,0 +1,196 @@
+\doxysection{Chat\+Message Class Reference}
+\hypertarget{classChatMessage}{}\label{classChatMessage}\index{ChatMessage@{ChatMessage}}
+
+
+Represents a single chat message with metadata.  
+
+
+
+
+{\ttfamily \#include $<$Chat\+Message.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classChatMessage_ad72fcf9692dcfd9c8b7408e8fbad9c2e}\label{classChatMessage_ad72fcf9692dcfd9c8b7408e8fbad9c2e} 
+{\bfseries Chat\+Message} ()=default
+\begin{DoxyCompactList}\small\item\em Default constructor for an empty message. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classChatMessage_a27d23d4a67ae1e0ba57dd2c2c29ab302}{Chat\+Message}} (const std\+::string \&\mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}}, const std\+::string \&\mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}})
+\begin{DoxyCompactList}\small\item\em Constructs a message with sender and content. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classChatMessage_ab00bd8bc62e4555470304fe7ad6c6b59}{Chat\+Message}} (const std\+::string \&\mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}}, const std\+::string \&\mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}}, const std\+::string \&\mbox{\hyperlink{classChatMessage_a259793d491cb7ddf027ac90b7ede4521}{timestamp}})
+\begin{DoxyCompactList}\small\item\em Constructs a message with sender, content, and timestamp. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classChatMessage_acb51223acf5d70ee7d90d57973ec046d}{Chat\+Message}} (const std\+::string \&\mbox{\hyperlink{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}{sender}}, const std\+::string \&\mbox{\hyperlink{classChatMessage_a024f76397d952fb390b76ed10164cef0}{room\+ID}}, const std\+::string \&\mbox{\hyperlink{classChatMessage_a73d91c015a029aba1928441650fbc210}{content}}, const std\+::string \&\mbox{\hyperlink{classChatMessage_a259793d491cb7ddf027ac90b7ede4521}{timestamp}})
+\begin{DoxyCompactList}\small\item\em Constructs a message with full metadata. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classChatMessage_a70adc47cd2032f21cfe61e91a5a42563}{format}} () const
+\begin{DoxyCompactList}\small\item\em Formats the message for display in the chat window. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classChatMessage_a15ecbcfc3bcf094e7173381c3796e1b6}{has\+Valid\+Sender}} () const
+\begin{DoxyCompactList}\small\item\em Checks whether the message has a valid sender. \end{DoxyCompactList}\item 
+nlohmann\+::json \mbox{\hyperlink{classChatMessage_a283c7dd997f6fc479db758b48e7e3aa1}{to\+Json}} () const
+\begin{DoxyCompactList}\small\item\em Converts the message into a JSON object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static std\+::string \mbox{\hyperlink{classChatMessage_a4901da3e1e18e52f45b1945563dc0086}{get\+Current\+Timestamp}} ()
+\begin{DoxyCompactList}\small\item\em Generates a timestamp string for the current system time. \end{DoxyCompactList}\item 
+static \mbox{\hyperlink{classChatMessage}{Chat\+Message}} \mbox{\hyperlink{classChatMessage_a831921b10b831213a9fa7b8b56581336}{from\+Json}} (const nlohmann\+::json \&j)
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classChatMessage}{Chat\+Message} from a JSON object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047}\label{classChatMessage_ab906b447473dfbf4f8449e73fa0f1047} 
+std\+::string {\bfseries sender}
+\begin{DoxyCompactList}\small\item\em The username of the message sender. \end{DoxyCompactList}\item 
+\Hypertarget{classChatMessage_a024f76397d952fb390b76ed10164cef0}\label{classChatMessage_a024f76397d952fb390b76ed10164cef0} 
+std\+::string {\bfseries room\+ID}
+\begin{DoxyCompactList}\small\item\em The room in which the message was sent. \end{DoxyCompactList}\item 
+\Hypertarget{classChatMessage_a73d91c015a029aba1928441650fbc210}\label{classChatMessage_a73d91c015a029aba1928441650fbc210} 
+std\+::string {\bfseries content}
+\begin{DoxyCompactList}\small\item\em The text content of the message. \end{DoxyCompactList}\item 
+\Hypertarget{classChatMessage_a259793d491cb7ddf027ac90b7ede4521}\label{classChatMessage_a259793d491cb7ddf027ac90b7ede4521} 
+std\+::string {\bfseries timestamp}
+\begin{DoxyCompactList}\small\item\em Timestamp of when the message was created. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a single chat message with metadata. 
+
+A \doxylink{classChatMessage}{Chat\+Message} contains the sender name, room identifier, message content, and timestamp. It supports formatting for display and JSON serialization for communication with the backend. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classChatMessage_a27d23d4a67ae1e0ba57dd2c2c29ab302}\label{classChatMessage_a27d23d4a67ae1e0ba57dd2c2c29ab302} 
+\index{ChatMessage@{ChatMessage}!ChatMessage@{ChatMessage}}
+\index{ChatMessage@{ChatMessage}!ChatMessage@{ChatMessage}}
+\doxysubsubsection{\texorpdfstring{ChatMessage()}{ChatMessage()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily Chat\+Message\+::\+Chat\+Message (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{sender,  }\item[{const std\+::string \&}]{content }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a message with sender and content. 
+
+Automatically assigns the current timestamp.
+
+
+\begin{DoxyParams}{Parameters}
+{\em sender} & The sender\textquotesingle{}s username. \\
+\hline
+{\em content} & The message content. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classChatMessage_ab00bd8bc62e4555470304fe7ad6c6b59}\label{classChatMessage_ab00bd8bc62e4555470304fe7ad6c6b59} 
+\index{ChatMessage@{ChatMessage}!ChatMessage@{ChatMessage}}
+\index{ChatMessage@{ChatMessage}!ChatMessage@{ChatMessage}}
+\doxysubsubsection{\texorpdfstring{ChatMessage()}{ChatMessage()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily Chat\+Message\+::\+Chat\+Message (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{sender,  }\item[{const std\+::string \&}]{content,  }\item[{const std\+::string \&}]{timestamp }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a message with sender, content, and timestamp. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sender} & The sender\textquotesingle{}s username. \\
+\hline
+{\em content} & The message content. \\
+\hline
+{\em timestamp} & The timestamp string. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classChatMessage_acb51223acf5d70ee7d90d57973ec046d}\label{classChatMessage_acb51223acf5d70ee7d90d57973ec046d} 
+\index{ChatMessage@{ChatMessage}!ChatMessage@{ChatMessage}}
+\index{ChatMessage@{ChatMessage}!ChatMessage@{ChatMessage}}
+\doxysubsubsection{\texorpdfstring{ChatMessage()}{ChatMessage()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily Chat\+Message\+::\+Chat\+Message (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{sender,  }\item[{const std\+::string \&}]{room\+ID,  }\item[{const std\+::string \&}]{content,  }\item[{const std\+::string \&}]{timestamp }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a message with full metadata. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sender} & The sender\textquotesingle{}s username. \\
+\hline
+{\em room\+ID} & The room identifier. \\
+\hline
+{\em content} & The message content. \\
+\hline
+{\em timestamp} & The timestamp string. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classChatMessage_a70adc47cd2032f21cfe61e91a5a42563}\label{classChatMessage_a70adc47cd2032f21cfe61e91a5a42563} 
+\index{ChatMessage@{ChatMessage}!format@{format}}
+\index{format@{format}!ChatMessage@{ChatMessage}}
+\doxysubsubsection{\texorpdfstring{format()}{format()}}
+{\footnotesize\ttfamily std\+::string Chat\+Message\+::format (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Formats the message for display in the chat window. 
+
+\begin{DoxyReturn}{Returns}
+A formatted string containing timestamp, sender, and content. 
+\end{DoxyReturn}
+\Hypertarget{classChatMessage_a831921b10b831213a9fa7b8b56581336}\label{classChatMessage_a831921b10b831213a9fa7b8b56581336} 
+\index{ChatMessage@{ChatMessage}!fromJson@{fromJson}}
+\index{fromJson@{fromJson}!ChatMessage@{ChatMessage}}
+\doxysubsubsection{\texorpdfstring{fromJson()}{fromJson()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{classChatMessage}{Chat\+Message}} Chat\+Message\+::from\+Json (\begin{DoxyParamCaption}\item[{const nlohmann\+::json \&}]{j }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Constructs a \doxylink{classChatMessage}{Chat\+Message} from a JSON object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & The JSON object containing message fields. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A \doxylink{classChatMessage}{Chat\+Message} constructed from the JSON data. 
+\end{DoxyReturn}
+\Hypertarget{classChatMessage_a4901da3e1e18e52f45b1945563dc0086}\label{classChatMessage_a4901da3e1e18e52f45b1945563dc0086} 
+\index{ChatMessage@{ChatMessage}!getCurrentTimestamp@{getCurrentTimestamp}}
+\index{getCurrentTimestamp@{getCurrentTimestamp}!ChatMessage@{ChatMessage}}
+\doxysubsubsection{\texorpdfstring{getCurrentTimestamp()}{getCurrentTimestamp()}}
+{\footnotesize\ttfamily static std\+::string Chat\+Message\+::get\+Current\+Timestamp (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Generates a timestamp string for the current system time. 
+
+\begin{DoxyReturn}{Returns}
+A formatted timestamp string (YYYY-\/\+MM-\/\+DD HH\+:\+MM\+:SS). 
+\end{DoxyReturn}
+\Hypertarget{classChatMessage_a15ecbcfc3bcf094e7173381c3796e1b6}\label{classChatMessage_a15ecbcfc3bcf094e7173381c3796e1b6} 
+\index{ChatMessage@{ChatMessage}!hasValidSender@{hasValidSender}}
+\index{hasValidSender@{hasValidSender}!ChatMessage@{ChatMessage}}
+\doxysubsubsection{\texorpdfstring{hasValidSender()}{hasValidSender()}}
+{\footnotesize\ttfamily bool Chat\+Message\+::has\+Valid\+Sender (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Checks whether the message has a valid sender. 
+
+\begin{DoxyReturn}{Returns}
+True if the sender field is non-\/empty. 
+\end{DoxyReturn}
+\Hypertarget{classChatMessage_a283c7dd997f6fc479db758b48e7e3aa1}\label{classChatMessage_a283c7dd997f6fc479db758b48e7e3aa1} 
+\index{ChatMessage@{ChatMessage}!toJson@{toJson}}
+\index{toJson@{toJson}!ChatMessage@{ChatMessage}}
+\doxysubsubsection{\texorpdfstring{toJson()}{toJson()}}
+{\footnotesize\ttfamily nlohmann\+::json Chat\+Message\+::to\+Json (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Converts the message into a JSON object. 
+
+\begin{DoxyReturn}{Returns}
+A JSON representation of the message. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+backend/src/\mbox{\hyperlink{ChatMessage_8h}{Chat\+Message.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,30 @@
+\doxysection{Client\+Event Struct Reference}
+\hypertarget{structClientEvent}{}\label{structClientEvent}\index{ClientEvent@{ClientEvent}}
+
+
+Represents a single event emitted by the backend.  
+
+
+
+
+{\ttfamily \#include $<$Client\+Event.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structClientEvent_ad0d2dd4031072367c3bec8296c43db8e}\label{structClientEvent_ad0d2dd4031072367c3bec8296c43db8e} 
+std\+::string {\bfseries type}
+\begin{DoxyCompactList}\small\item\em The event type identifier. \end{DoxyCompactList}\item 
+\Hypertarget{structClientEvent_adfa5ff1649a6e8fd7919b58ba9559f91}\label{structClientEvent_adfa5ff1649a6e8fd7919b58ba9559f91} 
+nlohmann\+::json {\bfseries data}
+\begin{DoxyCompactList}\small\item\em JSON payload containing event-\/specific fields. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a single event emitted by the backend. 
+
+Each event contains a type string and a JSON object with event-\/specific data. Events are passed through \doxylink{classEventQueue}{Event\+Queue} and processed by the UI. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+backend/src/\mbox{\hyperlink{ClientEvent_8h}{Client\+Event.\+h}}\end{DoxyCompactItemize}

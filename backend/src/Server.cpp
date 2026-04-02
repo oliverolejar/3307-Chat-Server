@@ -1,3 +1,15 @@
+/**
+ * @file Server.cpp
+ * @brief Implements the Server class for managing client connections and routing messages.
+ * 
+ * This file contains the implementation of the Server class,
+ * including socket setup, IPv4/IPv6 handling, the main accept loop,
+ * and per-client message processing. It delegates room and user management
+ * to ServerState.
+ * 
+ * @author Gian Repaso
+ */
+
 #include "Server.h"
 
 #include <iostream>

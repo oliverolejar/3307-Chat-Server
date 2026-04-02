@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['loginframe_0',['LoginFrame',['../classLoginFrame.html',1,'']]]
+  ['eventqueue_0',['EventQueue',['../classEventQueue.html',1,'']]]
 ];

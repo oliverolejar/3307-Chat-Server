@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['sendbutton_0',['sendButton',['../classChatFrame.html#a2c7c8b18c85faf1f9a96f9cb7f5c62b9',1,'ChatFrame']]],
+  ['sender_1',['sender',['../classChatMessage.html#ab906b447473dfbf4f8449e73fa0f1047',1,'ChatMessage']]],
+  ['senderror_2',['sendError',['../classServer.html#a9cc7171b5e38b53e1e70df606ce27940',1,'Server']]],
+  ['sendmessage_3',['sendMessage',['../classClientCore.html#a4999f21d97e8e3cbcf58d33a05b6b4f4',1,'ClientCore']]],
+  ['sendpacket_4',['sendPacket',['../classClientConnection.html#a6d216f012dfe190e2ba7eb2ec3fa4101',1,'ClientConnection']]],
+  ['serialize_5',['serialize',['../classPacket.html#a77d217699e50e268212ee90c0c98b1fb',1,'Packet']]],
+  ['server_6',['server',['../classServer.html',1,'Server'],['../classServer.html#a7d1fe6ba5f0fe9190a4f039662ea0e85',1,'Server::Server()']]],
+  ['server_2ecpp_7',['Server.cpp',['../Server_8cpp.html',1,'']]],
+  ['server_2eh_8',['Server.h',['../Server_8h.html',1,'']]],
+  ['server_5ffd_5f_9',['server_fd_',['../classServer.html#a566cd5dd4c0933fb6132706cd12af23b',1,'Server']]],
+  ['serverinput_10',['serverInput',['../classLoginFrame.html#ad59698f0d430da9c95788b4d56a0ccd0',1,'LoginFrame']]],
+  ['serverstate_11',['serverstate',['../classServerState.html',1,'ServerState'],['../classServerState.html#a1e39d62fb2563a3cc4be478cc5013231',1,'ServerState::ServerState()']]],
+  ['serverstate_2ecpp_12',['ServerState.cpp',['../ServerState_8cpp.html',1,'']]],
+  ['serverstate_2eh_13',['ServerState.h',['../ServerState_8h.html',1,'']]],
+  ['serverstate_5f_14',['serverState_',['../classServer.html#a0179ba6c593fbfa79730bf4d2f3e7d5c',1,'Server']]],
+  ['setconnectingstate_15',['SetConnectingState',['../classLoginFrame.html#ad6ee421d2d56aa3ff6074dcd734879b5',1,'LoginFrame']]],
+  ['setroom_16',['SetRoom',['../classChatFrame.html#a1b0b24cbde7635ca3e1acb7954846338',1,'ChatFrame']]],
+  ['socket_17',['socket',['../classClientCore.html#ab840207653477acf9a72b01de9572643',1,'ClientCore']]],
+  ['socket_5ffd_18',['socket_fd',['../classClientConnection.html#a448b0bf6914f808d98daa13325e25391',1,'ClientConnection']]],
+  ['start_19',['start',['../classClientCore.html#a3405129a5a6b58d3673eb3ec9f9fe24e',1,'ClientCore::start()'],['../classServer.html#acec935535d1d5b58d95cf24678eac014',1,'Server::start()']]],
+  ['statuslabel_20',['statusLabel',['../classLoginFrame.html#a58447050cdd9876448241cf17fdb67de',1,'LoginFrame']]],
+  ['stop_21',['stop',['../classClientCore.html#a003b0c709d5b7157b5c0a1d5081aab5b',1,'ClientCore::stop()'],['../classServer.html#a07c45a7e101a3926d8f9685c3c5d14e4',1,'Server::stop()']]],
+  ['success_22',['success',['../structUserManager_1_1ValidationResult.html#a60ca3985f0e99cf572af80f672145e2e',1,'UserManager::ValidationResult']]]
+];

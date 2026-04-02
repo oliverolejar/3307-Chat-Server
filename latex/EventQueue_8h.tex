@@ -1,0 +1,29 @@
+\doxysection{backend/src/\+Event\+Queue.h File Reference}
+\hypertarget{EventQueue_8h}{}\label{EventQueue_8h}\index{backend/src/EventQueue.h@{backend/src/EventQueue.h}}
+
+
+Declares the \doxylink{classEventQueue}{Event\+Queue} class used for thread-\/safe event handling.  
+
+
+{\ttfamily \#include $<$queue$>$}\newline
+{\ttfamily \#include $<$mutex$>$}\newline
+{\ttfamily \#include "{}Client\+Event.\+h"{}}\newline
+Include dependency graph for Event\+Queue.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classEventQueue}{Event\+Queue}}
+\begin{DoxyCompactList}\small\item\em A thread-\/safe queue for storing and retrieving \doxylink{structClientEvent}{Client\+Event} objects. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declares the \doxylink{classEventQueue}{Event\+Queue} class used for thread-\/safe event handling. 
+
+\doxylink{classEventQueue}{Event\+Queue} provides a simple thread-\/safe FIFO queue for \doxylink{structClientEvent}{Client\+Event} objects. It is used by \doxylink{classClientCore}{Client\+Core} to push events from the networking thread and by the UI (e.\+g. \doxylink{classChatFrame}{Chat\+Frame}) to retrieve and process them safely.
+
+\begin{DoxyAuthor}{Author}
+Oliver Olejar 
+\end{DoxyAuthor}

@@ -1,0 +1,32 @@
+\doxysection{backend/src/\+Chat\+Message.h File Reference}
+\hypertarget{ChatMessage_8h}{}\label{ChatMessage_8h}\index{backend/src/ChatMessage.h@{backend/src/ChatMessage.h}}
+
+
+Defines the \doxylink{classChatMessage}{Chat\+Message} class used to represent chat messages.  
+
+
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$chrono$>$}\newline
+{\ttfamily \#include $<$ctime$>$}\newline
+{\ttfamily \#include $<$iomanip$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+Include dependency graph for Chat\+Message.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classChatMessage}{Chat\+Message}}
+\begin{DoxyCompactList}\small\item\em Represents a single chat message with metadata. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines the \doxylink{classChatMessage}{Chat\+Message} class used to represent chat messages. 
+
+\doxylink{classChatMessage}{Chat\+Message} stores the sender, room ID, message content, and timestamp associated with a chat message. It provides helper functions for formatting messages for display, generating timestamps, and converting to/from JSON.
+
+\begin{DoxyAuthor}{Authors}
+Jinil Desai 
+\end{DoxyAuthor}

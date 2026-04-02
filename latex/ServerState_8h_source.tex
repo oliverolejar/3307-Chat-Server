@@ -1,0 +1,57 @@
+\doxysection{Server\+State.\+h}
+\hypertarget{ServerState_8h_source}{}\label{ServerState_8h_source}\index{backend/src/ServerState.h@{backend/src/ServerState.h}}
+\mbox{\hyperlink{ServerState_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#ifndef\ SERVER\_STATE\_H}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ SERVER\_STATE\_H}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <unordered\_set>}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <mutex>}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{UserManager_8h}{UserManager.h}}"{}}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ClientConnection_8h}{ClientConnection.h}}"{}}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Packet_8h}{Packet.h}}"{}}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00036\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classServerState}{ServerState}}\ \{}
+\DoxyCodeLine{00037\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{classServerState_a1e39d62fb2563a3cc4be478cc5013231}{ServerState}}();}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00053\ \ \ \ \ \mbox{\hyperlink{structUserManager_1_1ValidationResult}{UserManager::ValidationResult}}\ \mbox{\hyperlink{classServerState_a6f6c661cf868cbe194f2d8fc19508fad}{addClient}}(}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ username,}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::shared\_ptr<ClientConnection>\&\ conn}
+\DoxyCodeLine{00056\ \ \ \ \ );}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServerState_a2654b3496e166a2ea7d8104b44f25865}{removeClient}}(\textcolor{keyword}{const}\ std::string\&\ username);}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServerState_ad14085e84126e8666b16817586abb34e}{broadcast}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classPacket}{Packet}}\&\ packet);}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServerState_a61e4828dd3879dffc1eeb6a124546be2}{broadcastToRoom}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classPacket}{Packet}}\&\ packet,\ \textcolor{keyword}{const}\ std::string\&\ roomID);}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServerState_a4246c6bc492cc8e9fd12ebcafb24da56}{broadcastOnlineUsers}}();}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classServerState_ab3694930678805716a5df412e29b8340}{addRoom}}(\textcolor{keyword}{const}\ std::string\&\ roomID);}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classServerState_a0763c5048c82f44f9a00ffbbc73591db}{removeRoom}}(\textcolor{keyword}{const}\ std::string\&\ roomID);}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00107\ \ \ \ \ std::vector<std::string>\ \mbox{\hyperlink{classServerState_a41f5b3d4b8adc7a4e4375ac670304c88}{getRoomList}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServerState_acb9c3a84bc85475d4cbcd0caeead45a1}{moveClientsFromRoom}}(\textcolor{keyword}{const}\ std::string\&\ fromRoom,\ \textcolor{keyword}{const}\ std::string\&\ toRoom);}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00124\ \ \ \ \ std::shared\_ptr<ClientConnection>\ \mbox{\hyperlink{classServerState_ae299086d79de850f20ecd095892e02dc}{getClient}}(\textcolor{keyword}{const}\ std::string\&\ username)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00125\ \ \ \ \ }
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classServerState_a819d6e693c5a767a07ac4eba212cc6a7}{getClientCount}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keyword}{mutable}\ std::mutex\ \mbox{\hyperlink{classServerState_aa236ce44e1cdcb0563c8e07df878365b}{mutex\_}};\ \ }
+\DoxyCodeLine{00133\ \ \ \ \ std::unordered\_map<std::string,\ std::shared\_ptr<ClientConnection>>\ \mbox{\hyperlink{classServerState_a85f88005f770e5f75fa89e8d5bf20143}{clients\_}};\ \ \ \ }
+\DoxyCodeLine{00134\ \ \ \ \ std::unordered\_set<std::string>\ \mbox{\hyperlink{classServerState_a353039b8472df0a908fa843fa1dd7a97}{rooms\_}};\ }
+\DoxyCodeLine{00135\ \ \ \ \ \mbox{\hyperlink{classUserManager}{UserManager}}\ \mbox{\hyperlink{classServerState_a14f70321d63f22917eebae31b8bbd435}{userManager\_}};\ \ \ }
+\DoxyCodeLine{00136\ \};}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

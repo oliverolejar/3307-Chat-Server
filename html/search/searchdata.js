@@ -1,10 +1,11 @@
 var indexSectionsWithContent =
 {
-  0: "cilmopsu",
-  1: "clm",
-  2: "l",
-  3: "los",
-  4: "ilpsu"
+  0: "abcdefghijlmnoprstuv~",
+  1: "celmpsuv",
+  2: "celmpsu",
+  3: "abcdefghijlmoprstuv~",
+  4: "abcdeilmnoprstu",
+  5: "i"
 };
 
 var indexSectionNames =
@@ -13,7 +14,8 @@ var indexSectionNames =
   1: "classes",
   2: "files",
   3: "functions",
-  4: "variables"
+  4: "variables",
+  5: "enumvalues"
 };
 
 var indexSectionLabels =
@@ -22,6 +24,7 @@ var indexSectionLabels =
   1: "Classes",
   2: "Files",
   3: "Functions",
-  4: "Variables"
+  4: "Variables",
+  5: "Enumerator"
 };
 

@@ -1,0 +1,131 @@
+\doxysection{Server Class Reference}
+\hypertarget{classServer}{}\label{classServer}\index{Server@{Server}}
+
+
+A TCP server that accepts clients and routes chat messages.  
+
+
+
+
+{\ttfamily \#include $<$Server.\+h$>$}
+
+
+
+Collaboration diagram for Server\+:
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classServer_a7d1fe6ba5f0fe9190a4f039662ea0e85}{Server}} (int port)
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classServer}{Server} bound to a specific port. \end{DoxyCompactList}\item 
+\Hypertarget{classServer_a4b3aa2579cb1c8cd1d069582c14d0fa6}\label{classServer_a4b3aa2579cb1c8cd1d069582c14d0fa6} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Server} ()
+\begin{DoxyCompactList}\small\item\em Destructor that stops the server and releases resources. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classServer_acec935535d1d5b58d95cf24678eac014}{start}} ()
+\begin{DoxyCompactList}\small\item\em Starts the server and begins accepting client connections. \end{DoxyCompactList}\item 
+\Hypertarget{classServer_a07c45a7e101a3926d8f9685c3c5d14e4}\label{classServer_a07c45a7e101a3926d8f9685c3c5d14e4} 
+void {\bfseries stop} ()
+\begin{DoxyCompactList}\small\item\em Stops the server and closes the listening socket. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classServer_adee5d9c59e9d2df6043fc89dca374e69}{handle\+Client}} (std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classClientConnection}{Client\+Connection}} $>$ client)
+\begin{DoxyCompactList}\small\item\em Handles communication with a single connected client. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classServer_a9cc7171b5e38b53e1e70df606ce27940}{send\+Error}} (const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classClientConnection}{Client\+Connection}} $>$ \&client, const std\+::string \&message)
+\begin{DoxyCompactList}\small\item\em Sends an error packet to a client. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classServer_afae16357ea27fbd44c37e63cc9481c13}\label{classServer_afae16357ea27fbd44c37e63cc9481c13} 
+int {\bfseries port\+\_\+}
+\begin{DoxyCompactList}\small\item\em Port number the server listens on. \end{DoxyCompactList}\item 
+\Hypertarget{classServer_a566cd5dd4c0933fb6132706cd12af23b}\label{classServer_a566cd5dd4c0933fb6132706cd12af23b} 
+int {\bfseries server\+\_\+fd\+\_\+}
+\begin{DoxyCompactList}\small\item\em File descriptor for the listening socket. \end{DoxyCompactList}\item 
+\Hypertarget{classServer_a4b5e7db7ced5dc4a2bb9e3900d9c8c03}\label{classServer_a4b5e7db7ced5dc4a2bb9e3900d9c8c03} 
+std\+::atomic$<$ bool $>$ {\bfseries running\+\_\+}
+\begin{DoxyCompactList}\small\item\em Indicates whether the server is running. \end{DoxyCompactList}\item 
+\Hypertarget{classServer_a0179ba6c593fbfa79730bf4d2f3e7d5c}\label{classServer_a0179ba6c593fbfa79730bf4d2f3e7d5c} 
+\mbox{\hyperlink{classServerState}{Server\+State}} {\bfseries server\+State\+\_\+}
+\begin{DoxyCompactList}\small\item\em Manages clients, rooms, and message routing. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A TCP server that accepts clients and routes chat messages. 
+
+The \doxylink{classServer}{Server} class listens on a specified port, accepts incoming client connections, and spawns a thread for each client. It uses \doxylink{classServerState}{Server\+State} to manage authentication, room membership, and message broadcasting. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classServer_a7d1fe6ba5f0fe9190a4f039662ea0e85}\label{classServer_a7d1fe6ba5f0fe9190a4f039662ea0e85} 
+\index{Server@{Server}!Server@{Server}}
+\index{Server@{Server}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{Server()}{Server()}}
+{\footnotesize\ttfamily Server\+::\+Server (\begin{DoxyParamCaption}\item[{int}]{port }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Constructs a \doxylink{classServer}{Server} bound to a specific port. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & The port number to listen on. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classServer_adee5d9c59e9d2df6043fc89dca374e69}\label{classServer_adee5d9c59e9d2df6043fc89dca374e69} 
+\index{Server@{Server}!handleClient@{handleClient}}
+\index{handleClient@{handleClient}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{handleClient()}{handleClient()}}
+{\footnotesize\ttfamily void Server\+::handle\+Client (\begin{DoxyParamCaption}\item[{std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classClientConnection}{Client\+Connection}} $>$}]{client }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles communication with a single connected client. 
+
+Reads incoming packets, processes commands (login, message, room actions), and sends appropriate responses. Disconnects the client on error.
+
+
+\begin{DoxyParams}{Parameters}
+{\em client} & Shared pointer to the connected \doxylink{classClientConnection}{Client\+Connection}. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classServer_a9cc7171b5e38b53e1e70df606ce27940}\label{classServer_a9cc7171b5e38b53e1e70df606ce27940} 
+\index{Server@{Server}!sendError@{sendError}}
+\index{sendError@{sendError}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{sendError()}{sendError()}}
+{\footnotesize\ttfamily void Server\+::send\+Error (\begin{DoxyParamCaption}\item[{const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classClientConnection}{Client\+Connection}} $>$ \&}]{client,  }\item[{const std\+::string \&}]{message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Sends an error packet to a client. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client} & The client to send the error to. \\
+\hline
+{\em message} & The error message to include in the packet. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classServer_acec935535d1d5b58d95cf24678eac014}\label{classServer_acec935535d1d5b58d95cf24678eac014} 
+\index{Server@{Server}!start@{start}}
+\index{start@{start}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{start()}{start()}}
+{\footnotesize\ttfamily bool Server\+::start (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Starts the server and begins accepting client connections. 
+
+Creates a socket (IPv6 dual-\/stack when supported), binds to the port, listens for incoming connections, and enters the main accept loop.
+
+\begin{DoxyReturn}{Returns}
+True if the server started successfully, false otherwise. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+backend/src/\mbox{\hyperlink{Server_8h}{Server.\+h}}\item 
+backend/src/\mbox{\hyperlink{Server_8cpp}{Server.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,28 @@
+\doxysection{backend/src/\+Server.cpp File Reference}
+\hypertarget{Server_8cpp}{}\label{Server_8cpp}\index{backend/src/Server.cpp@{backend/src/Server.cpp}}
+
+
+Implements the \doxylink{classServer}{Server} class for managing client connections and routing messages.  
+
+
+{\ttfamily \#include "{}Server.\+h"{}}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$stdexcept$>$}\newline
+Include dependency graph for Server.\+cpp\+:
+% FIG 0
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{Server_8cpp_a0ddf1224851353fc92bfbff6f499fa97}\label{Server_8cpp_a0ddf1224851353fc92bfbff6f499fa97} 
+int {\bfseries main} (int argc, char \texorpdfstring{$\ast$}{*}argv\mbox{[}$\,$\mbox{]})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implements the \doxylink{classServer}{Server} class for managing client connections and routing messages. 
+
+This file contains the implementation of the \doxylink{classServer}{Server} class, including socket setup, IPv4/\+IPv6 handling, the main accept loop, and per-\/client message processing. It delegates room and user management to \doxylink{classServerState}{Server\+State}.
+
+\begin{DoxyAuthor}{Author}
+Gian Repaso 
+\end{DoxyAuthor}

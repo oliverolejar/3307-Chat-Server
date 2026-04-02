@@ -78,6 +78,11 @@ $(function() {
   <div class="headertitle"><div class="title">ChatFrame Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>A wxFrame that provides the main chat interface for the messaging client.  
+ <a href="classChatFrame.html#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="ChatFrame_8h_source.html">ChatFrame.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for ChatFrame:</div>
 <div class="dyncontent">
@@ -91,32 +96,41 @@ Collaboration diagram for ChatFrame:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a631db307cfc0b0a0a608d740a5967c13" id="r_a631db307cfc0b0a0a608d740a5967c13"><td class="memItemLeft" align="right" valign="top"><a id="a631db307cfc0b0a0a608d740a5967c13" name="a631db307cfc0b0a0a608d740a5967c13"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>ChatFrame</b> (const wxString &amp;title, ClientCore *core=nullptr)</td></tr>
+<tr class="memitem:a631db307cfc0b0a0a608d740a5967c13" id="r_a631db307cfc0b0a0a608d740a5967c13"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classChatFrame.html#a631db307cfc0b0a0a608d740a5967c13">ChatFrame</a> (const wxString &amp;title, <a class="el" href="classClientCore.html">ClientCore</a> *core=nullptr)</td></tr>
+<tr class="memdesc:a631db307cfc0b0a0a608d740a5967c13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the chat window.  <br /></td></tr>
 <tr class="separator:a631db307cfc0b0a0a608d740a5967c13"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6b0dc7866bc9abc09adeb1caccfbe0ca" id="r_a6b0dc7866bc9abc09adeb1caccfbe0ca"><td class="memItemLeft" align="right" valign="top"><a id="a6b0dc7866bc9abc09adeb1caccfbe0ca" name="a6b0dc7866bc9abc09adeb1caccfbe0ca"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>AppendMessage</b> (const ChatMessage &amp;message)</td></tr>
+<tr class="memitem:a6b0dc7866bc9abc09adeb1caccfbe0ca" id="r_a6b0dc7866bc9abc09adeb1caccfbe0ca"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classChatFrame.html#a6b0dc7866bc9abc09adeb1caccfbe0ca">AppendMessage</a> (const <a class="el" href="classChatMessage.html">ChatMessage</a> &amp;message)</td></tr>
+<tr class="memdesc:a6b0dc7866bc9abc09adeb1caccfbe0ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a formatted chat message to the message view.  <br /></td></tr>
 <tr class="separator:a6b0dc7866bc9abc09adeb1caccfbe0ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1b0b24cbde7635ca3e1acb7954846338" id="r_a1b0b24cbde7635ca3e1acb7954846338"><td class="memItemLeft" align="right" valign="top"><a id="a1b0b24cbde7635ca3e1acb7954846338" name="a1b0b24cbde7635ca3e1acb7954846338"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>SetRoom</b> (const wxString &amp;roomName)</td></tr>
+<tr class="memitem:a1b0b24cbde7635ca3e1acb7954846338" id="r_a1b0b24cbde7635ca3e1acb7954846338"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classChatFrame.html#a1b0b24cbde7635ca3e1acb7954846338">SetRoom</a> (const wxString &amp;roomName)</td></tr>
+<tr class="memdesc:a1b0b24cbde7635ca3e1acb7954846338"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the displayed room name.  <br /></td></tr>
 <tr class="separator:a1b0b24cbde7635ca3e1acb7954846338"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a521de0a0fe124de73056030042094ebe" id="r_a521de0a0fe124de73056030042094ebe"><td class="memItemLeft" align="right" valign="top"><a id="a521de0a0fe124de73056030042094ebe" name="a521de0a0fe124de73056030042094ebe"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>UpdateOnlineUsers</b> (const std::vector&lt; std::string &gt; &amp;users)</td></tr>
+<tr class="memitem:a521de0a0fe124de73056030042094ebe" id="r_a521de0a0fe124de73056030042094ebe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classChatFrame.html#a521de0a0fe124de73056030042094ebe">UpdateOnlineUsers</a> (const std::vector&lt; std::string &gt; &amp;users)</td></tr>
+<tr class="memdesc:a521de0a0fe124de73056030042094ebe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the list of online users.  <br /></td></tr>
 <tr class="separator:a521de0a0fe124de73056030042094ebe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:aed23b1189f92d09c036ac7a407bcfcb8" id="r_aed23b1189f92d09c036ac7a407bcfcb8"><td class="memItemLeft" align="right" valign="top"><a id="aed23b1189f92d09c036ac7a407bcfcb8" name="aed23b1189f92d09c036ac7a407bcfcb8"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>OnSend</b> (wxCommandEvent &amp;event)</td></tr>
+<tr class="memitem:aed23b1189f92d09c036ac7a407bcfcb8" id="r_aed23b1189f92d09c036ac7a407bcfcb8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classChatFrame.html#aed23b1189f92d09c036ac7a407bcfcb8">OnSend</a> (wxCommandEvent &amp;event)</td></tr>
+<tr class="memdesc:aed23b1189f92d09c036ac7a407bcfcb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles the send button click or Enter key event.  <br /></td></tr>
 <tr class="separator:aed23b1189f92d09c036ac7a407bcfcb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6bca5f08485d62fe0f58a853b587096d" id="r_a6bca5f08485d62fe0f58a853b587096d"><td class="memItemLeft" align="right" valign="top"><a id="a6bca5f08485d62fe0f58a853b587096d" name="a6bca5f08485d62fe0f58a853b587096d"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>OnInputChanged</b> (wxCommandEvent &amp;event)</td></tr>
+<tr class="memitem:a6bca5f08485d62fe0f58a853b587096d" id="r_a6bca5f08485d62fe0f58a853b587096d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classChatFrame.html#a6bca5f08485d62fe0f58a853b587096d">OnInputChanged</a> (wxCommandEvent &amp;event)</td></tr>
+<tr class="memdesc:a6bca5f08485d62fe0f58a853b587096d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables or disables the send button based on input text.  <br /></td></tr>
 <tr class="separator:a6bca5f08485d62fe0f58a853b587096d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae9c54b5085e4ace012c9042769ebfca1" id="r_ae9c54b5085e4ace012c9042769ebfca1"><td class="memItemLeft" align="right" valign="top"><a id="ae9c54b5085e4ace012c9042769ebfca1" name="ae9c54b5085e4ace012c9042769ebfca1"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>OnTimer</b> (wxTimerEvent &amp;event)</td></tr>
+<tr class="memitem:af6f1f448ad625ef3fa6ea342c35bea1a" id="r_af6f1f448ad625ef3fa6ea342c35bea1a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classChatFrame.html#af6f1f448ad625ef3fa6ea342c35bea1a">OnRoomSelected</a> (wxCommandEvent &amp;event)</td></tr>
+<tr class="memdesc:af6f1f448ad625ef3fa6ea342c35bea1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles selection changes in the room list.  <br /></td></tr>
+<tr class="separator:af6f1f448ad625ef3fa6ea342c35bea1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa989e3e3363be54ec1604e34275f79e7" id="r_aa989e3e3363be54ec1604e34275f79e7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classChatFrame.html#aa989e3e3363be54ec1604e34275f79e7">OnCreateRoom</a> (wxCommandEvent &amp;event)</td></tr>
+<tr class="memdesc:aa989e3e3363be54ec1604e34275f79e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles creation of a new chat room.  <br /></td></tr>
+<tr class="separator:aa989e3e3363be54ec1604e34275f79e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af55793912db566bb4391a603713978b5" id="r_af55793912db566bb4391a603713978b5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classChatFrame.html#af55793912db566bb4391a603713978b5">OnDeleteRoom</a> (wxCommandEvent &amp;event)</td></tr>
+<tr class="memdesc:af55793912db566bb4391a603713978b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles deletion of the selected chat room.  <br /></td></tr>
+<tr class="separator:af55793912db566bb4391a603713978b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9c54b5085e4ace012c9042769ebfca1" id="r_ae9c54b5085e4ace012c9042769ebfca1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classChatFrame.html#ae9c54b5085e4ace012c9042769ebfca1">OnTimer</a> (wxTimerEvent &amp;event)</td></tr>
+<tr class="memdesc:ae9c54b5085e4ace012c9042769ebfca1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called periodically by the polling timer to process backend events.  <br /></td></tr>
 <tr class="separator:ae9c54b5085e4ace012c9042769ebfca1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1f289717d0a92c0f4808c18e0a698c02" id="r_a1f289717d0a92c0f4808c18e0a698c02"><td class="memItemLeft" align="right" valign="top"><a id="a1f289717d0a92c0f4808c18e0a698c02" name="a1f289717d0a92c0f4808c18e0a698c02"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>ProcessEvents</b> ()</td></tr>
+<tr class="memitem:a1f289717d0a92c0f4808c18e0a698c02" id="r_a1f289717d0a92c0f4808c18e0a698c02"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classChatFrame.html#a1f289717d0a92c0f4808c18e0a698c02">ProcessEvents</a> ()</td></tr>
+<tr class="memdesc:a1f289717d0a92c0f4808c18e0a698c02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Processes all pending events from the backend event queue.  <br /></td></tr>
 <tr class="separator:a1f289717d0a92c0f4808c18e0a698c02"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a99bade1be36d3c7df8b99160be1259a4" id="r_a99bade1be36d3c7df8b99160be1259a4"><td class="memItemLeft" align="right" valign="top"><a id="a99bade1be36d3c7df8b99160be1259a4" name="a99bade1be36d3c7df8b99160be1259a4"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>wxDECLARE_EVENT_TABLE</b> ()</td></tr>
@@ -126,32 +140,420 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>ProcessEvents</b> ()<
 Private Attributes</h2></td></tr>
 <tr class="memitem:a62cf816c2fd27df40e06484d217c2c2d" id="r_a62cf816c2fd27df40e06484d217c2c2d"><td class="memItemLeft" align="right" valign="top"><a id="a62cf816c2fd27df40e06484d217c2c2d" name="a62cf816c2fd27df40e06484d217c2c2d"></a>
 wxStaticText *&#160;</td><td class="memItemRight" valign="bottom"><b>roomLabel</b></td></tr>
+<tr class="memdesc:a62cf816c2fd27df40e06484d217c2c2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Displays the current room name. <br /></td></tr>
 <tr class="separator:a62cf816c2fd27df40e06484d217c2c2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e3e0f85389dd0baa7bbc942a495ef9e" id="r_a5e3e0f85389dd0baa7bbc942a495ef9e"><td class="memItemLeft" align="right" valign="top"><a id="a5e3e0f85389dd0baa7bbc942a495ef9e" name="a5e3e0f85389dd0baa7bbc942a495ef9e"></a>
+wxStaticText *&#160;</td><td class="memItemRight" valign="bottom"><b>roomsLabel</b></td></tr>
+<tr class="memdesc:a5e3e0f85389dd0baa7bbc942a495ef9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Label for the room list section. <br /></td></tr>
+<tr class="separator:a5e3e0f85389dd0baa7bbc942a495ef9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae6ee98e0121879a535197cc64ab12646" id="r_ae6ee98e0121879a535197cc64ab12646"><td class="memItemLeft" align="right" valign="top"><a id="ae6ee98e0121879a535197cc64ab12646" name="ae6ee98e0121879a535197cc64ab12646"></a>
 wxStaticText *&#160;</td><td class="memItemRight" valign="bottom"><b>usersLabel</b></td></tr>
+<tr class="memdesc:ae6ee98e0121879a535197cc64ab12646"><td class="mdescLeft">&#160;</td><td class="mdescRight">Label for the online users list. <br /></td></tr>
 <tr class="separator:ae6ee98e0121879a535197cc64ab12646"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b3b0145420efda831b59fc280d89019" id="r_a1b3b0145420efda831b59fc280d89019"><td class="memItemLeft" align="right" valign="top"><a id="a1b3b0145420efda831b59fc280d89019" name="a1b3b0145420efda831b59fc280d89019"></a>
+wxListBox *&#160;</td><td class="memItemRight" valign="bottom"><b>roomList</b></td></tr>
+<tr class="memdesc:a1b3b0145420efda831b59fc280d89019"><td class="mdescLeft">&#160;</td><td class="mdescRight">List of available rooms. <br /></td></tr>
+<tr class="separator:a1b3b0145420efda831b59fc280d89019"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab630a267c7b5a4148345d15b5f5c890b" id="r_ab630a267c7b5a4148345d15b5f5c890b"><td class="memItemLeft" align="right" valign="top"><a id="ab630a267c7b5a4148345d15b5f5c890b" name="ab630a267c7b5a4148345d15b5f5c890b"></a>
+wxButton *&#160;</td><td class="memItemRight" valign="bottom"><b>createRoomBtn</b></td></tr>
+<tr class="memdesc:ab630a267c7b5a4148345d15b5f5c890b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Button used to create a new room. <br /></td></tr>
+<tr class="separator:ab630a267c7b5a4148345d15b5f5c890b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6d775aaac23b38d70658865c0034934" id="r_ae6d775aaac23b38d70658865c0034934"><td class="memItemLeft" align="right" valign="top"><a id="ae6d775aaac23b38d70658865c0034934" name="ae6d775aaac23b38d70658865c0034934"></a>
+wxButton *&#160;</td><td class="memItemRight" valign="bottom"><b>deleteRoomBtn</b></td></tr>
+<tr class="memdesc:ae6d775aaac23b38d70658865c0034934"><td class="mdescLeft">&#160;</td><td class="mdescRight">Button used to delete the selected room. <br /></td></tr>
+<tr class="separator:ae6d775aaac23b38d70658865c0034934"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aade6d526764c984c9a6aa5cdb5b8bddb" id="r_aade6d526764c984c9a6aa5cdb5b8bddb"><td class="memItemLeft" align="right" valign="top"><a id="aade6d526764c984c9a6aa5cdb5b8bddb" name="aade6d526764c984c9a6aa5cdb5b8bddb"></a>
 wxTextCtrl *&#160;</td><td class="memItemRight" valign="bottom"><b>messageView</b></td></tr>
+<tr class="memdesc:aade6d526764c984c9a6aa5cdb5b8bddb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read-only text area showing messages. <br /></td></tr>
 <tr class="separator:aade6d526764c984c9a6aa5cdb5b8bddb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acb40efe25d43403e75ddfddc89246ca0" id="r_acb40efe25d43403e75ddfddc89246ca0"><td class="memItemLeft" align="right" valign="top"><a id="acb40efe25d43403e75ddfddc89246ca0" name="acb40efe25d43403e75ddfddc89246ca0"></a>
 wxListBox *&#160;</td><td class="memItemRight" valign="bottom"><b>onlineUsersList</b></td></tr>
+<tr class="memdesc:acb40efe25d43403e75ddfddc89246ca0"><td class="mdescLeft">&#160;</td><td class="mdescRight">List of online users. <br /></td></tr>
 <tr class="separator:acb40efe25d43403e75ddfddc89246ca0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af503805e8f573f0e632786bdf2bb285e" id="r_af503805e8f573f0e632786bdf2bb285e"><td class="memItemLeft" align="right" valign="top"><a id="af503805e8f573f0e632786bdf2bb285e" name="af503805e8f573f0e632786bdf2bb285e"></a>
 wxTextCtrl *&#160;</td><td class="memItemRight" valign="bottom"><b>messageInput</b></td></tr>
+<tr class="memdesc:af503805e8f573f0e632786bdf2bb285e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text field for typing outgoing messages. <br /></td></tr>
 <tr class="separator:af503805e8f573f0e632786bdf2bb285e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2c7c8b18c85faf1f9a96f9cb7f5c62b9" id="r_a2c7c8b18c85faf1f9a96f9cb7f5c62b9"><td class="memItemLeft" align="right" valign="top"><a id="a2c7c8b18c85faf1f9a96f9cb7f5c62b9" name="a2c7c8b18c85faf1f9a96f9cb7f5c62b9"></a>
 wxButton *&#160;</td><td class="memItemRight" valign="bottom"><b>sendButton</b></td></tr>
+<tr class="memdesc:a2c7c8b18c85faf1f9a96f9cb7f5c62b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Button used to send a message. <br /></td></tr>
 <tr class="separator:a2c7c8b18c85faf1f9a96f9cb7f5c62b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af4a82ff4d9458cfa943ce03edf6ac746" id="r_af4a82ff4d9458cfa943ce03edf6ac746"><td class="memItemLeft" align="right" valign="top"><a id="af4a82ff4d9458cfa943ce03edf6ac746" name="af4a82ff4d9458cfa943ce03edf6ac746"></a>
 wxTimer *&#160;</td><td class="memItemRight" valign="bottom"><b>pollTimer</b></td></tr>
+<tr class="memdesc:af4a82ff4d9458cfa943ce03edf6ac746"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timer used to poll backend events. <br /></td></tr>
 <tr class="separator:af4a82ff4d9458cfa943ce03edf6ac746"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a42e604f53c192c635c2bc0149fb9c0a2" id="r_a42e604f53c192c635c2bc0149fb9c0a2"><td class="memItemLeft" align="right" valign="top"><a id="a42e604f53c192c635c2bc0149fb9c0a2" name="a42e604f53c192c635c2bc0149fb9c0a2"></a>
-ClientCore *&#160;</td><td class="memItemRight" valign="bottom"><b>clientCore</b></td></tr>
+<a class="el" href="classClientCore.html">ClientCore</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>clientCore</b></td></tr>
+<tr class="memdesc:a42e604f53c192c635c2bc0149fb9c0a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Backend connection handler. <br /></td></tr>
 <tr class="separator:a42e604f53c192c635c2bc0149fb9c0a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c21ec3f72edfdc34daa14b09d8b6df8" id="r_a8c21ec3f72edfdc34daa14b09d8b6df8"><td class="memItemLeft" align="right" valign="top"><a id="a8c21ec3f72edfdc34daa14b09d8b6df8" name="a8c21ec3f72edfdc34daa14b09d8b6df8"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>currentRoom</b></td></tr>
+<tr class="memdesc:a8c21ec3f72edfdc34daa14b09d8b6df8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of the currently active room. <br /></td></tr>
+<tr class="separator:a8c21ec3f72edfdc34daa14b09d8b6df8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f6388876f52c3136f7dbe8644892b76" id="r_a7f6388876f52c3136f7dbe8644892b76"><td class="memItemLeft" align="right" valign="top"><a id="a7f6388876f52c3136f7dbe8644892b76" name="a7f6388876f52c3136f7dbe8644892b76"></a>
+std::map&lt; std::string, wxString &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>roomHistory</b></td></tr>
+<tr class="memdesc:a7f6388876f52c3136f7dbe8644892b76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores message history for each room. <br /></td></tr>
+<tr class="separator:a7f6388876f52c3136f7dbe8644892b76"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A wxFrame that provides the main chat interface for the messaging client. </p>
+<p><a class="el" href="classChatFrame.html" title="A wxFrame that provides the main chat interface for the messaging client.">ChatFrame</a> displays incoming messages, manages multiple chat rooms, shows online users, and allows the user to send messages to the active room. It also supports creating and deleting rooms, switching between rooms, and maintaining per-room message history. Backend events are processed through a polling timer. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a631db307cfc0b0a0a608d740a5967c13" name="a631db307cfc0b0a0a608d740a5967c13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a631db307cfc0b0a0a608d740a5967c13">&#9670;&#160;</a></span>ChatFrame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ChatFrame::ChatFrame </td>
+          <td>(</td>
+          <td class="paramtype">const wxString &amp;&#160;</td>
+          <td class="paramname"><em>title</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classClientCore.html">ClientCore</a> *&#160;</td>
+          <td class="paramname"><em>core</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Constructs the chat window. </p>
+<p>Initializes UI components, sets up event handlers, and starts the polling timer used to retrieve events from the backend.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">title</td><td>The window title. </td></tr>
+    <tr><td class="paramname">core</td><td>Pointer to the <a class="el" href="classClientCore.html" title="Handles all client-side networking, including sending packets and receiving events.">ClientCore</a> instance managing the connection. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6b0dc7866bc9abc09adeb1caccfbe0ca" name="a6b0dc7866bc9abc09adeb1caccfbe0ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b0dc7866bc9abc09adeb1caccfbe0ca">&#9670;&#160;</a></span>AppendMessage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ChatFrame::AppendMessage </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classChatMessage.html">ChatMessage</a> &amp;&#160;</td>
+          <td class="paramname"><em>message</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Appends a formatted chat message to the message view. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td>The <a class="el" href="classChatMessage.html" title="Represents a single chat message with metadata.">ChatMessage</a> object to display. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa989e3e3363be54ec1604e34275f79e7" name="aa989e3e3363be54ec1604e34275f79e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa989e3e3363be54ec1604e34275f79e7">&#9670;&#160;</a></span>OnCreateRoom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ChatFrame::OnCreateRoom </td>
+          <td>(</td>
+          <td class="paramtype">wxCommandEvent &amp;&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Handles creation of a new chat room. </p>
+<p>Prompts the user for a room name and sends a create-room request to the backend if the name is valid.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">event</td><td>The wxWidgets button click event. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af55793912db566bb4391a603713978b5" name="af55793912db566bb4391a603713978b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af55793912db566bb4391a603713978b5">&#9670;&#160;</a></span>OnDeleteRoom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ChatFrame::OnDeleteRoom </td>
+          <td>(</td>
+          <td class="paramtype">wxCommandEvent &amp;&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Handles deletion of the selected chat room. </p>
+<p>Prevents deletion of protected rooms, confirms the action with the user, and sends a delete-room request to the backend.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">event</td><td>The wxWidgets button click event. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6bca5f08485d62fe0f58a853b587096d" name="a6bca5f08485d62fe0f58a853b587096d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bca5f08485d62fe0f58a853b587096d">&#9670;&#160;</a></span>OnInputChanged()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ChatFrame::OnInputChanged </td>
+          <td>(</td>
+          <td class="paramtype">wxCommandEvent &amp;&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Enables or disables the send button based on input text. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">event</td><td>The wxWidgets text change event. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af6f1f448ad625ef3fa6ea342c35bea1a" name="af6f1f448ad625ef3fa6ea342c35bea1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6f1f448ad625ef3fa6ea342c35bea1a">&#9670;&#160;</a></span>OnRoomSelected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ChatFrame::OnRoomSelected </td>
+          <td>(</td>
+          <td class="paramtype">wxCommandEvent &amp;&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Handles selection changes in the room list. </p>
+<p>Switches the active room, updates the displayed message history, and notifies the backend of the room change.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">event</td><td>The wxWidgets listbox selection event. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aed23b1189f92d09c036ac7a407bcfcb8" name="aed23b1189f92d09c036ac7a407bcfcb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed23b1189f92d09c036ac7a407bcfcb8">&#9670;&#160;</a></span>OnSend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ChatFrame::OnSend </td>
+          <td>(</td>
+          <td class="paramtype">wxCommandEvent &amp;&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Handles the send button click or Enter key event. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">event</td><td>The wxWidgets event object. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae9c54b5085e4ace012c9042769ebfca1" name="ae9c54b5085e4ace012c9042769ebfca1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9c54b5085e4ace012c9042769ebfca1">&#9670;&#160;</a></span>OnTimer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ChatFrame::OnTimer </td>
+          <td>(</td>
+          <td class="paramtype">wxTimerEvent &amp;&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Called periodically by the polling timer to process backend events. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">event</td><td>The wxWidgets timer event. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1f289717d0a92c0f4808c18e0a698c02" name="a1f289717d0a92c0f4808c18e0a698c02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f289717d0a92c0f4808c18e0a698c02">&#9670;&#160;</a></span>ProcessEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ChatFrame::ProcessEvents </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Processes all pending events from the backend event queue. </p>
+<p>Handles message events, online user updates, system notifications, room list updates, and room switching events. Updates the UI and room history accordingly. </p>
+
+</div>
+</div>
+<a id="a1b0b24cbde7635ca3e1acb7954846338" name="a1b0b24cbde7635ca3e1acb7954846338"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b0b24cbde7635ca3e1acb7954846338">&#9670;&#160;</a></span>SetRoom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ChatFrame::SetRoom </td>
+          <td>(</td>
+          <td class="paramtype">const wxString &amp;&#160;</td>
+          <td class="paramname"><em>roomName</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Updates the displayed room name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">roomName</td><td>The name of the active chat room. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a521de0a0fe124de73056030042094ebe" name="a521de0a0fe124de73056030042094ebe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a521de0a0fe124de73056030042094ebe">&#9670;&#160;</a></span>UpdateOnlineUsers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ChatFrame::UpdateOnlineUsers </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; std::string &gt; &amp;&#160;</td>
+          <td class="paramname"><em>users</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Updates the list of online users. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">users</td><td>A vector of usernames currently online. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>frontend/<a class="el" href="ChatFrame_8h_source.html">ChatFrame.h</a></li>
-<li>frontend/<b>ChatFrame.cpp</b></li>
+<li>frontend/<a class="el" href="ChatFrame_8cpp.html">ChatFrame.cpp</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

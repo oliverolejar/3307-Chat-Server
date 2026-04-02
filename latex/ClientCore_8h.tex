@@ -1,0 +1,32 @@
+\doxysection{backend/src/\+Client\+Core.h File Reference}
+\hypertarget{ClientCore_8h}{}\label{ClientCore_8h}\index{backend/src/ClientCore.h@{backend/src/ClientCore.h}}
+
+
+Declares the \doxylink{classClientCore}{Client\+Core} class responsible for managing the client\textquotesingle{}s network connection.  
+
+
+{\ttfamily \#include $<$asio.\+hpp$>$}\newline
+{\ttfamily \#include $<$thread$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+{\ttfamily \#include "{}Event\+Queue.\+h"{}}\newline
+{\ttfamily \#include "{}Packet.\+h"{}}\newline
+Include dependency graph for Client\+Core.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classClientCore}{Client\+Core}}
+\begin{DoxyCompactList}\small\item\em Handles all client-\/side networking, including sending packets and receiving events. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declares the \doxylink{classClientCore}{Client\+Core} class responsible for managing the client\textquotesingle{}s network connection. 
+
+\doxylink{classClientCore}{Client\+Core} handles connecting to the server, sending messages, creating and deleting rooms, and receiving asynchronous events from the server. It uses ASIO for networking and pushes incoming events into an \doxylink{classEventQueue}{Event\+Queue} for consumption by the UI layer. This class runs a background network thread to process asynchronous reads and ensures thread-\/safe delivery to the rest of the client application.
+
+\begin{DoxyAuthor}{Authors}
+Oliver Olejar, Gian Repaso, Arjun Krishnatry 
+\end{DoxyAuthor}

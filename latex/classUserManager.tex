@@ -1,0 +1,135 @@
+\doxysection{User\+Manager Class Reference}
+\hypertarget{classUserManager}{}\label{classUserManager}\index{UserManager@{UserManager}}
+
+
+Validates and manages registered usernames.  
+
+
+
+
+{\ttfamily \#include $<$User\+Manager.\+h$>$}
+
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structUserManager_1_1ValidationResult}{Validation\+Result}}
+\begin{DoxyCompactList}\small\item\em Represents the result of a username validation or registration attempt. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classUserManager_a461545abea4bfdfdba515a05828fdf14}\label{classUserManager_a461545abea4bfdfdba515a05828fdf14} 
+{\bfseries User\+Manager} ()=default
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classUserManager}{User\+Manager} with no registered users. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structUserManager_1_1ValidationResult}{Validation\+Result}} \mbox{\hyperlink{classUserManager_a1539dcd795b9338a01851e0df053539a}{validate\+Username}} (const std\+::string \&username) const
+\begin{DoxyCompactList}\small\item\em Validates a username without registering it. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structUserManager_1_1ValidationResult}{Validation\+Result}} \mbox{\hyperlink{classUserManager_a4ef9855a05a359f44a47f52958e1b88b}{register\+User}} (const std\+::string \&username)
+\begin{DoxyCompactList}\small\item\em Registers a username if it is valid and not already taken. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classUserManager_ad1380d8b7aa432c60ee336c4a9b7ee75}{remove\+User}} (const std\+::string \&username)
+\begin{DoxyCompactList}\small\item\em Removes a username from the registry. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classUserManager_aa2c1911a22de40fba71c5cd741633b62}{is\+Username\+Taken}} (const std\+::string \&username) const
+\begin{DoxyCompactList}\small\item\em Checks whether a username is already registered. \end{DoxyCompactList}\item 
+\Hypertarget{classUserManager_ab1cae18de3a35f6bc1fff3acb6040158}\label{classUserManager_ab1cae18de3a35f6bc1fff3acb6040158} 
+size\+\_\+t {\bfseries get\+User\+Count} () const
+\begin{DoxyCompactList}\small\item\em Returns the number of registered users. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classUserManager_a2a220a02e3d59c973377dfad50172d46}\label{classUserManager_a2a220a02e3d59c973377dfad50172d46} 
+static constexpr size\+\_\+t {\bfseries MAX\+\_\+\+USERNAME\+\_\+\+LENGTH} = 32
+\begin{DoxyCompactList}\small\item\em Maximum allowed username length. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classUserManager_aa6c17c92983ab9e05fa86636f626da07}\label{classUserManager_aa6c17c92983ab9e05fa86636f626da07} 
+std\+::mutex {\bfseries mutex\+\_\+}
+\begin{DoxyCompactList}\small\item\em Protects access to the user set. \end{DoxyCompactList}\item 
+\Hypertarget{classUserManager_ad894d73fd0bc398c6f54726302a9a15c}\label{classUserManager_ad894d73fd0bc398c6f54726302a9a15c} 
+std\+::set$<$ std\+::string $>$ {\bfseries users\+\_\+}
+\begin{DoxyCompactList}\small\item\em Set of registered usernames. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Validates and manages registered usernames. 
+
+\doxylink{classUserManager}{User\+Manager} enforces username rules (non-\/empty, not whitespace-\/only, length limits) and ensures uniqueness. All operations are thread-\/safe. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classUserManager_aa2c1911a22de40fba71c5cd741633b62}\label{classUserManager_aa2c1911a22de40fba71c5cd741633b62} 
+\index{UserManager@{UserManager}!isUsernameTaken@{isUsernameTaken}}
+\index{isUsernameTaken@{isUsernameTaken}!UserManager@{UserManager}}
+\doxysubsubsection{\texorpdfstring{isUsernameTaken()}{isUsernameTaken()}}
+{\footnotesize\ttfamily bool User\+Manager\+::is\+Username\+Taken (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{username }\end{DoxyParamCaption}) const}
+
+
+
+Checks whether a username is already registered. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em username} & The username to check. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the username is taken, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classUserManager_a4ef9855a05a359f44a47f52958e1b88b}\label{classUserManager_a4ef9855a05a359f44a47f52958e1b88b} 
+\index{UserManager@{UserManager}!registerUser@{registerUser}}
+\index{registerUser@{registerUser}!UserManager@{UserManager}}
+\doxysubsubsection{\texorpdfstring{registerUser()}{registerUser()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structUserManager_1_1ValidationResult}{User\+Manager\+::\+Validation\+Result}} User\+Manager\+::register\+User (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{username }\end{DoxyParamCaption})}
+
+
+
+Registers a username if it is valid and not already taken. 
+
+Performs validation and then inserts the username into the registry.
+
+
+\begin{DoxyParams}{Parameters}
+{\em username} & The username to register. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A \doxylink{structUserManager_1_1ValidationResult}{Validation\+Result} indicating success or failure. 
+\end{DoxyReturn}
+\Hypertarget{classUserManager_ad1380d8b7aa432c60ee336c4a9b7ee75}\label{classUserManager_ad1380d8b7aa432c60ee336c4a9b7ee75} 
+\index{UserManager@{UserManager}!removeUser@{removeUser}}
+\index{removeUser@{removeUser}!UserManager@{UserManager}}
+\doxysubsubsection{\texorpdfstring{removeUser()}{removeUser()}}
+{\footnotesize\ttfamily void User\+Manager\+::remove\+User (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{username }\end{DoxyParamCaption})}
+
+
+
+Removes a username from the registry. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em username} & The username to remove. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classUserManager_a1539dcd795b9338a01851e0df053539a}\label{classUserManager_a1539dcd795b9338a01851e0df053539a} 
+\index{UserManager@{UserManager}!validateUsername@{validateUsername}}
+\index{validateUsername@{validateUsername}!UserManager@{UserManager}}
+\doxysubsubsection{\texorpdfstring{validateUsername()}{validateUsername()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structUserManager_1_1ValidationResult}{User\+Manager\+::\+Validation\+Result}} User\+Manager\+::validate\+Username (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{username }\end{DoxyParamCaption}) const}
+
+
+
+Validates a username without registering it. 
+
+Checks for empty strings, whitespace-\/only names, and length limits.
+
+
+\begin{DoxyParams}{Parameters}
+{\em username} & The username to validate. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A \doxylink{structUserManager_1_1ValidationResult}{Validation\+Result} indicating success or failure. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+backend/src/\mbox{\hyperlink{UserManager_8h}{User\+Manager.\+h}}\item 
+backend/src/\mbox{\hyperlink{UserManager_8cpp}{User\+Manager.\+cpp}}\end{DoxyCompactItemize}

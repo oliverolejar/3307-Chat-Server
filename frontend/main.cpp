@@ -6,7 +6,7 @@
  * which allows the user to connect to the chat server. Once the login succeeds,
  * the application transitions to the ChatFrame.
  * 
- * @author Gordon Su
+ * @author Gordon Su, Jinil Desai
  */
 
 #include <wx/wx.h>
@@ -16,7 +16,7 @@
  * @class MyApp
  * @brief wxWidgets application class responsible for initializing the UI.
  * 
- * MyApp creates and displays the LogiNFrame when the application starts.
+ * MyApp creates and displays the LoginFrame when the application starts.
  */
 
 class MyApp : public wxApp {

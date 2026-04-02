@@ -1,0 +1,27 @@
+\doxysection{backend/src/\+Server\+State.cpp File Reference}
+\hypertarget{ServerState_8cpp}{}\label{ServerState_8cpp}\index{backend/src/ServerState.cpp@{backend/src/ServerState.cpp}}
+
+
+Implements the \doxylink{classServerState}{Server\+State} class for managing users, rooms, and message routing.  
+
+
+{\ttfamily \#include "{}Server\+State.\+h"{}}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+Include dependency graph for Server\+State.\+cpp\+:
+% FIG 0
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{ServerState_8cpp_a74f9c9e6891d4d7a4151a82ae43ed9c6}\label{ServerState_8cpp_a74f9c9e6891d4d7a4151a82ae43ed9c6} 
+static const std\+::unordered\+\_\+set$<$ std\+::string $>$ {\bfseries BUILTIN\+\_\+\+ROOMS} = \{"{}General"{}, "{}Random"{}, "{}Help"{}\}
+\begin{DoxyCompactList}\small\item\em Built-\/in rooms that cannot be deleted. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implements the \doxylink{classServerState}{Server\+State} class for managing users, rooms, and message routing. 
+
+This file contains the implementation of \doxylink{classServerState}{Server\+State}, including user registration, room management, broadcasting logic, and synchronized access to shared server data structures.
+
+\begin{DoxyAuthor}{Author}
+Gian Repaso, Arjun Krishnatry 
+\end{DoxyAuthor}

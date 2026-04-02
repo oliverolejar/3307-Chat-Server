@@ -1,0 +1,34 @@
+\doxysection{backend/src/\+Client\+Connection.h File Reference}
+\hypertarget{ClientConnection_8h}{}\label{ClientConnection_8h}\index{backend/src/ClientConnection.h@{backend/src/ClientConnection.h}}
+
+
+Declares the \doxylink{classClientConnection}{Client\+Connection} class used for managing a single client connection.  
+
+
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$cstring$>$}\newline
+{\ttfamily \#include $<$cerrno$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include $<$sys/socket.\+h$>$}\newline
+{\ttfamily \#include $<$netinet/in.\+h$>$}\newline
+{\ttfamily \#include $<$arpa/inet.\+h$>$}\newline
+{\ttfamily \#include "{}Packet.\+h"{}}\newline
+Include dependency graph for Client\+Connection.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classClientConnection}{Client\+Connection}}
+\begin{DoxyCompactList}\small\item\em Represents a single client\textquotesingle{}s TCP connection on the server. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declares the \doxylink{classClientConnection}{Client\+Connection} class used for managing a single client connection. 
+
+\doxylink{classClientConnection}{Client\+Connection} represents a connected client on the server side. It stores authentication state, username, the client\textquotesingle{}s current room, and provides functions for reading and sending \doxylink{classPacket}{Packet} objects over a TCP socket. It also maintains an internal read buffer to support partial message reads and ensures safe disconnection and cleanup.
+
+\begin{DoxyAuthor}{Authors}
+Arjun Krishnatry, Gian Repaso, Gordon Su 
+\end{DoxyAuthor}

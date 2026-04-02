@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['onclose_0',['OnClose',['../classLoginFrame.html#a5a6984e1d921327b225e6734d54c1368',1,'LoginFrame']]],
-  ['onlogin_1',['OnLogin',['../classLoginFrame.html#a71a31c590614e97097708f183b68ffdc',1,'LoginFrame']]]
+  ['broadcast_0',['broadcast',['../classServerState.html#ad14085e84126e8666b16817586abb34e',1,'ServerState']]],
+  ['broadcastonlineusers_1',['broadcastOnlineUsers',['../classServerState.html#a4246c6bc492cc8e9fd12ebcafb24da56',1,'ServerState']]],
+  ['broadcasttoroom_2',['broadcastToRoom',['../classServerState.html#a61e4828dd3879dffc1eeb6a124546be2',1,'ServerState']]]
 ];
